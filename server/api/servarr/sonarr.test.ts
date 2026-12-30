@@ -15,6 +15,7 @@ import SonarrAPI, {
   sanitizeSonarrLanguageProfiles,
   sanitizeSonarrSeries,
   SonarrEpisodeSelectionPendingError,
+  SonarrMissingSeasonsError,
 } from './sonarr';
 
 describe('Sonarr deletion-check inventory', () => {
@@ -809,7 +810,7 @@ const series = (overrides: Partial<SonarrSeries> = {}): SonarrSeries => ({
   airTime: '20:00',
   images: [],
   remotePoster: '',
-  seasons: [],
+  seasons: [{ seasonNumber: 1, monitored: false }],
   year: 2026,
   path: '/tv/Test Series',
   profileId: 1,
@@ -846,6 +847,124 @@ const series = (overrides: Partial<SonarrSeries> = {}): SonarrSeries => ({
     percentOfEpisodes: 100,
   },
   ...overrides,
+});
+
+describe('SonarrAPI requested season availability', () => {
+  afterEach(() => mock.restoreAll());
+
+  it('applies available seasons before reporting missing seasons for retry', async () => {
+    const api = buildSonarr();
+    const existingSeries = series({
+      seasons: [{ seasonNumber: 1, monitored: false }],
+    });
+    mock.method(api, 'getSeriesByTvdbId', async () => existingSeries);
+    const update = mock.method(
+      getAxios(api),
+      'put',
+      async (_endpoint: string, payload: SonarrSeries) => ({
+        data: series({ ...payload, id: existingSeries.id }),
+      })
+    );
+    const monitorSeason = mock.method(
+      api,
+      'setSeasonMonitoring',
+      async () => true
+    );
+
+    await assert.rejects(
+      api.addSeries({
+        tvdbid: 100,
+        title: 'Test Series',
+        profileId: 1,
+        seasons: [1, 2],
+        seasonFolder: true,
+        rootFolderPath: '/tv',
+        seriesType: 'standard',
+      }),
+      (error: unknown) => {
+        assert.ok(error instanceof SonarrMissingSeasonsError);
+        assert.deepEqual(error.missingSeasonNumbers, [2]);
+        assert.equal(error.series?.id, existingSeries.id);
+        return true;
+      }
+    );
+
+    assert.equal(update.mock.callCount(), 1);
+    assert.deepEqual(
+      (update.mock.calls[0].arguments[1] as SonarrSeries).seasons.map(
+        ({ seasonNumber }) => seasonNumber
+      ),
+      [1]
+    );
+    assert.equal(monitorSeason.mock.callCount(), 1);
+  });
+
+  it('rejects when Sonarr has none of the requested seasons', async () => {
+    const api = buildSonarr();
+    mock.method(api, 'getSeriesByTvdbId', async () =>
+      series({ seasons: [{ seasonNumber: 1, monitored: false }] })
+    );
+    const update = mock.method(getAxios(api), 'put', async () => ({
+      data: {},
+    }));
+    const create = mock.method(getAxios(api), 'post', async () => ({
+      data: {},
+    }));
+
+    await assert.rejects(
+      api.addSeries({
+        tvdbid: 100,
+        title: 'Test Series',
+        profileId: 1,
+        seasons: [2],
+        seasonFolder: true,
+        rootFolderPath: '/tv',
+        seriesType: 'standard',
+      }),
+      (error: unknown) => {
+        assert.ok(error instanceof SonarrMissingSeasonsError);
+        assert.deepEqual(error.missingSeasonNumbers, [2]);
+        assert.equal(error.series, undefined);
+        return true;
+      }
+    );
+
+    assert.equal(update.mock.callCount(), 0);
+    assert.equal(create.mock.callCount(), 0);
+  });
+
+  it('retains a newly created partial series for retry', async () => {
+    const api = buildSonarr();
+    mock.method(api, 'getSeriesByTvdbId', async () =>
+      series({
+        id: undefined,
+        seasons: [{ seasonNumber: 1, monitored: false }],
+      })
+    );
+    const create = mock.method(getAxios(api), 'post', async () => ({
+      data: series({ id: 99, seasons: [{ seasonNumber: 1, monitored: true }] }),
+    }));
+
+    await assert.rejects(
+      api.addSeries({
+        tvdbid: 100,
+        title: 'Test Series',
+        profileId: 1,
+        seasons: [1, 2],
+        seasonFolder: true,
+        rootFolderPath: '/tv',
+        seriesType: 'standard',
+      }),
+      (error: unknown) => {
+        assert.ok(error instanceof SonarrMissingSeasonsError);
+        assert.deepEqual(error.missingSeasonNumbers, [2]);
+        assert.equal(error.series?.id, 99);
+        return true;
+      }
+    );
+
+    assert.equal(create.mock.callCount(), 1);
+  });
 });
 
 describe('SonarrAPI exact episode requests', () => {

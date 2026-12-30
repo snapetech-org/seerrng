@@ -1,5 +1,6 @@
 import KapowarrAPI from '@server/api/comics/kapowarr';
 import ListenBrainzAPI from '@server/api/listenbrainz';
+import { getProviderSeasons } from '@server/api/metadata';
 import MusicBrainz from '@server/api/musicbrainz';
 import OpenLibraryAPI from '@server/api/openlibrary';
 import RadarrAPI from '@server/api/servarr/radarr';
@@ -8,7 +9,10 @@ import SportarrAPI from '@server/api/servarr/sportarr';
 import WhisparrAPI from '@server/api/servarr/whisparr';
 import TheMovieDb from '@server/api/themoviedb';
 import { ANIME_KEYWORD_ID } from '@server/api/themoviedb/constants';
-import type { TmdbKeyword } from '@server/api/themoviedb/interfaces';
+import type {
+  TmdbKeyword,
+  TmdbTvSeasonResult,
+} from '@server/api/themoviedb/interfaces';
 import type { MediaRequestFailureReason } from '@server/constants/media';
 import {
   MediaRequestStatus,
@@ -533,6 +537,18 @@ const resolveMusicReleaseGroupId = async (
 export class MediaRequest {
   /** Internal one-save marker for status changes caused by silent reconciliation. */
   public suppressStatusNotifications?: boolean;
+
+  public static filterSeasonsWithEpisodes(
+    seasonNumbers: number[],
+    providerSeasons: TmdbTvSeasonResult[]
+  ): number[] {
+    return seasonNumbers.filter((seasonNumber) =>
+      providerSeasons.some(
+        (season) =>
+          season.season_number === seasonNumber && season.episode_count > 0
+      )
+    );
+  }
 
   public static request(
     requestBody: MediaRequestBody,
@@ -4126,19 +4142,31 @@ export class MediaRequest {
       const tmdbMediaShow = tmdbMedia as Awaited<
         ReturnType<typeof tmdb.getTvShow>
       >;
+      const providerSeasons = await getProviderSeasons(tmdbMediaShow);
+      const providerSeasonNumbers = new Set(
+        providerSeasons
+          .filter((season) => season.episode_count > 0)
+          .map((season) => season.season_number)
+      );
       const requestedSeasons =
         requestBody.seasons === 'all'
-          ? tmdbMediaShow.seasons
+          ? providerSeasons
               .filter(
                 (season) =>
                   season.season_number !== 0 && season.episode_count > 0
               )
               .map((season) => season.season_number)
-          : (requestBody.seasons as number[]);
+          : MediaRequest.filterSeasonsWithEpisodes(
+              requestBody.seasons as number[],
+              providerSeasons
+            );
       let requestedSeasonSelections: SeasonEpisodeSelection[] = requestBody
         .seasonRequests?.length
         ? requestBody.seasonRequests
         : requestedSeasons.map((seasonNumber) => ({ seasonNumber }));
+      requestedSeasonSelections = requestedSeasonSelections.filter(
+        (selection) => providerSeasonNumbers.has(selection.seasonNumber)
+      );
       if (useSeasonRequestFirstEpisodeDefault) {
         requestedSeasonSelections = requestedSeasonSelections.map(
           (selection) =>
@@ -4218,7 +4246,7 @@ export class MediaRequest {
             user,
             requestUser,
             media,
-            tmdbMediaShow.seasons.map((season) => ({
+            providerSeasons.map((season) => ({
               seasonNumber: season.season_number,
               episodeCount: season.episode_count,
             })),
@@ -4305,7 +4333,7 @@ export class MediaRequest {
       }
 
       if (isTvSeasonWatchGateEnabledForUser(requestUser)) {
-        const watchGateCatalog = tmdbMediaShow.seasons.map((season) => ({
+        const watchGateCatalog = providerSeasons.map((season) => ({
           seasonNumber: season.season_number,
           episodeCount: season.episode_count,
         }));
@@ -4369,7 +4397,7 @@ export class MediaRequest {
         }
 
         if (!hasSingleQueuedEpisode && !isServerStagedFullSeriesRequest) {
-          const allEligibleSeasonSelections = tmdbMediaShow.seasons
+          const allEligibleSeasonSelections = providerSeasons
             .filter(
               (season) =>
                 season.episode_count > 0 &&

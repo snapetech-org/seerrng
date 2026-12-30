@@ -1,0 +1,171 @@
+# ng-runner-policy: github-hosted-primary-v1
+name: FreeBSD amd64 release archive
+
+on:
+  workflow_call:
+    inputs:
+      freebsd_tag:
+        type: string
+        required: true
+  push:
+    branches: [main]
+    paths: ['.github/workflows/freebsd.yml']
+  workflow_dispatch:
+    inputs:
+      freebsd_tag:
+        description: Existing GitHub release tag (omit for a build-only check)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: freebsd-amd64-${{ inputs.freebsd_tag || github.event.release.tag_name || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'snapetech-org/seerrng'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    outputs:
+      commit: ${{ steps.source.outputs.commit }}
+    env:
+      TAG: ${{ inputs.freebsd_tag || github.event.release.tag_name || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG && format('refs/tags/{0}', env.TAG) || github.sha }}
+          persist-credentials: false
+      - name: Record the exact build source
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -z "$TAG" || "$TAG" =~ ^[a-zA-Z0-9][a-zA-Z0-9._+-]*$ ]]
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "${TAG:-snapshot}" > .freebsd-version
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.24.0"
+          package-manager-cache: false
+      - name: Build web resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CI=true CYPRESS_INSTALL_BINARY=0 NEXT_TELEMETRY_DISABLED=1
+          npm install --global pnpm@10.24.0
+          pnpm install --frozen-lockfile
+          sh scripts/build-patched-better-sqlite3.sh
+          pnpm build
+          test -s dist/index.js
+          test -s .next/BUILD_ID
+          rm -rf node_modules lumen/node_modules .next/cache .next/dev
+      - name: Build and check the archive on FreeBSD amd64
+        uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45 # v1
+        with:
+          release: "15.2"
+          arch: x86_64
+          sync: rsync
+          copyback: true
+          prepare: |
+            set -eu
+            pkg install -y node24 npm-node24 python3 gmake pkgconf ca_root_nss vips
+          run: |
+            set -eu
+            test "$(uname -s)" = FreeBSD
+            test "$(uname -m)" = amd64
+            export CARGO_TARGET_DIR=/tmp/target
+            mkdir -p /tmp/bundle
+            export CI=true CYPRESS_INSTALL_BINARY=0 NEXT_TELEMETRY_DISABLED=1
+            export npm_config_nodedir=/usr/local MAKE=gmake
+            # FreeBSD Node links system SQLite. Keep the patched addon bound to its own SQLite.
+            export LDFLAGS="-Wl,-Bsymbolic"
+            npm install --global pnpm@10.24.0
+            cp -R .next dist public package.json pnpm-lock.yaml pnpm-workspace.yaml next.config.mjs seerr-api.yml LICENSE NOTICE.md UPSTREAM_ATTRIBUTION.md patches /tmp/bundle/
+            mkdir -p /tmp/bundle/bin /tmp/bundle/config
+            cp bin/prepare.mjs /tmp/bundle/bin/
+            cp scripts/build-patched-better-sqlite3.sh /tmp/bundle/
+            (
+              cd /tmp/bundle
+              pnpm install --prod --frozen-lockfile
+              sh ./build-patched-better-sqlite3.sh
+              node -e 'require("bcrypt").hashSync("test", 4); require("sharp")'
+              rm -rf patches bin build-patched-better-sqlite3.sh
+              cat > seerrng <<'SH'
+            #!/bin/sh
+            set -eu
+            cd "$(dirname "$0")"
+            export NODE_ENV=production
+            export CONFIG_DIRECTORY="${CONFIG_DIRECTORY:-$PWD/config}"
+            exec node dist/index.js "$@"
+            SH
+              chmod 755 seerrng
+              echo 'Install FreeBSD node24 and vips. Start with ./seerrng.' > FREEBSD.txt
+            )
+            mkdir -p freebsd-out
+            tar -czf freebsd-out/package.tar.gz -C /tmp/bundle .
+            tar -tzf freebsd-out/package.tar.gz >/dev/null
+      - name: Verify and checksum the FreeBSD archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd freebsd-out
+          test -s package.tar.gz
+          test ! -L package.tar.gz
+          tar -tzf package.tar.gz > "$RUNNER_TEMP/freebsd-contents"
+          test -s "$RUNNER_TEMP/freebsd-contents"
+          name="seerrng-${TAG:-snapshot}-freebsd-amd64.tar.gz"
+          mv package.tar.gz "$name"
+          sha256sum "$name" > "$name.sha256"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: freebsd-amd64-${{ github.run_id }}
+          path: freebsd-out/*.tar.gz*
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+          retention-days: 7
+
+  attach:
+    needs: build
+    if: inputs.freebsd_tag != '' || github.event.release.tag_name != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # The writer never checks out source or runs the downloaded binaries.
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: freebsd-amd64-${{ github.run_id }}
+          path: assets
+      - name: Attach to the existing release only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.freebsd_tag || github.event.release.tag_name }}
+          BUILT_COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^[a-zA-Z0-9][a-zA-Z0-9._+-]*$ ]]
+          test "$(gh api "repos/$GH_REPO/commits/refs/tags/$TAG" --jq .sha)" = "$BUILT_COMMIT"
+          cd assets
+          name="seerrng-$TAG-freebsd-amd64.tar.gz"
+          test -s "$name"
+          sha256sum "$name" | cmp - "$name.sha256"
+          gh release view "$TAG" --json assets > "$RUNNER_TEMP/release.json"
+          # On a retry, finish a partial upload using the original archive.
+          if jq -e --arg f "$name" '.assets[] | select(.name == $f)' "$RUNNER_TEMP/release.json" >/dev/null; then
+            if jq -e --arg f "$name.sha256" '.assets[] | select(.name == $f)' "$RUNNER_TEMP/release.json" >/dev/null; then
+              echo "Both release assets already exist."
+              exit 0
+            fi
+            gh release download "$TAG" -p "$name" --clobber
+            sha256sum "$name" > "$name.sha256"
+          else
+            gh release upload "$TAG" "$name"
+          fi
+          gh release upload "$TAG" "$name.sha256"

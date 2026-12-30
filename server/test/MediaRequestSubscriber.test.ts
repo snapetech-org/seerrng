@@ -26,6 +26,7 @@ import type {
 } from '@server/api/servarr/sonarr';
 import SonarrAPI, {
   SonarrEpisodeSelectionPendingError,
+  SonarrMissingSeasonsError,
 } from '@server/api/servarr/sonarr';
 import type { SportarrLeague } from '@server/api/servarr/sportarr';
 import SportarrAPI from '@server/api/servarr/sportarr';
@@ -1185,6 +1186,74 @@ describe('MediaRequestSubscriber service dispatch', () => {
     assert.equal(savedMedia.externalServiceId, 88);
     assert.equal(savedMedia.externalServiceSlug, 'game-of-thrones');
     assert.equal(savedMedia.serviceId, 31);
+  });
+
+  it('fails a partial Sonarr season request and retains the returned series link', async () => {
+    configureFallbackSonarr();
+    stubTvdbShow(87018, [
+      { season_number: 1, air_date: '2024-09-24' },
+      { season_number: 2, air_date: '2025-09-24' },
+    ]);
+    const tvdb = {
+      resolveTvdbId: async () => 184880,
+      getOfficialSeasons: async () => [
+        { seasonNumber: 1, year: 2024 },
+        { seasonNumber: 2, year: 2025 },
+      ],
+    };
+    mock.method(Tvdb, 'getInstance', async () => tvdb as unknown as Tvdb);
+    const partialSeries = {
+      id: 88,
+      title: 'Test Show',
+      titleSlug: 'test-show',
+    } as SonarrSeries;
+    const addSeries = mock.method(
+      SonarrAPI.prototype,
+      'addSeries',
+      async () => {
+        throw new SonarrMissingSeasonsError([2], 'Test Show', partialSeries);
+      }
+    );
+    const notification = mock.method(
+      MediaRequest,
+      'sendNotification',
+      async () => undefined
+    );
+    const { media, request } = await createApprovedTvRequest(
+      87018,
+      [1, 2],
+      184880
+    );
+
+    await new MediaRequestSubscriber().sendToSonarr(request);
+
+    const savedRequest = await getRepository(MediaRequest).findOneByOrFail({
+      id: request.id,
+    });
+    const savedMedia = await waitForSavedMedia(
+      media.id,
+      (candidate) => candidate.externalServiceId === partialSeries.id
+    );
+    assert.equal(savedRequest.status, MediaRequestStatus.FAILED);
+    assert.equal(
+      savedRequest.failureReason,
+      MediaRequestFailureReason.DISPATCH_FAILED
+    );
+    assert.deepEqual(savedRequest.serviceTargets, [
+      {
+        serviceType: 'sonarr',
+        format: 'standard',
+        serverId: 31,
+        externalServiceId: partialSeries.id,
+        externalServiceSlug: partialSeries.titleSlug,
+        status: MediaStatus.PROCESSING,
+      },
+    ]);
+    assert.equal(savedMedia.externalServiceId, partialSeries.id);
+    assert.equal(savedMedia.externalServiceSlug, partialSeries.titleSlug);
+    assert.equal(savedMedia.serviceId, 31);
+    assert.equal(addSeries.mock.callCount(), 1);
+    assert.equal(notification.mock.callCount(), 1);
   });
 
   it('resolves missing TVDB IDs and ignores specials during season verification', async () => {

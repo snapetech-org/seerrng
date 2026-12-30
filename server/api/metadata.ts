@@ -1,5 +1,10 @@
 import type { TvShowProvider } from '@server/api/provider';
 import TheMovieDb from '@server/api/themoviedb';
+import { ANIME_KEYWORD_ID } from '@server/api/themoviedb/constants';
+import type {
+  TmdbTvDetails,
+  TmdbTvSeasonResult,
+} from '@server/api/themoviedb/interfaces';
 import Tvdb from '@server/api/tvdb';
 import { getSettings, MetadataProviderType } from '@server/lib/settings';
 import logger from '@server/logger';
@@ -43,3 +48,22 @@ export const isTheMovieDbProvider = (
 ): provider is TheMovieDb =>
   provider instanceof TheMovieDb ||
   provider.constructor?.name === TheMovieDb.name;
+
+export const getTvMetadataProvider = async (
+  tmdbTv: TmdbTvDetails
+): Promise<TvShowProvider> =>
+  getMetadataProvider(
+    tmdbTv.keywords.results.some((keyword) => keyword.id === ANIME_KEYWORD_ID)
+      ? 'anime'
+      : 'tv'
+  );
+
+export const getProviderSeasons = async (
+  tmdbTv: TmdbTvDetails
+): Promise<TmdbTvSeasonResult[]> => {
+  const provider = await getTvMetadataProvider(tmdbTv);
+
+  return isTheMovieDbProvider(provider)
+    ? tmdbTv.seasons
+    : (await provider.getTvShow({ tvId: tmdbTv.id })).seasons;
+};

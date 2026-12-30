@@ -5,6 +5,7 @@ import ExternalAPI from '@server/api/externalapi';
 import PlexAPI, { type PlexMetadata } from '@server/api/plexapi';
 import ReadarrAPI from '@server/api/servarr/readarr';
 import SportarrAPI from '@server/api/servarr/sportarr';
+import type { TmdbTvSeasonResult } from '@server/api/themoviedb/interfaces';
 import {
   MediaRequestStatus,
   MediaStatus,
@@ -78,6 +79,42 @@ afterEach(() => {
 beforeEach(() => {
   externalApiGetMock.resetCalls();
   getSettings().sportarr = [];
+});
+
+describe('MediaRequest.filterSeasonsWithEpisodes', () => {
+  it('keeps requested seasons only when the selected provider has episodes', () => {
+    const providerSeasons: TmdbTvSeasonResult[] = [
+      {
+        id: 1,
+        air_date: '',
+        episode_count: 8,
+        name: 'Season 1',
+        overview: '',
+        season_number: 1,
+      },
+      {
+        id: 2,
+        air_date: '',
+        episode_count: 0,
+        name: 'Season 2',
+        overview: '',
+        season_number: 2,
+      },
+      {
+        id: 3,
+        air_date: '',
+        episode_count: 4,
+        name: 'Season 3',
+        overview: '',
+        season_number: 3,
+      },
+    ];
+
+    assert.deepEqual(
+      MediaRequest.filterSeasonsWithEpisodes([1, 2, 3, 4], providerSeasons),
+      [1, 3]
+    );
+  });
 });
 
 async function seedRequester(movieQuotaLimit: number): Promise<User> {

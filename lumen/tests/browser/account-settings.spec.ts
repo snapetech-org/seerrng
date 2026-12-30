@@ -1223,9 +1223,10 @@ test('display language persists and localizes the shell and account settings', a
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(page.locator('.side .nav-discover > a')).toContainText('اكتشف');
-  await expect(
-    page.getByRole('link', { name: 'الطلبات' }).first()
-  ).toBeVisible();
+  const arabicRequestsLink = page.locator(
+    '#mobile-primary-navigation a[href="/requests"]'
+  );
+  await expect(arabicRequestsLink).toHaveText('الطلبات');
   await expect(page.getByLabel('إسم العرض')).toHaveValue('Viewer');
   await page.goto(appPath('./me'));
   await openPhoneSections(page);
