@@ -45,6 +45,8 @@ const MAX_PAGES = Math.ceil(MAX_KEYS / PAGE_SIZE);
 // Aurral counts songs that are on no album but never lists them. Up to this
 // share of the library may stay unlisted before the index counts as partial.
 const MAX_UNLISTED_SHARE = 0.05;
+// how often short or shifted pages are read again before giving up
+const MAX_REREAD_ROUNDS = 4;
 // the first read (nothing to answer with yet) goes faster than a refresh
 const FIRST_BUILD_CONCURRENCY = 2;
 const REFRESH_CONCURRENCY = 1;
@@ -318,7 +320,8 @@ const missingOnPage = (
   total: number
 ): number | null => {
   const missing =
-    Math.min(size, total - (page - 1) * size) - result.items.length;
+    Math.max(0, Math.min(size, total - (page - 1) * size)) -
+    result.items.length;
   return result.page === page &&
     result.total === total &&
     missing >= 0 &&
@@ -337,23 +340,30 @@ const buildIndex = async (
 ): Promise<OwnedSongIndex | null> => {
   const first = await aurral.getLibraryTrackPage(1, PAGE_SIZE, 'name');
   const keys = new Set<string>();
-  const pages = Math.min(MAX_PAGES, Math.ceil(first.total / PAGE_SIZE));
+  let least = first.total;
+  let most = first.total;
   let covered = true;
+  const pageCount = () => Math.min(MAX_PAGES, Math.ceil(most / PAGE_SIZE));
+  // the library size each page was read with
+  const totals = new Map<number, number>();
   const short = new Map<number, number>();
+  const again = new Set<number>();
   const consume = (result: typeof first, page: number) => {
     addEntries(keys, result.items);
-    const missing = missingOnPage(result, page, PAGE_SIZE, first.total);
-    // a second read must be complete or short by the same songs
-    if (
-      missing === null ||
-      (missing && (short.get(page) ?? missing) !== missing)
-    )
-      covered = false;
-    else if (missing) short.set(page, missing);
-    else short.delete(page);
+    totals.set(page, result.total);
+    least = Math.min(least, result.total);
+    most = Math.max(most, result.total);
+    const missing = missingOnPage(result, page, PAGE_SIZE, result.total);
+    if (missing === null) covered = false;
+    else if (missing === 0) short.delete(page);
+    else if (short.get(page) !== missing) {
+      // An answer that was cut short once is complete the next time. Songs the
+      // server never lists are missing again, and reading everything again for
+      // them would never end.
+      short.set(page, missing);
+      again.add(page);
+    }
   };
-  const unlistedSongs = () =>
-    [...short.values()].reduce((sum, missing) => sum + missing, 0);
   const readAll = (numbers: number[]) =>
     readPages(
       numbers,
@@ -365,34 +375,67 @@ const buildIndex = async (
         ),
       () => keys.size >= MAX_KEYS
     );
+  const unlistedSongs = () =>
+    [...short.values()].reduce((sum, missing) => sum + missing, 0);
+  // more changes than one page can hold may have moved songs further away
+  const readable = () =>
+    covered &&
+    most - least <= PAGE_SIZE &&
+    unlistedSongs() <= most * MAX_UNLISTED_SHARE;
   consume(first, 1);
+  const pages = pageCount();
   let failed = await readAll(pagesAfterFirst(pages));
-  if (unlistedSongs() > first.total * MAX_UNLISTED_SHARE) covered = false;
-  // An answer that was cut short once is complete the next time. Songs the
-  // server never lists are missing again, and reading everything again for
-  // them would never end.
-  if (covered && failed === 0) failed = await readAll([...short.keys()]);
+  // Songs were added or removed between two neighbouring pages: a song may
+  // have moved from the one not read yet to the one already read.
+  const moved = new Set<number>();
+  for (let page = 1; page < pages; page += 1)
+    if (totals.get(page) !== totals.get(page + 1))
+      for (const near of [page - 1, page, page + 1, page + 2]) moved.add(near);
+  // a library that grew onto a new last page
+  if (pageCount() > pages)
+    for (let page = pages; page <= pageCount(); page += 1) moved.add(page);
+  let settled = !moved.size && !again.size;
+  for (
+    let round = 0;
+    round < MAX_REREAD_ROUNDS && !settled && !failed && readable();
+    round += 1
+  ) {
+    const numbers = [...new Set([...moved, ...again])].filter(
+      (page) => page >= 1 && page <= pageCount()
+    );
+    again.clear();
+    totals.clear();
+    failed = await readAll(numbers);
+    // the moved songs are found once nothing changes while looking for them
+    settled =
+      !again.size && (!moved.size || new Set(totals.values()).size === 1);
+  }
   const unlisted = unlistedSongs();
   const now = Date.now();
   const truncated =
-    !covered || first.total > pages * PAGE_SIZE || keys.size >= MAX_KEYS;
+    !readable() ||
+    !settled ||
+    most > MAX_PAGES * PAGE_SIZE ||
+    keys.size >= MAX_KEYS;
   if (truncated || failed > 0) {
     // a short index quietly shows owned songs as missing: say so
     logger.warn('Owned song index does not cover the whole library', {
       label: 'Music API',
-      librarySongs: first.total,
+      librarySongs: most,
       indexedKeys: keys.size,
       pagesRead: pages - failed,
       pagesFailed: failed,
       unlisted,
+      changedDuringRead: most - least,
       truncated,
     });
   }
   return {
     keys,
     builtAt: now,
-    deltaAt: now,
-    total: first.total,
+    // songs added during the read are among the newest: look at those first
+    deltaAt: most > least ? 0 : now,
+    total: least,
     unlisted,
     complete: failed === 0 && !truncated,
   };

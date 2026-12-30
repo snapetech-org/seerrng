@@ -317,13 +317,102 @@ describe('owned songs by artist and title', () => {
       );
     });
 
-    it('defers planning when the second read differs or too much is missing', async () => {
+    it('defers planning when every read differs or too much is missing', async () => {
       let reads = 0;
-      const changing = library(() => (reads++ ? 1 : 2));
+      const changing = library(() => (reads++ % 2) + 1);
       assert.equal(await strict(changing.aurral, 'changing'), null);
+      assert.equal(changing.calls.length, 6);
       const many = library(() => 8);
       assert.equal(await strict(many.aurral, 'many'), null);
       assert.equal(many.calls.length, 2);
+    });
+
+    describe('while the library changes', () => {
+      // a library of songs in title order that `change` edits before a read
+      const live = (
+        size: number,
+        change: (songs: string[], page: number, read: number) => void
+      ) => {
+        const songs = Array.from(
+          { length: size },
+          (_, i) => 'Song ' + String(i).padStart(4, '0')
+        );
+        const added: string[] = [];
+        let read = 0;
+        const { aurral, calls } = fakeAurral(async (number, size, sort) => {
+          if (sort === 'name') {
+            const before = new Set(songs);
+            change(songs, number, (read += 1));
+            added.unshift(...songs.filter((title) => !before.has(title)));
+            songs.sort();
+          }
+          const titles =
+            sort === 'newest'
+              ? [...added, ...songs.filter((title) => !added.includes(title))]
+              : songs;
+          return {
+            page: number,
+            total: songs.length,
+            hasMore: number * size < songs.length,
+            items: titles
+              .slice((number - 1) * size, number * size)
+              .map((title) => song(title, 'Band')),
+          };
+        });
+        return { aurral, calls, songs };
+      };
+      const missingFrom = (keys: ReadonlySet<string> | null, songs: string[]) =>
+        songs.filter((title) => !keys?.has(ownedSongKey('Band', title)));
+
+      it('keeps a song that moved to a page already read', async () => {
+        const { aurral, calls, songs } = live(1000, (list, _page, read) => {
+          if (read === 6) list.splice(10, 3);
+        });
+        const keys = await strict(aurral, 'removed');
+        assert.ok(keys);
+        assert.deepEqual(missingFrom(keys, songs), []);
+        assert.ok(calls.length < 20);
+      });
+
+      it('finds songs added in front of the read, and a new last page', async () => {
+        const { aurral, songs } = live(1000, (list, _page, read) => {
+          if (read === 6) list.push('Song 0001 b', 'Song 0002 b');
+        });
+        const keys = await strict(aurral, 'added');
+        assert.ok(keys);
+        assert.equal(songs.length, 1002);
+        assert.deepEqual(missingFrom(keys, songs), []);
+      });
+
+      it('settles after changes during the second read too', async () => {
+        const { aurral, songs } = live(1000, (list, _page, read) => {
+          if (read === 6 || read === 11) list.splice(20, 1);
+        });
+        const keys = await strict(aurral, 'twice');
+        assert.ok(keys);
+        assert.deepEqual(missingFrom(keys, songs), []);
+      });
+
+      it('keeps the last songs when it grows a page and shrinks again', async () => {
+        const { aurral, songs } = live(1000, (list, _page, read) => {
+          if (read === 3) list.push('Song 0001 b', 'Song 0002 b');
+          if (read === 11) list.splice(20, 4);
+        });
+        const keys = await strict(aurral, 'grown');
+        assert.ok(keys);
+        assert.equal(songs.length, 998);
+        assert.deepEqual(missingFrom(keys, songs), []);
+      });
+
+      it('defers planning when it changes on every read or by more than a page', async () => {
+        const busy = live(1000, (list) => list.splice(20, 1));
+        assert.equal(await strict(busy.aurral, 'busy'), null);
+        const large = live(1000, (list, _page, read) => {
+          if (read === 6) list.splice(0, 101);
+        });
+        assert.equal(await strict(large.aurral, 'large'), null);
+        assert.equal(large.calls.length, 10);
+      });
     });
 
     it('defers planning when the newest page misses more than that', async () => {
