@@ -26,9 +26,12 @@ const season = {
 } as TvdbSeasonDetails;
 
 type TvdbSeasonInternals = {
-  processSeasons: (
-    details: TvdbTvDetails
-  ) => { season_number: number; air_date: string }[];
+  processSeasons: (details: TvdbTvDetails) => {
+    id: number;
+    name: string;
+    season_number: number;
+    air_date: string;
+  }[];
   getSeasonWithTranslation: (
     tvdbId: number,
     tvId: number,
@@ -83,6 +86,37 @@ describe('TVDB season response bounds', () => {
       [
         [1, '2014-03-19'],
         [2, ''],
+      ]
+    );
+  });
+
+  it('preserves distinct TVDB season IDs and supplies readable names', () => {
+    const tvdb = new Tvdb();
+    const details = {
+      id: 456094,
+      seasons: [
+        { id: 456100, number: 0, name: '', type: { type: 'official' } },
+        {
+          id: 456101,
+          number: 1,
+          name: 'Series One',
+          type: { type: 'official' },
+        },
+        { id: 456102, number: 2, type: { type: 'official' } },
+      ],
+      episodes: [],
+    } as unknown as TvdbTvDetails;
+
+    const seasons = (tvdb as unknown as TvdbSeasonInternals).processSeasons(
+      details
+    );
+
+    assert.deepEqual(
+      seasons.map(({ id, name, season_number }) => [id, name, season_number]),
+      [
+        [456100, 'Specials', 0],
+        [456101, 'Series One', 1],
+        [456102, 'Season 2', 2],
       ]
     );
   });

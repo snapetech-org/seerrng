@@ -186,6 +186,7 @@ export interface TvdbSeasonDetails {
   seriesId: number;
   type: TvdbType;
   number: number;
+  name?: string;
   nameTranslations: string[];
   overviewTranslations: string[];
   image: string;
