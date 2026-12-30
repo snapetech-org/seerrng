@@ -1770,12 +1770,15 @@ for (const scenario of ['eligible', 'owned season', 'owned episode']) {
   });
 }
 
-// When only Specials is missing, the shortcut says so: it must not read
-// "1 missing season" next to "Every season on Plex".
+// When only Specials is missing, the shortcut and availability status both
+// reflect that Specials are separate from the numbered seasons.
 const specialsOnly = {
-  en: { button: 'Request Specials', every: 'Every season on Plex' },
-  fr: { button: 'Demander les épisodes spéciaux', every: null },
-  ar: { button: 'طلب الحلقات الخاصة', every: null },
+  en: { button: 'Request Specials', partly: 'Partly on Plex' },
+  fr: {
+    button: 'Demander les épisodes spéciaux',
+    partly: 'Partiellement sur Plex',
+  },
+  ar: { button: 'طلب الحلقات الخاصة', partly: 'متوفر جزئيًا على Plex' },
 } as const;
 for (const locale of ['en', 'fr', 'ar'] as const) {
   test(`only Specials missing: the shortcut says Request Specials in ${locale}`, async ({
@@ -1805,8 +1808,10 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
     await expect(
       page.getByRole('button', { name: /missing season/ })
     ).toHaveCount(0);
-    if (labels.every)
-      await expect(page.getByText(labels.every).first()).toBeVisible();
+    await expect(page.getByText('Every season on Plex')).toHaveCount(0);
+    await expect(
+      page.getByTestId('tv-details-card').getByText(labels.partly)
+    ).toBeVisible();
     await request.click();
     await expect
       .poll(() => posts.filter((post) => post.path === '/request').length)
