@@ -390,3 +390,75 @@ test('Readarr-compatible and LazyLibrarian sources cover their configured format
     ['Readarr Compatible Ebook', 'LazyLibrarian Audiobook']
   );
 });
+
+test('Readarr-compatible books show their author and a cover', async () => {
+  settings.audiobookshelf = undefined;
+  settings.readarr = [
+    { ...settings.readarr[0], id: 41, backend: 'readarr' },
+    { ...settings.readarr[0], id: 42, backend: 'lazylibrarian' },
+  ];
+  const statistics = { ebookFileCount: 1 };
+  mock.method(ReadarrAPI.prototype, 'getBooksPage', async () => ({
+    books: [
+      {
+        id: 410,
+        foreignBookId: 'fixture:410',
+        title: 'A Long Winter',
+        authorTitle: 'writer, some a. A Long Winter',
+        author: { authorName: 'Some A. Writer' },
+        statistics,
+      },
+      {
+        id: 411,
+        foreignBookId: 'fixture:411',
+        title: 'A Short Summer',
+        authorTitle: 'Writer, Some A. A Short Summer',
+        statistics,
+      },
+    ],
+    totalCount: 2,
+  }));
+  const covers = mock.method(
+    ReadarrAPI.prototype,
+    'getBookCover',
+    async (bookId: number) => {
+      if (bookId !== 410) throw new Error('No cover path worked');
+      return { imageBuffer: Buffer.from('cover'), contentType: 'image/jpeg' };
+    }
+  );
+
+  const page = await request(app)
+    .get('/api/v1/my-books/sources/service:41/items?format=ebook')
+    .expect(200);
+  assert.deepEqual(
+    page.body.items.map(({ author, cover }: Record<string, string>) => [
+      author,
+      cover,
+    ]),
+    [
+      ['Some A. Writer', '/api/v1/my-books/sources/service:41/items/410/cover'],
+      ['Some A. Writer', '/api/v1/my-books/sources/service:41/items/411/cover'],
+    ]
+  );
+
+  const cover = await request(app).get(page.body.items[0].cover).expect(200);
+  assert.equal(cover.get('Content-Type'), 'image/jpeg');
+  assert.equal(cover.get('Cache-Control'), 'private, max-age=3600');
+  assert.deepEqual(cover.body, Buffer.from('cover'));
+  await request(app).get(page.body.items[1].cover).expect(404);
+  assert.equal(covers.mock.callCount(), 2);
+
+  const items = '/api/v1/my-books/sources';
+  await request(app).get(`${items}/service:42/items/410/cover`).expect(404);
+  await request(app).get(`${items}/service:99/items/410/cover`).expect(404);
+  await request(app).get(`${items}/service:41/items/0/cover`).expect(400);
+  await request(app).get(`${items}/auto/items/410/cover`).expect(400);
+  const enabled = settings.main.enabledMediaCategories;
+  settings.main.enabledMediaCategories = { ...enabled, ebook: false };
+  try {
+    await request(app).get(`${items}/service:41/items/410/cover`).expect(404);
+  } finally {
+    settings.main.enabledMediaCategories = enabled;
+  }
+  assert.equal(covers.mock.callCount(), 2);
+});

@@ -12,8 +12,8 @@ export const isAddableBookshelfLookupResult = (
     result.editions?.some((edition) => !!edition.foreignEditionId?.trim())
   );
 
-const parseAuthorName = (
-  result: ReadarrBookLookupResult
+export const parseAuthorName = (
+  result: Pick<ReadarrBookLookupResult, 'authorTitle' | 'title'>
 ): string | undefined => {
   const authorTitle = result.authorTitle?.trim();
   if (!authorTitle) return undefined;

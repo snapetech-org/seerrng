@@ -699,6 +699,11 @@ body.is-detail .tabbar {
   overflow: hidden;
   overflow-wrap: anywhere;
 }
+/* a square cover has room for four whole lines */
+.poster.sq .nocover::before {
+  font-size: clamp(12px, 10cqw, 22px);
+  -webkit-line-clamp: 4;
+}
 .nocover::after {
   content: attr(data-sub);
   max-width: 70%;

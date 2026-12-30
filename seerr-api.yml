@@ -12124,6 +12124,23 @@ paths:
           description: The Audiobookshelf connection is missing
         '502':
           description: The selected book library could not complete the request
+  /my-books/sources/{sourceId}/items/{bookId}/cover:
+    get:
+      summary: Read the cover of a book from a configured Readarr-compatible library
+      parameters:
+        - in: path
+          name: sourceId
+          required: true
+          schema: { type: string, pattern: '^service:(0|[1-9][0-9]{0,9})$' }
+        - in: path
+          name: bookId
+          required: true
+          schema: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Cover image
+        '404':
+          description: The library has no cover for this book
   /my-books/libraries:
     get:
       summary: List book libraries accessible to the connected Audiobookshelf account
