@@ -464,6 +464,13 @@ Core:
 - Sonarr for TV automation.
 - SQLite or PostgreSQL for the application database.
 
+<table>
+<tr>
+<td width="69%" align="center" valign="top"><a href="docs/readme/plex-sign-in.png"><img src="docs/readme/plex-sign-in.png" alt="The SeerrNG Lumen setup screen with Plex selected" width="100%" /></a><br /><sub>Plex sign-in</sub></td>
+<td width="31%" align="center" valign="top"><a href="docs/readme/emby-connection.png"><img src="docs/readme/emby-connection.png" alt="Mobile SeerrNG server address, port and sign-in controls for Emby" width="100%" /></a><br /><sub>Emby connection</sub></td>
+</tr>
+</table>
+
 An empty SeerrNG database can be provisioned with a Jellyfin or Emby connection
 already stored in `settings.json`. The first administrator sign-in preserves
 that connection and any existing media-server API key; SeerrNG creates an API
