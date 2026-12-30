@@ -1516,3 +1516,11 @@ jobs:
                 color: 16742144
               }]
             }' | python3 scripts/discord_release_route.py SeerrNG "$TAG" -
+
+  freebsd-archive:
+    needs: [publish-release]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/freebsd.yml
+    with:
+      freebsd_tag: ${{ inputs.tag || github.ref_name }}
