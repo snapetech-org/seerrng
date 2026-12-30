@@ -85,6 +85,7 @@ import {
   isDestinationCoveredByActiveRequest,
   type RequestDestination,
 } from '@server/lib/requestDestination';
+import { isConfiguredRequestDestinationDefault } from '@server/lib/requestDestinationPreferences';
 import {
   canRequestFromService,
   type RequestServiceType,
@@ -728,6 +729,81 @@ export class MediaRequest {
       throw new Error('User missing from request context.');
     }
 
+    const requestDestinationDefaults =
+      requestUser.settings?.requestDestinationDefaults;
+    const requestDestinationDefaultKey =
+      requestBody.mediaType === MediaType.MOVIE
+        ? requestBody.is4k
+          ? 'movie4k'
+          : 'movie'
+        : requestBody.mediaType === MediaType.TV
+          ? requestBody.is4k
+            ? 'tv4k'
+            : 'tv'
+          : requestBody.mediaType === MediaType.MUSIC
+            ? 'music'
+            : requestBody.mediaType === MediaType.COMIC
+              ? 'comic'
+              : requestBody.mediaType === MediaType.MAGAZINE
+                ? 'magazine'
+                : requestBody.mediaType === MediaType.ADULT
+                  ? 'adult'
+                  : requestBody.mediaType === MediaType.SPORTS
+                    ? 'sports'
+                    : requestBody.format === 'audiobook'
+                      ? 'audiobook'
+                      : 'ebook';
+    const storedRequestDestinationPreference =
+      requestUser.settings?.requestDestinationDefaults?.[
+        requestDestinationDefaultKey
+      ];
+    const requestDestinationPreference =
+      canUseAdvancedRequestOptions(requestUser) &&
+      isConfiguredRequestDestinationDefault(
+        settings,
+        storedRequestDestinationPreference,
+        {
+          is4k: requestBody.is4k,
+          bookFormat: requestBody.format,
+        }
+      )
+        ? storedRequestDestinationPreference
+        : undefined;
+    const requestDestinationPreferenceServiceType =
+      requestBody.serverId == null ||
+      requestBody.serverId === requestDestinationPreference?.serverId
+        ? requestDestinationPreference?.serviceType
+        : undefined;
+    if (
+      requestBody.serverId == null &&
+      requestDestinationPreference &&
+      !(
+        requestBody.mediaType === MediaType.BOOK &&
+        requestBody.format === 'both'
+      )
+    ) {
+      requestBody.serverId = requestDestinationPreference.serverId;
+    }
+    const defaultBookServiceFor = (
+      format: 'ebook' | 'audiobook',
+      catalogServiceId?: number
+    ) => {
+      const preference = requestDestinationDefaults?.[format];
+      const preferredService =
+        canUseAdvancedRequestOptions(requestUser) &&
+        preference?.serviceType === 'readarr'
+          ? settings.readarr.find(
+              (service) =>
+                service.id === preference.serverId &&
+                readarrServiceSupportsFormat(service, format)
+            )
+          : undefined;
+      return (
+        preferredService ??
+        defaultBookDestination(settings.readarr, catalogServiceId, format)
+      );
+    };
+
     const requesterTagOnly = requestBody.requesterTagOnly === true;
     if (requesterTagOnly) {
       if (
@@ -1299,11 +1375,7 @@ export class MediaRequest {
             )
           : undefined;
       const defaultBookshelfFor = (serviceType: 'ebook' | 'audiobook') =>
-        defaultBookDestination(
-          settings.readarr,
-          bookshelfCatalogServiceId,
-          serviceType
-        );
+        defaultBookServiceFor(serviceType, bookshelfCatalogServiceId);
       const services: {
         serviceType: ServarrServiceType;
         serviceId: number;
@@ -1329,27 +1401,36 @@ export class MediaRequest {
           'radarr',
           useAdvancedOptions && requestBody.serverId != null
             ? requestBody.serverId
-            : settings.radarr.find(
+            : (settings.radarr.find(
                 ({ is4k, isDefault }) =>
                   isDefault && Boolean(is4k) === Boolean(requestBody.is4k)
-              )?.id
+              )?.id ??
+                settings.radarr.find(
+                  ({ is4k }) => Boolean(is4k) === Boolean(requestBody.is4k)
+                )?.id)
         );
       } else if (requestBody.mediaType === MediaType.TV) {
         addService(
           'sonarr',
           useAdvancedOptions && requestBody.serverId != null
             ? requestBody.serverId
-            : settings.sonarr.find(
+            : (settings.sonarr.find(
                 ({ is4k, isDefault }) =>
                   isDefault && Boolean(is4k) === Boolean(requestBody.is4k)
-              )?.id
+              )?.id ??
+                settings.sonarr.find(
+                  ({ is4k }) => Boolean(is4k) === Boolean(requestBody.is4k)
+                )?.id)
         );
       } else if (requestBody.mediaType === MediaType.SPORTS) {
         addService(
           'sportarr',
           useAdvancedOptions && requestBody.serverId != null
             ? requestBody.serverId
-            : settings.sportarr.find(({ isDefault }) => isDefault)?.id
+            : (
+                settings.sportarr.find(({ isDefault }) => isDefault) ??
+                settings.sportarr[0]
+              )?.id
         );
       } else if (requestBody.mediaType === MediaType.MUSIC) {
         const requestedServerId =
@@ -1357,15 +1438,24 @@ export class MediaRequest {
             ? requestBody.serverId
             : undefined;
         const requestedLidarr =
-          requestedServerId != null
+          requestedServerId != null &&
+          (!requestDestinationPreferenceServiceType ||
+            requestDestinationPreferenceServiceType === 'lidarr')
             ? settings.lidarr.find(({ id }) => id === requestedServerId)
             : undefined;
         const requestedAurral =
-          requestedServerId != null && !requestedLidarr
+          requestedServerId != null &&
+          !requestedLidarr &&
+          (!requestDestinationPreferenceServiceType ||
+            requestDestinationPreferenceServiceType === 'aurral')
             ? settings.aurral.find(({ id }) => id === requestedServerId)
             : undefined;
         const requestedDroppedNeedle =
-          requestedServerId != null && !requestedLidarr && !requestedAurral
+          requestedServerId != null &&
+          !requestedLidarr &&
+          !requestedAurral &&
+          (!requestDestinationPreferenceServiceType ||
+            requestDestinationPreferenceServiceType === 'droppedneedle')
             ? settings.droppedneedle.find(({ id }) => id === requestedServerId)
             : undefined;
         if (requestedLidarr) {
@@ -1396,6 +1486,21 @@ export class MediaRequest {
             settings.lidarr.length === 0
           ) {
             addService('droppedneedle', settings.droppedneedle[0].id);
+          } else {
+            const firstMusicService =
+              settings.lidarr[0] ??
+              settings.aurral[0] ??
+              settings.droppedneedle[0];
+            if (firstMusicService) {
+              addService(
+                settings.lidarr.includes(firstMusicService as never)
+                  ? 'lidarr'
+                  : settings.aurral.includes(firstMusicService as never)
+                    ? 'aurral'
+                    : 'droppedneedle',
+                firstMusicService.id
+              );
+            }
           }
         }
       } else if (requestBody.mediaType === MediaType.ADULT) {
@@ -1403,7 +1508,10 @@ export class MediaRequest {
           'whisparr',
           useAdvancedOptions && requestBody.serverId != null
             ? requestBody.serverId
-            : settings.whisparr.find(({ isDefault }) => isDefault)?.id
+            : (
+                settings.whisparr.find(({ isDefault }) => isDefault) ??
+                settings.whisparr[0]
+              )?.id
         );
       } else if (requestBody.mediaType === MediaType.COMIC) {
         const requestedServerId =
@@ -1411,15 +1519,24 @@ export class MediaRequest {
             ? requestBody.serverId
             : undefined;
         const requestedMylar =
-          requestedServerId != null
+          requestedServerId != null &&
+          (!requestDestinationPreferenceServiceType ||
+            requestDestinationPreferenceServiceType === 'mylar')
             ? settings.mylar.find(({ id }) => id === requestedServerId)
             : undefined;
         const requestedKapowarr =
-          requestedServerId != null && !requestedMylar
+          requestedServerId != null &&
+          !requestedMylar &&
+          (!requestDestinationPreferenceServiceType ||
+            requestDestinationPreferenceServiceType === 'kapowarr')
             ? settings.kapowarr.find(({ id }) => id === requestedServerId)
             : undefined;
         const requestedBackIssue =
-          requestedServerId != null && !requestedMylar && !requestedKapowarr
+          requestedServerId != null &&
+          !requestedMylar &&
+          !requestedKapowarr &&
+          (!requestDestinationPreferenceServiceType ||
+            requestDestinationPreferenceServiceType === 'backissue')
             ? settings.backissue.find(({ id }) => id === requestedServerId)
             : undefined;
 
@@ -1439,6 +1556,12 @@ export class MediaRequest {
             addService('kapowarr', defaultKapowarr.id);
           } else if (defaultBackIssue) {
             addService('backissue', defaultBackIssue.id);
+          } else if (settings.mylar[0]) {
+            addService('mylar', settings.mylar[0].id);
+          } else if (settings.kapowarr[0]) {
+            addService('kapowarr', settings.kapowarr[0].id);
+          } else if (settings.backissue[0]) {
+            addService('backissue', settings.backissue[0].id);
           }
         }
         // A requested serverId matching neither array locks nothing here;
@@ -1543,20 +1666,27 @@ export class MediaRequest {
         ? requestBody.serverId
         : undefined;
       const requestedLidarr =
-        requestedServerId !== undefined && requestedServerId !== null
+        requestedServerId !== undefined &&
+        requestedServerId !== null &&
+        (!requestDestinationPreferenceServiceType ||
+          requestDestinationPreferenceServiceType === 'lidarr')
           ? settings.lidarr.find((lidarr) => lidarr.id === requestedServerId)
           : undefined;
       const requestedAurral =
         requestedServerId !== undefined &&
         requestedServerId !== null &&
-        !requestedLidarr
+        !requestedLidarr &&
+        (!requestDestinationPreferenceServiceType ||
+          requestDestinationPreferenceServiceType === 'aurral')
           ? settings.aurral.find((aurral) => aurral.id === requestedServerId)
           : undefined;
       const requestedDroppedNeedle =
         requestedServerId !== undefined &&
         requestedServerId !== null &&
         !requestedLidarr &&
-        !requestedAurral
+        !requestedAurral &&
+        (!requestDestinationPreferenceServiceType ||
+          requestDestinationPreferenceServiceType === 'droppedneedle')
           ? settings.droppedneedle.find((dn) => dn.id === requestedServerId)
           : undefined;
 
@@ -1574,35 +1704,28 @@ export class MediaRequest {
         );
       }
 
-      const fallbackAurral =
-        !defaultAurral &&
-        !defaultDroppedNeedle &&
-        !defaultLidarr &&
-        settings.lidarr.length === 0
-          ? settings.aurral[0]
-          : undefined;
-      const fallbackDroppedNeedle =
-        !defaultAurral &&
-        !defaultDroppedNeedle &&
-        !defaultLidarr &&
-        !fallbackAurral &&
-        settings.lidarr.length === 0
-          ? settings.droppedneedle[0]
+      const fallbackMusicService =
+        !defaultAurral && !defaultDroppedNeedle && !defaultLidarr
+          ? settings.lidarr[0]
+            ? { serviceType: 'lidarr' as const, server: settings.lidarr[0] }
+            : settings.aurral[0]
+              ? { serviceType: 'aurral' as const, server: settings.aurral[0] }
+              : settings.droppedneedle[0]
+                ? {
+                    serviceType: 'droppedneedle' as const,
+                    server: settings.droppedneedle[0],
+                  }
+                : undefined
           : undefined;
 
       if (
         !defaultLidarr &&
         !defaultAurral &&
         !defaultDroppedNeedle &&
-        !fallbackAurral &&
-        !fallbackDroppedNeedle &&
+        !fallbackMusicService &&
         requestedServerId == null
       ) {
-        throw new ServiceConfigurationError(
-          settings.aurral.length > 0 || settings.droppedneedle.length > 0
-            ? 'No default music server configured.'
-            : 'No default Lidarr server configured.'
-        );
+        throw new ServiceConfigurationError('No music server is configured.');
       }
 
       const selectedMusicService:
@@ -1623,12 +1746,7 @@ export class MediaRequest {
                 ? { serviceType: 'droppedneedle', server: defaultDroppedNeedle }
                 : defaultLidarr
                   ? { serviceType: 'lidarr', server: defaultLidarr }
-                  : fallbackAurral
-                    ? { serviceType: 'aurral', server: fallbackAurral }
-                    : {
-                        serviceType: 'droppedneedle',
-                        server: fallbackDroppedNeedle!,
-                      };
+                  : fallbackMusicService!;
 
       const serverId = selectedMusicService.server.id;
       const isAurral =
@@ -1907,11 +2025,7 @@ export class MediaRequest {
         requestBody.mediaId?.toString() ?? ''
       )?.serviceId;
       const findBookshelfService = (serviceType: 'ebook' | 'audiobook') =>
-        defaultBookDestination(
-          settings.readarr,
-          bookshelfCatalogServiceId,
-          serviceType
-        );
+        defaultBookServiceFor(serviceType, bookshelfCatalogServiceId);
       const defaultReadarr = findBookshelfService(requestedServiceType);
       const defaultEbookReadarr = findBookshelfService('ebook');
       const defaultAudiobookReadarr = findBookshelfService('audiobook');
@@ -2377,14 +2491,22 @@ export class MediaRequest {
         MylarSettings | KapowarrSettings | BackIssueSettings | undefined;
 
       if (requestedServerId != null) {
-        const requestedMylar = settings.mylar.find(
-          ({ id }) => id === requestedServerId
-        );
-        const requestedKapowarr = requestedMylar
-          ? undefined
-          : settings.kapowarr.find(({ id }) => id === requestedServerId);
+        const requestedMylar =
+          requestDestinationPreferenceServiceType === undefined ||
+          requestDestinationPreferenceServiceType === 'mylar'
+            ? settings.mylar.find(({ id }) => id === requestedServerId)
+            : undefined;
+        const requestedKapowarr =
+          !requestedMylar &&
+          (requestDestinationPreferenceServiceType === undefined ||
+            requestDestinationPreferenceServiceType === 'kapowarr')
+            ? settings.kapowarr.find(({ id }) => id === requestedServerId)
+            : undefined;
         const requestedBackIssue =
-          !requestedMylar && !requestedKapowarr
+          !requestedMylar &&
+          !requestedKapowarr &&
+          (requestDestinationPreferenceServiceType === undefined ||
+            requestDestinationPreferenceServiceType === 'backissue')
             ? settings.backissue.find(({ id }) => id === requestedServerId)
             : undefined;
         if (!requestedMylar && !requestedKapowarr && !requestedBackIssue) {
@@ -2412,6 +2534,15 @@ export class MediaRequest {
         } else if (defaultBackIssue) {
           comicBackendType = 'backissue';
           selectedServer = defaultBackIssue;
+        } else if (settings.mylar[0]) {
+          comicBackendType = 'mylar';
+          selectedServer = settings.mylar[0];
+        } else if (settings.kapowarr[0]) {
+          comicBackendType = 'kapowarr';
+          selectedServer = settings.kapowarr[0];
+        } else if (settings.backissue[0]) {
+          comicBackendType = 'backissue';
+          selectedServer = settings.backissue[0];
         }
       }
 
@@ -2632,7 +2763,8 @@ export class MediaRequest {
         : undefined;
       const selectedServer =
         requestedServerId == null
-          ? settings.lazylibrarian.find((service) => service.isDefault)
+          ? (settings.lazylibrarian.find((service) => service.isDefault) ??
+            settings.lazylibrarian[0])
           : settings.lazylibrarian.find(
               (service) => service.id === requestedServerId
             );
@@ -2770,7 +2902,8 @@ export class MediaRequest {
         : undefined;
       const selectedServer =
         requestedServerId == null
-          ? settings.whisparr.find(({ isDefault }) => isDefault)
+          ? (settings.whisparr.find(({ isDefault }) => isDefault) ??
+            settings.whisparr[0])
           : settings.whisparr.find(({ id }) => id === requestedServerId);
       if (!selectedServer) {
         throw new ServiceConfigurationError(
@@ -2983,7 +3116,9 @@ export class MediaRequest {
         );
       }
       const selectedServer =
-        requestedServer ?? settings.sportarr.find(({ isDefault }) => isDefault);
+        requestedServer ??
+        settings.sportarr.find(({ isDefault }) => isDefault) ??
+        settings.sportarr[0];
       if (!selectedServer) {
         throw new ServiceConfigurationError(
           'No default Sportarr server is configured for sports requests.'
@@ -3360,11 +3495,15 @@ export class MediaRequest {
     const useAdvancedOptions =
       !requesterTagOnly && canUseAdvancedRequestOptions(user);
     const defaultRadarr = requestBody.is4k
-      ? settings.radarr.find((r) => r.is4k && r.isDefault)
-      : settings.radarr.find((r) => !r.is4k && r.isDefault);
+      ? (settings.radarr.find((r) => r.is4k && r.isDefault) ??
+        settings.radarr.find((r) => r.is4k))
+      : (settings.radarr.find((r) => !r.is4k && r.isDefault) ??
+        settings.radarr.find((r) => !r.is4k));
     const defaultSonarr = requestBody.is4k
-      ? settings.sonarr.find((s) => s.is4k && s.isDefault)
-      : settings.sonarr.find((s) => !s.is4k && s.isDefault);
+      ? (settings.sonarr.find((s) => s.is4k && s.isDefault) ??
+        settings.sonarr.find((s) => s.is4k))
+      : (settings.sonarr.find((s) => !s.is4k && s.isDefault) ??
+        settings.sonarr.find((s) => !s.is4k));
     const defaultServer =
       requestBody.mediaType === MediaType.MOVIE ? defaultRadarr : defaultSonarr;
     const requestedServerId =

@@ -5644,7 +5644,7 @@ describe('POST /request', () => {
     assert.strictEqual(await getRepository(MediaRequest).count(), 2);
   });
 
-  it('rejects music requests without a default Lidarr server', async (t) => {
+  it('rejects music requests when no server is configured', async (t) => {
     const settings = getSettings();
     settings.lidarr = [];
     const getAlbumMock = mock.method(
@@ -5669,7 +5669,7 @@ describe('POST /request', () => {
     });
 
     assert.strictEqual(res.status, 400);
-    assert.match(res.body.message, /no default lidarr/i);
+    assert.match(res.body.message, /no music server is configured/i);
     assert.strictEqual(await getRepository(MediaRequest).count(), 0);
   });
 

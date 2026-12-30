@@ -62,6 +62,45 @@ export interface UserSettingsCardTextResponse {
 
 export type UserRequestRootFolders = Record<string, string>;
 
+export const REQUEST_DESTINATION_DEFAULT_KEYS = [
+  'movie',
+  'movie4k',
+  'tv',
+  'tv4k',
+  'music',
+  'ebook',
+  'audiobook',
+  'comic',
+  'magazine',
+  'sports',
+  'adult',
+] as const;
+
+export type RequestDestinationDefaultKey =
+  (typeof REQUEST_DESTINATION_DEFAULT_KEYS)[number];
+export type RequestDestinationDefaultServiceType =
+  | 'radarr'
+  | 'sonarr'
+  | 'sportarr'
+  | 'lidarr'
+  | 'aurral'
+  | 'droppedneedle'
+  | 'readarr'
+  | 'mylar'
+  | 'kapowarr'
+  | 'backissue'
+  | 'lazylibrarian'
+  | 'whisparr';
+
+export interface UserRequestDestinationDefault {
+  serviceType: RequestDestinationDefaultServiceType;
+  serverId: number;
+}
+
+export type UserRequestDestinationDefaults = Partial<
+  Record<RequestDestinationDefaultKey, UserRequestDestinationDefault>
+>;
+
 export const LUMEN_DISCOVER_ROWS = [
   'hero',
   'newOnPlex',
@@ -214,6 +253,7 @@ export interface UserSettingsGeneralResponse {
   watchlistSyncMagazines?: boolean;
   cardTextVisibility?: UserSettingsCardTextResponse;
   requestRootFolders?: UserRequestRootFolders;
+  requestDestinationDefaults?: UserRequestDestinationDefaults;
   lumenPreferences?: UserLumenPreferences | null;
 }
 

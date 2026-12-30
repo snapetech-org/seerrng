@@ -145,7 +145,11 @@ for (const language of locales) {
     await expect(
       sheet.getByRole('heading', { name: 'The Rings of Power' })
     ).toBeVisible();
-    await expect(sheet.getByText('Season 1', { exact: true })).toBeVisible();
+    await expect(
+      sheet
+        .getByTestId('request-full-season-fallback')
+        .getByRole('checkbox', { name: /Season 1/ })
+    ).toBeVisible();
     await expect(sheet.getByText(failureCopy, { exact: true })).toBeVisible();
     if (process.env.LUMEN_CAPTURE) {
       await page.waitForTimeout(400);

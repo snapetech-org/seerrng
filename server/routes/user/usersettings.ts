@@ -32,10 +32,12 @@ import type {
   DetailDisclosureMediaType,
   EpisodeQueueAccessResponse,
   MovieMaturityLimit,
+  RequestDestinationDefaultKey,
   TvMaturityLimit,
   TvSeasonWatchGateAccessResponse,
   UserLumenPreferences,
   UserPreferredLanguages,
+  UserRequestDestinationDefaults,
   UserRequestRootFolders,
   UserSettingsCardTextResponse,
   UserSettingsDetailDisclosureResponse,
@@ -47,6 +49,7 @@ import type {
 } from '@server/interfaces/api/userSettingsInterfaces';
 import {
   LUMEN_DISCOVER_ROWS,
+  REQUEST_DESTINATION_DEFAULT_KEYS,
   mediaFilterScopes,
   mediaFilterValues,
   type MediaFilterScope,
@@ -1299,6 +1302,81 @@ const parseRequestRootFolders = (
   return { value };
 };
 
+const requestDestinationDefaultServiceTypes: Record<
+  RequestDestinationDefaultKey,
+  readonly string[]
+> = {
+  movie: ['radarr'],
+  movie4k: ['radarr'],
+  tv: ['sonarr'],
+  tv4k: ['sonarr'],
+  music: ['lidarr', 'aurral', 'droppedneedle'],
+  ebook: ['readarr'],
+  audiobook: ['readarr'],
+  comic: ['mylar', 'kapowarr', 'backissue'],
+  magazine: ['lazylibrarian'],
+  sports: ['sportarr'],
+  adult: ['whisparr'],
+};
+
+const parseRequestDestinationDefaults = (
+  input: unknown
+): { value: UserRequestDestinationDefaults } | { error: string } => {
+  if (input === null || input === undefined) return { value: {} };
+  if (typeof input !== 'object' || Array.isArray(input)) {
+    return { error: 'requestDestinationDefaults must be an object.' };
+  }
+
+  const source = input as Record<string, unknown>;
+  if (
+    Object.keys(source).some(
+      (key) =>
+        !(REQUEST_DESTINATION_DEFAULT_KEYS as readonly string[]).includes(key)
+    )
+  ) {
+    return {
+      error: 'requestDestinationDefaults contains an unsupported media type.',
+    };
+  }
+
+  const value: UserRequestDestinationDefaults = {};
+  for (const key of REQUEST_DESTINATION_DEFAULT_KEYS) {
+    if (!hasOwn(source, key) || source[key] === null) continue;
+    const preference = source[key];
+    if (
+      !preference ||
+      typeof preference !== 'object' ||
+      Array.isArray(preference)
+    ) {
+      return {
+        error: `requestDestinationDefaults.${key} must include a service and server ID.`,
+      };
+    }
+    const entry = preference as Record<string, unknown>;
+    if (
+      Object.keys(entry).length !== 2 ||
+      typeof entry.serviceType !== 'string' ||
+      !requestDestinationDefaultServiceTypes[key].includes(entry.serviceType) ||
+      typeof entry.serverId !== 'number' ||
+      !Number.isSafeInteger(entry.serverId) ||
+      entry.serverId < 0 ||
+      entry.serverId > MAX_REQUEST_ROOT_FOLDER_SERVICE_ID
+    ) {
+      return {
+        error: `requestDestinationDefaults.${key} is not a valid service destination.`,
+      };
+    }
+    value[key] = {
+      serviceType: entry.serviceType as NonNullable<
+        UserRequestDestinationDefaults[RequestDestinationDefaultKey]
+      >['serviceType'],
+      serverId: entry.serverId,
+    };
+  }
+
+  return { value };
+};
+
 const lumenPreferenceBooleanFields = [
   'narratorChoice',
   'hoverRequest',
@@ -1649,6 +1727,16 @@ const parseGeneralSettingsBody = (
     value.requestRootFolders = parsedRequestRootFolders.value;
   }
 
+  if (hasOwn(bodyObject, 'requestDestinationDefaults')) {
+    const parsedRequestDestinationDefaults = parseRequestDestinationDefaults(
+      bodyObject.requestDestinationDefaults
+    );
+    if ('error' in parsedRequestDestinationDefaults) {
+      return parsedRequestDestinationDefaults;
+    }
+    value.requestDestinationDefaults = parsedRequestDestinationDefaults.value;
+  }
+
   if (hasOwn(bodyObject, 'lumenPreferences')) {
     const parsedLumenPreferences = parseLumenPreferences(
       bodyObject.lumenPreferences
@@ -1949,6 +2037,51 @@ userSettingsRoutes.get<
   }
 });
 
+userSettingsRoutes.get<
+  { id: string },
+  UserRequestDestinationDefaults | { status: number; message: string }
+>(
+  '/request-destination-defaults',
+  isAuthenticated(),
+  async (req, res, next) => {
+    const userId = parseUserSettingsRouteId(req.params.id);
+    if (!userId) {
+      return res.status(404).json({ status: 404, message: 'User not found.' });
+    }
+
+    const actor = req.user!;
+    if (
+      actor.id !== userId &&
+      !actor.hasPermission(
+        [Permission.MANAGE_USERS, Permission.MANAGE_REQUESTS],
+        { type: 'or' }
+      )
+    ) {
+      return res.status(403).json({ status: 403, message: 'Access denied.' });
+    }
+
+    try {
+      const targetUser = await getRepository(User).findOne({
+        where: { id: userId },
+      });
+      if (!targetUser) {
+        return res
+          .status(404)
+          .json({ status: 404, message: 'User not found.' });
+      }
+
+      return res
+        .status(200)
+        .json(targetUser.settings?.requestDestinationDefaults ?? {});
+    } catch {
+      return next({
+        status: 500,
+        message: 'Unable to read request destination settings.',
+      });
+    }
+  }
+);
+
 userSettingsRoutes.get<{ id: string }, UserSettingsGeneralResponse>(
   '/main',
   isOwnProfileOrAdmin(),
@@ -2043,6 +2176,8 @@ userSettingsRoutes.get<{ id: string }, UserSettingsGeneralResponse>(
             watchlistSyncMagazines: user.settings?.watchlistSyncMagazines,
             cardTextVisibility: serializeCardTextVisibility(user.settings),
             requestRootFolders: user.settings?.requestRootFolders ?? {},
+            requestDestinationDefaults:
+              user.settings?.requestDestinationDefaults ?? {},
           });
         }
       );
@@ -2094,6 +2229,20 @@ userSettingsRoutes.post<
               status: 403,
               message:
                 "You do not have permission to modify this user's settings.",
+            });
+          }
+
+          if (
+            hasOwn(body, 'requestDestinationDefaults') &&
+            !user.hasPermission(
+              [Permission.REQUEST_ADVANCED, Permission.MANAGE_REQUESTS],
+              { type: 'or' }
+            )
+          ) {
+            return next({
+              status: 403,
+              message:
+                'Request destination defaults require permission to choose request options.',
             });
           }
 
@@ -2239,6 +2388,10 @@ userSettingsRoutes.post<
           if (hasOwn(body, 'requestRootFolders')) {
             user.settings.requestRootFolders = body.requestRootFolders ?? {};
           }
+          if (hasOwn(body, 'requestDestinationDefaults')) {
+            user.settings.requestDestinationDefaults =
+              body.requestDestinationDefaults ?? {};
+          }
           if (hasOwn(body, 'lumenPreferences')) {
             user.settings.lumenPreferences = body.lumenPreferences ?? null;
           }
@@ -2284,6 +2437,8 @@ userSettingsRoutes.post<
             watchlistSyncMagazines: savedUser.settings?.watchlistSyncMagazines,
             cardTextVisibility: serializeCardTextVisibility(savedUser.settings),
             requestRootFolders: savedUser.settings?.requestRootFolders ?? {},
+            requestDestinationDefaults:
+              savedUser.settings?.requestDestinationDefaults ?? {},
             email: savedUser.email,
           });
         }

@@ -22,6 +22,7 @@ import type {
 } from '@server/interfaces/api/serviceInterfaces';
 import type {
   UserPreferredLanguages,
+  UserRequestDestinationDefaults,
   UserRequestRootFolders,
 } from '@server/interfaces/api/userSettingsInterfaces';
 import type { OverrideRulesResult } from '@server/lib/overrideRules';
@@ -436,6 +437,20 @@ const AdvancedRequester = ({
   );
   const preferenceUserId =
     selectedUser?.id ?? requestUser?.id ?? currentUser?.id;
+  const requestDestinationDefaultKey =
+    type === 'movie'
+      ? is4k
+        ? 'movie4k'
+        : 'movie'
+      : type === 'tv'
+        ? is4k
+          ? 'tv4k'
+          : 'tv'
+        : type === 'music'
+          ? 'music'
+          : bookFormat === 'audiobook'
+            ? 'audiobook'
+            : 'ebook';
   const { data: requestUserLanguages } = useSWR<UserPreferredLanguages>(
     preferenceUserId
       ? `/api/v1/user/${preferenceUserId}/settings/preferred-languages`
@@ -444,6 +459,14 @@ const AdvancedRequester = ({
   const { data: requestUserRootFolders } = useSWR<UserRequestRootFolders>(
     preferenceUserId
       ? `/api/v1/user/${preferenceUserId}/settings/request-root-folders`
+      : null
+  );
+  const {
+    data: requestUserDestinationDefaults,
+    isLoading: requestUserDestinationDefaultsLoading,
+  } = useSWR<UserRequestDestinationDefaults>(
+    preferenceUserId
+      ? `/api/v1/user/${preferenceUserId}/settings/request-destination-defaults`
       : null
   );
   const folderSelectionContextRef = useRef({
@@ -612,13 +635,33 @@ const AdvancedRequester = ({
   }, [selectableUserData]);
 
   useEffect(() => {
+    if (requestUserDestinationDefaultsLoading) return;
     let defaultServer = data?.find((server) => {
       const formatMatches =
         type !== 'book' ||
         readarrServiceSupportsFormat(server, bookServiceType);
+      const requestDefault =
+        type === 'book'
+          ? (server.requestDefaultFormats?.includes(bookServiceType) ??
+            (server.isDefault && formatMatches))
+          : server.isDefault;
 
-      return server.isDefault && Boolean(server.is4k) === is4k && formatMatches;
+      return requestDefault && Boolean(server.is4k) === is4k && formatMatches;
     });
+
+    const preference =
+      requestUserDestinationDefaults?.[requestDestinationDefaultKey];
+    if (preference) {
+      const preferredServer = serviceServers.find((server) => {
+        const serverType =
+          type === 'music' ? server.backendType : serviceType;
+        return (
+          server.id === preference.serverId &&
+          serverType === preference.serviceType
+        );
+      });
+      if (preferredServer) defaultServer = preferredServer;
+    }
 
     if (!defaultServer && type === 'book') {
       defaultServer = data?.find((server) =>
@@ -651,9 +694,13 @@ const AdvancedRequester = ({
   }, [
     data,
     bookServiceType,
+    requestDestinationDefaultKey,
+    requestUserDestinationDefaults,
+    requestUserDestinationDefaultsLoading,
     reassignMissingServer,
     selectedServer,
     serviceServers,
+    serviceType,
     type,
   ]);
 
@@ -887,12 +934,13 @@ const AdvancedRequester = ({
 
     if (selectedUserChanged) {
       folderManuallySelected.current = false;
+      if (defaultOverrides?.server == null) setSelectedServer(null);
     }
 
     if (!isIgnoreQuotaVisible || selectedUserChanged) {
       setIgnoreQuota(false);
     }
-  }, [isIgnoreQuotaVisible, selectedUserId]);
+  }, [defaultOverrides?.server, isIgnoreQuotaVisible, selectedUserId]);
 
   useEffect(() => {
     if (selectedServer !== null || selectedUser) {

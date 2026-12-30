@@ -450,6 +450,28 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'you'
   ),
   entry(
+    'you-request-destinations',
+    'Default Request Destinations',
+    'lumen.account.requestDestinationDefaultsTitle',
+    'Choose which connected service receives requests in each category. Other configured services remain available in request options.',
+    [
+      'default service',
+      'request destination',
+      'radarr',
+      'sonarr',
+      'readarr',
+      'bookorbit',
+      'aurral',
+      'mylar',
+      'sports',
+    ],
+    '/me/account',
+    'request-destination-defaults',
+    'Requests',
+    'everyone',
+    'you'
+  ),
+  entry(
     'you-import-lists',
     'External Request Lists',
     'lumen.account.external.title',

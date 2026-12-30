@@ -8,6 +8,7 @@ import type {
   UserLumenPreferences,
   UserMediaFilterPins,
   UserPreferredLanguages,
+  UserRequestDestinationDefaults,
   UserRequestRootFolders,
   UserSettingsDetailDisclosuresByMedia,
 } from '@server/interfaces/api/userSettingsInterfaces';
@@ -291,6 +292,9 @@ export class UserSettings {
 
   @Column({ type: 'simple-json', nullable: true })
   public requestRootFolders?: UserRequestRootFolders;
+
+  @Column({ type: 'simple-json', nullable: true })
+  public requestDestinationDefaults?: UserRequestDestinationDefaults | null;
 
   @Column({
     type: 'text',

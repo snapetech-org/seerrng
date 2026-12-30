@@ -12,6 +12,7 @@ import type {
   ComicServiceOption,
   MagazineServiceOption,
   MusicServiceOption,
+  RequestDestinationServiceOption,
   ServiceCommonServer,
   ServiceCommonServerWithDetails,
   WhisparrServiceOption,
@@ -19,6 +20,10 @@ import type {
 import { getExternalRuntimeConfig } from '@server/lib/externalRuntimeConfig';
 import { getMusicQualityFromLabels } from '@server/lib/musicQuality';
 import { Permission } from '@server/lib/permissions';
+import {
+  applyUserRequestDestinationDefaults,
+  getDefaultReadarrServiceId,
+} from '@server/lib/requestDestinationPreferences';
 import { runWithCurrentServarrService } from '@server/lib/serviceAdmission';
 import {
   defaultReaderDeliverySettings,
@@ -36,6 +41,7 @@ import {
   classifyBookshelfProvider,
   getBookshelfProviderNotice,
 } from '@server/utils/bookshelfProvider';
+import { getReadarrServiceFormats } from '@server/utils/readarrService';
 import {
   parseNonNegativeRouteId,
   parsePositiveRouteId,
@@ -77,7 +83,10 @@ const canViewOperationalServiceDetails = (req: Request) =>
 
 const runServiceSummaryRead = <Result>(
   req: Request,
-  callback: (includeOperationalDetails: boolean) => Result | Promise<Result>
+  callback: (
+    includeOperationalDetails: boolean,
+    actor: User
+  ) => Result | Promise<Result>
 ): Promise<Result> => {
   const actorId = req.user?.id;
   if (!actorId) {
@@ -86,7 +95,10 @@ const runServiceSummaryRead = <Result>(
   const middlewareGrantedDetails = canViewOperationalServiceDetails(req);
 
   return runUserSecurityMutation(actorId, async () => {
-    const actor = await getRepository(User).findOneBy({ id: actorId });
+    const actor = await getRepository(User).findOne({
+      where: { id: actorId },
+      relations: { settings: true },
+    });
     if (!actor) {
       throw new UserMutationActorUnauthorizedError(
         'Service actor no longer exists.'
@@ -107,7 +119,8 @@ const runServiceSummaryRead = <Result>(
 
     return callback(
       middlewareGrantedDetails &&
-        actor.hasPermission(SERVICE_DETAILS_PERMISSIONS, { type: 'or' })
+        actor.hasPermission(SERVICE_DETAILS_PERMISSIONS, { type: 'or' }),
+      actor
     );
   });
 };
@@ -191,30 +204,39 @@ const filterServiceServer = (
 
 serviceRoutes.get('/radarr', async (req, res, next) => {
   try {
-    return await runServiceSummaryRead(req, (includeOperationalDetails) => {
-      const settings = getExternalRuntimeConfig();
-      const filteredRadarrServers: ServiceCommonServer[] = settings.radarr.map(
-        (radarr) =>
-          filterServiceServer(
-            {
-              id: radarr.id,
-              name: radarr.name,
-              is4k: radarr.is4k,
-              isAlt: radarr.is4k,
-              isDefault: radarr.isDefault,
-              activeDirectory: radarr.activeDirectory,
-              activeProfileId: radarr.activeProfileId,
-              activeTags: radarr.tags ?? [],
-              tagRequests: radarr.tagRequests,
-              requestButtonLabel: radarr.requestButtonLabel,
-              requestButtonAnimeOnly: radarr.requestButtonAnimeOnly ?? false,
-            },
-            includeOperationalDetails
-          )
-      );
+    return await runServiceSummaryRead(
+      req,
+      (includeOperationalDetails, actor) => {
+        const settings = getExternalRuntimeConfig();
+        const filteredRadarrServers: ServiceCommonServer[] =
+          settings.radarr.map((radarr) =>
+            filterServiceServer(
+              {
+                id: radarr.id,
+                name: radarr.name,
+                is4k: radarr.is4k,
+                isAlt: radarr.is4k,
+                isDefault: radarr.isDefault,
+                activeDirectory: radarr.activeDirectory,
+                activeProfileId: radarr.activeProfileId,
+                activeTags: radarr.tags ?? [],
+                tagRequests: radarr.tagRequests,
+                requestButtonLabel: radarr.requestButtonLabel,
+                requestButtonAnimeOnly: radarr.requestButtonAnimeOnly ?? false,
+              },
+              includeOperationalDetails
+            )
+          );
+        const preferredRadarrServers = applyUserRequestDestinationDefaults(
+          filteredRadarrServers,
+          actor.settings?.requestDestinationDefaults,
+          (server) => (server.is4k ? 'movie4k' : 'movie'),
+          () => 'radarr'
+        );
 
-      return res.status(200).json(filteredRadarrServers);
-    });
+        return res.status(200).json(preferredRadarrServers);
+      }
+    );
   } catch (error) {
     return reportServiceSummaryReadError(error, next);
   }
@@ -283,34 +305,44 @@ serviceRoutes.get<{ radarrId: string }>(
 
 serviceRoutes.get('/sonarr', async (req, res, next) => {
   try {
-    return await runServiceSummaryRead(req, (includeOperationalDetails) => {
-      const settings = getExternalRuntimeConfig();
-      const filteredSonarrServers: ServiceCommonServer[] = settings.sonarr.map(
-        (sonarr) =>
-          filterServiceServer(
-            {
-              id: sonarr.id,
-              name: sonarr.name,
-              is4k: sonarr.is4k,
-              isAlt: sonarr.is4k,
-              isDefault: sonarr.isDefault,
-              activeDirectory: sonarr.activeDirectory,
-              activeProfileId: sonarr.activeProfileId,
-              activeAnimeProfileId: sonarr.activeAnimeProfileId,
-              activeAnimeDirectory: sonarr.activeAnimeDirectory,
-              activeLanguageProfileId: sonarr.activeLanguageProfileId,
-              activeAnimeLanguageProfileId: sonarr.activeAnimeLanguageProfileId,
-              activeTags: [],
-              tagRequests: sonarr.tagRequests,
-              requestButtonLabel: sonarr.requestButtonLabel,
-              requestButtonAnimeOnly: sonarr.requestButtonAnimeOnly ?? false,
-            },
-            includeOperationalDetails
-          )
-      );
+    return await runServiceSummaryRead(
+      req,
+      (includeOperationalDetails, actor) => {
+        const settings = getExternalRuntimeConfig();
+        const filteredSonarrServers: ServiceCommonServer[] =
+          settings.sonarr.map((sonarr) =>
+            filterServiceServer(
+              {
+                id: sonarr.id,
+                name: sonarr.name,
+                is4k: sonarr.is4k,
+                isAlt: sonarr.is4k,
+                isDefault: sonarr.isDefault,
+                activeDirectory: sonarr.activeDirectory,
+                activeProfileId: sonarr.activeProfileId,
+                activeAnimeProfileId: sonarr.activeAnimeProfileId,
+                activeAnimeDirectory: sonarr.activeAnimeDirectory,
+                activeLanguageProfileId: sonarr.activeLanguageProfileId,
+                activeAnimeLanguageProfileId:
+                  sonarr.activeAnimeLanguageProfileId,
+                activeTags: [],
+                tagRequests: sonarr.tagRequests,
+                requestButtonLabel: sonarr.requestButtonLabel,
+                requestButtonAnimeOnly: sonarr.requestButtonAnimeOnly ?? false,
+              },
+              includeOperationalDetails
+            )
+          );
+        const preferredSonarrServers = applyUserRequestDestinationDefaults(
+          filteredSonarrServers,
+          actor.settings?.requestDestinationDefaults,
+          (server) => (server.is4k ? 'tv4k' : 'tv'),
+          () => 'sonarr'
+        );
 
-      return res.status(200).json(filteredSonarrServers);
-    });
+        return res.status(200).json(preferredSonarrServers);
+      }
+    );
   } catch (error) {
     return reportServiceSummaryReadError(error, next);
   }
@@ -408,31 +440,40 @@ serviceRoutes.get<{ sonarrId: string }>(
 
 serviceRoutes.get('/lidarr', async (req, res, next) => {
   try {
-    return await runServiceSummaryRead(req, (includeOperationalDetails) => {
-      const settings = getExternalRuntimeConfig();
-      const filteredLidarrServers: ServiceCommonServer[] = settings.lidarr.map(
-        (lidarr) =>
-          filterServiceServer(
-            {
-              id: lidarr.id,
-              name: lidarr.name,
-              musicQuality: getMusicQualityFromLabels(
-                lidarr.activeProfileName,
-                lidarr.name
-              ),
-              is4k: lidarr.is4k,
-              isDefault: lidarr.isDefault,
-              activeDirectory: lidarr.activeDirectory,
-              activeProfileId: lidarr.activeProfileId,
-              activeMetadataProfileId: lidarr.activeMetadataProfileId,
-              activeTags: lidarr.tags ?? [],
-            },
-            includeOperationalDetails
-          )
-      );
+    return await runServiceSummaryRead(
+      req,
+      (includeOperationalDetails, actor) => {
+        const settings = getExternalRuntimeConfig();
+        const filteredLidarrServers: ServiceCommonServer[] =
+          settings.lidarr.map((lidarr) =>
+            filterServiceServer(
+              {
+                id: lidarr.id,
+                name: lidarr.name,
+                musicQuality: getMusicQualityFromLabels(
+                  lidarr.activeProfileName,
+                  lidarr.name
+                ),
+                is4k: lidarr.is4k,
+                isDefault: lidarr.isDefault,
+                activeDirectory: lidarr.activeDirectory,
+                activeProfileId: lidarr.activeProfileId,
+                activeMetadataProfileId: lidarr.activeMetadataProfileId,
+                activeTags: lidarr.tags ?? [],
+              },
+              includeOperationalDetails
+            )
+          );
+        const preferredLidarrServers = applyUserRequestDestinationDefaults(
+          filteredLidarrServers,
+          actor.settings?.requestDestinationDefaults,
+          () => 'music',
+          () => 'lidarr'
+        );
 
-      return res.status(200).json(filteredLidarrServers);
-    });
+        return res.status(200).json(preferredLidarrServers);
+      }
+    );
   } catch (error) {
     return reportServiceSummaryReadError(error, next);
   }
@@ -454,52 +495,62 @@ const publicHttpUrl = (value: unknown): string | undefined => {
 
 serviceRoutes.get('/music', async (req, res, next) => {
   try {
-    return await runServiceSummaryRead(req, () => {
-      const settings = getExternalRuntimeConfig();
-      const musicServices: MusicServiceOption[] = [
-        ...settings.lidarr.map((lidarr): MusicServiceOption => {
-          const musicQuality = getMusicQualityFromLabels(
-            lidarr.activeProfileName,
-            lidarr.name
-          );
-          return {
-            id: lidarr.id,
-            name: lidarr.name,
-            isDefault: lidarr.isDefault,
-            backendType: 'lidarr',
-            ...(musicQuality ? { musicQuality } : {}),
-          };
-        }),
-        ...settings.aurral.map((aurral): MusicServiceOption => {
-          const musicQuality = getMusicQualityFromLabels(aurral.name);
-          const externalUrl = publicHttpUrl(aurral.externalUrl);
-          return {
-            id: aurral.id,
-            name: aurral.name,
-            isDefault: aurral.isDefault,
-            backendType: 'aurral',
-            ...(musicQuality ? { musicQuality } : {}),
-            // Only the public address people open in a browser; never the
-            // internal host, port or key.
-            ...(externalUrl ? { externalUrl } : {}),
-          };
-        }),
-        ...settings.droppedneedle.map((dn): MusicServiceOption => {
-          const musicQuality = getMusicQualityFromLabels(dn.name);
-          const externalUrl = publicHttpUrl(dn.externalUrl);
-          return {
-            id: dn.id,
-            name: dn.name,
-            isDefault: dn.isDefault,
-            backendType: 'droppedneedle',
-            ...(musicQuality ? { musicQuality } : {}),
-            ...(externalUrl ? { externalUrl } : {}),
-          };
-        }),
-      ];
+    return await runServiceSummaryRead(
+      req,
+      (_includeOperationalDetails, actor) => {
+        const settings = getExternalRuntimeConfig();
+        const musicServices: MusicServiceOption[] = [
+          ...settings.lidarr.map((lidarr): MusicServiceOption => {
+            const musicQuality = getMusicQualityFromLabels(
+              lidarr.activeProfileName,
+              lidarr.name
+            );
+            return {
+              id: lidarr.id,
+              name: lidarr.name,
+              isDefault: lidarr.isDefault,
+              backendType: 'lidarr',
+              ...(musicQuality ? { musicQuality } : {}),
+            };
+          }),
+          ...settings.aurral.map((aurral): MusicServiceOption => {
+            const musicQuality = getMusicQualityFromLabels(aurral.name);
+            const externalUrl = publicHttpUrl(aurral.externalUrl);
+            return {
+              id: aurral.id,
+              name: aurral.name,
+              isDefault: aurral.isDefault,
+              backendType: 'aurral',
+              ...(musicQuality ? { musicQuality } : {}),
+              // Only the public address people open in a browser; never the
+              // internal host, port or key.
+              ...(externalUrl ? { externalUrl } : {}),
+            };
+          }),
+          ...settings.droppedneedle.map((dn): MusicServiceOption => {
+            const musicQuality = getMusicQualityFromLabels(dn.name);
+            const externalUrl = publicHttpUrl(dn.externalUrl);
+            return {
+              id: dn.id,
+              name: dn.name,
+              isDefault: dn.isDefault,
+              backendType: 'droppedneedle',
+              ...(musicQuality ? { musicQuality } : {}),
+              ...(externalUrl ? { externalUrl } : {}),
+            };
+          }),
+        ];
 
-      return res.status(200).json(musicServices);
-    });
+        return res.status(200).json(
+          applyUserRequestDestinationDefaults(
+            musicServices,
+            actor.settings?.requestDestinationDefaults,
+            () => 'music',
+            (service) => service.backendType
+          )
+        );
+      }
+    );
   } catch (error) {
     return reportServiceSummaryReadError(error, next);
   }
@@ -507,31 +558,41 @@ serviceRoutes.get('/music', async (req, res, next) => {
 
 serviceRoutes.get('/comic', async (req, res, next) => {
   try {
-    return await runServiceSummaryRead(req, () => {
-      const settings = getExternalRuntimeConfig();
-      const comicServices: ComicServiceOption[] = [
-        ...settings.mylar.map((mylar): ComicServiceOption => ({
-          id: mylar.id,
-          name: mylar.name,
-          isDefault: mylar.isDefault,
-          backendType: 'mylar',
-        })),
-        ...settings.kapowarr.map((kapowarr): ComicServiceOption => ({
-          id: kapowarr.id,
-          name: kapowarr.name,
-          isDefault: kapowarr.isDefault,
-          backendType: 'kapowarr',
-        })),
-        ...settings.backissue.map((backissue): ComicServiceOption => ({
-          id: backissue.id,
-          name: backissue.name,
-          isDefault: backissue.isDefault,
-          backendType: 'backissue',
-        })),
-      ];
+    return await runServiceSummaryRead(
+      req,
+      (_includeOperationalDetails, actor) => {
+        const settings = getExternalRuntimeConfig();
+        const comicServices: ComicServiceOption[] = [
+          ...settings.mylar.map((mylar): ComicServiceOption => ({
+            id: mylar.id,
+            name: mylar.name,
+            isDefault: mylar.isDefault,
+            backendType: 'mylar',
+          })),
+          ...settings.kapowarr.map((kapowarr): ComicServiceOption => ({
+            id: kapowarr.id,
+            name: kapowarr.name,
+            isDefault: kapowarr.isDefault,
+            backendType: 'kapowarr',
+          })),
+          ...settings.backissue.map((backissue): ComicServiceOption => ({
+            id: backissue.id,
+            name: backissue.name,
+            isDefault: backissue.isDefault,
+            backendType: 'backissue',
+          })),
+        ];
 
-      return res.status(200).json(comicServices);
-    });
+        return res.status(200).json(
+          applyUserRequestDestinationDefaults(
+            comicServices,
+            actor.settings?.requestDestinationDefaults,
+            () => 'comic',
+            (service) => service.backendType
+          )
+        );
+      }
+    );
   } catch (error) {
     return reportServiceSummaryReadError(error, next);
   }
@@ -580,16 +641,26 @@ serviceRoutes.get(
 
 serviceRoutes.get('/magazine', async (req, res, next) => {
   try {
-    return await runServiceSummaryRead(req, () => {
-      const magazineServices: MagazineServiceOption[] =
-        getExternalRuntimeConfig().lazylibrarian.map((service) => ({
-          id: service.id,
-          name: service.name,
-          isDefault: service.isDefault,
-        }));
+    return await runServiceSummaryRead(
+      req,
+      (_includeOperationalDetails, actor) => {
+        const magazineServices: MagazineServiceOption[] =
+          getExternalRuntimeConfig().lazylibrarian.map((service) => ({
+            id: service.id,
+            name: service.name,
+            isDefault: service.isDefault,
+          }));
 
-      return res.status(200).json(magazineServices);
-    });
+        return res.status(200).json(
+          applyUserRequestDestinationDefaults(
+            magazineServices,
+            actor.settings?.requestDestinationDefaults,
+            () => 'magazine',
+            () => 'lazylibrarian'
+          )
+        );
+      }
+    );
   } catch (error) {
     return reportServiceSummaryReadError(error, next);
   }
@@ -597,18 +668,28 @@ serviceRoutes.get('/magazine', async (req, res, next) => {
 
 serviceRoutes.get('/sportarr', async (req, res, next) => {
   try {
-    return await runServiceSummaryRead(req, () => {
-      const sportarrServices = getExternalRuntimeConfig().sportarr.map(
-        (service) => ({
-          id: service.id,
-          name: service.name,
-          isDefault: service.isDefault,
-          profileName: service.activeProfileName,
-        })
-      );
+    return await runServiceSummaryRead(
+      req,
+      (_includeOperationalDetails, actor) => {
+        const sportarrServices = getExternalRuntimeConfig().sportarr.map(
+          (service) => ({
+            id: service.id,
+            name: service.name,
+            isDefault: service.isDefault,
+            profileName: service.activeProfileName,
+          })
+        );
 
-      return res.status(200).json(sportarrServices);
-    });
+        return res.status(200).json(
+          applyUserRequestDestinationDefaults(
+            sportarrServices,
+            actor.settings?.requestDestinationDefaults,
+            () => 'sports',
+            () => 'sportarr'
+          )
+        );
+      }
+    );
   } catch (error) {
     return reportServiceSummaryReadError(error, next);
   }
@@ -616,16 +697,26 @@ serviceRoutes.get('/sportarr', async (req, res, next) => {
 
 serviceRoutes.get('/whisparr', async (req, res, next) => {
   try {
-    return await runServiceSummaryRead(req, () => {
-      const whisparrServices: WhisparrServiceOption[] =
-        getExternalRuntimeConfig().whisparr.map((service) => ({
-          id: service.id,
-          name: service.name,
-          isDefault: service.isDefault,
-        }));
+    return await runServiceSummaryRead(
+      req,
+      (_includeOperationalDetails, actor) => {
+        const whisparrServices: WhisparrServiceOption[] =
+          getExternalRuntimeConfig().whisparr.map((service) => ({
+            id: service.id,
+            name: service.name,
+            isDefault: service.isDefault,
+          }));
 
-      return res.status(200).json(whisparrServices);
-    });
+        return res.status(200).json(
+          applyUserRequestDestinationDefaults(
+            whisparrServices,
+            actor.settings?.requestDestinationDefaults,
+            () => 'adult',
+            () => 'whisparr'
+          )
+        );
+      }
+    );
   } catch (error) {
     return reportServiceSummaryReadError(error, next);
   }
@@ -633,32 +724,208 @@ serviceRoutes.get('/whisparr', async (req, res, next) => {
 
 serviceRoutes.get('/readarr', async (req, res, next) => {
   try {
-    return await runServiceSummaryRead(req, (includeOperationalDetails) => {
-      const settings = getExternalRuntimeConfig();
-      const filteredReadarrServers: ServiceCommonServer[] =
-        settings.readarr.map((readarr) =>
-          filterServiceServer(
-            {
-              id: readarr.id,
-              name: readarr.name,
-              is4k: readarr.is4k,
-              isDefault: readarr.isDefault,
-              activeDirectory: readarr.activeDirectory,
-              activeProfileId: readarr.activeProfileId,
-              activeMetadataProfileId: readarr.activeMetadataProfileId,
-              activeTags: readarr.tags ?? [],
-              tagRequests: includeOperationalDetails
-                ? readarr.tagRequests
-                : undefined,
-              backend: readarr.backend ?? 'readarr',
-              serviceType: readarr.serviceType ?? 'ebook',
-            },
-            includeOperationalDetails
-          )
-        );
+    return await runServiceSummaryRead(
+      req,
+      (includeOperationalDetails, actor) => {
+        const settings = getExternalRuntimeConfig();
+        const filteredReadarrServers: ServiceCommonServer[] =
+          settings.readarr.map((readarr) =>
+            filterServiceServer(
+              {
+                id: readarr.id,
+                name: readarr.name,
+                is4k: readarr.is4k,
+                isDefault: readarr.isDefault,
+                activeDirectory: readarr.activeDirectory,
+                activeProfileId: readarr.activeProfileId,
+                activeMetadataProfileId: readarr.activeMetadataProfileId,
+                activeTags: readarr.tags ?? [],
+                tagRequests: includeOperationalDetails
+                  ? readarr.tagRequests
+                  : undefined,
+                backend: readarr.backend ?? 'readarr',
+                serviceType: readarr.serviceType ?? 'ebook',
+              },
+              includeOperationalDetails
+            )
+          );
 
-      return res.status(200).json(filteredReadarrServers);
-    });
+        const defaultEbookServiceId = getDefaultReadarrServiceId(
+          filteredReadarrServers,
+          actor.settings?.requestDestinationDefaults,
+          'ebook'
+        );
+        const defaultAudiobookServiceId = getDefaultReadarrServiceId(
+          filteredReadarrServers,
+          actor.settings?.requestDestinationDefaults,
+          'audiobook'
+        );
+        return res.status(200).json(
+          filteredReadarrServers.map((server) => ({
+            ...server,
+            requestDefaultFormats: [
+              ...(server.id === defaultEbookServiceId
+                ? ['ebook' as const]
+                : []),
+              ...(server.id === defaultAudiobookServiceId
+                ? ['audiobook' as const]
+                : []),
+            ],
+          }))
+        );
+      }
+    );
+  } catch (error) {
+    return reportServiceSummaryReadError(error, next);
+  }
+});
+
+serviceRoutes.get('/request-destinations', async (req, res, next) => {
+  try {
+    return await runServiceSummaryRead(
+      req,
+      (_includeOperationalDetails, actor) => {
+        const settings = getExternalRuntimeConfig();
+        const option = (
+          key: RequestDestinationServiceOption['key'],
+          serviceType: RequestDestinationServiceOption['serviceType'],
+          serverId: number,
+          name: string,
+          isDefault: boolean
+        ): RequestDestinationServiceOption => ({
+          key,
+          serviceType,
+          serverId,
+          name,
+          isDefault,
+        });
+
+        const destinations: RequestDestinationServiceOption[] = [
+          ...settings.radarr.map((service) =>
+            option(
+              service.is4k ? 'movie4k' : 'movie',
+              'radarr',
+              service.id,
+              service.name,
+              service.isDefault
+            )
+          ),
+          ...settings.sonarr.map((service) =>
+            option(
+              service.is4k ? 'tv4k' : 'tv',
+              'sonarr',
+              service.id,
+              service.name,
+              service.isDefault
+            )
+          ),
+          ...settings.lidarr.map((service) =>
+            option(
+              'music',
+              'lidarr',
+              service.id,
+              service.name,
+              service.isDefault
+            )
+          ),
+          ...settings.aurral.map((service) =>
+            option(
+              'music',
+              'aurral',
+              service.id,
+              service.name,
+              service.isDefault
+            )
+          ),
+          ...settings.droppedneedle.map((service) =>
+            option(
+              'music',
+              'droppedneedle',
+              service.id,
+              service.name,
+              service.isDefault
+            )
+          ),
+          ...settings.readarr.flatMap((service) =>
+            getReadarrServiceFormats(service).map((format) =>
+              option(
+                format,
+                'readarr',
+                service.id,
+                service.name,
+                service.isDefault
+              )
+            )
+          ),
+          ...settings.mylar.map((service) =>
+            option(
+              'comic',
+              'mylar',
+              service.id,
+              service.name,
+              service.isDefault
+            )
+          ),
+          ...settings.kapowarr.map((service) =>
+            option(
+              'comic',
+              'kapowarr',
+              service.id,
+              service.name,
+              service.isDefault
+            )
+          ),
+          ...settings.backissue.map((service) =>
+            option(
+              'comic',
+              'backissue',
+              service.id,
+              service.name,
+              service.isDefault
+            )
+          ),
+          ...settings.lazylibrarian.map((service) =>
+            option(
+              'magazine',
+              'lazylibrarian',
+              service.id,
+              service.name,
+              service.isDefault
+            )
+          ),
+          ...settings.sportarr.map((service) =>
+            option(
+              'sports',
+              'sportarr',
+              service.id,
+              service.name,
+              service.isDefault
+            )
+          ),
+          ...settings.whisparr.map((service) =>
+            option(
+              'adult',
+              'whisparr',
+              service.id,
+              service.name,
+              service.isDefault
+            )
+          ),
+        ];
+
+        return res.status(200).json(
+          applyUserRequestDestinationDefaults(
+            destinations.map((destination) => ({
+              ...destination,
+              id: destination.serverId,
+            })),
+            actor.settings?.requestDestinationDefaults,
+            (destination) => destination.key,
+            (destination) => destination.serviceType
+          ).map(({ id: _id, ...destination }) => destination)
+        );
+      }
+    );
   } catch (error) {
     return reportServiceSummaryReadError(error, next);
   }

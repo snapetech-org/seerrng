@@ -11,6 +11,10 @@ const state = vi.hoisted(() => ({
   servers: [] as unknown[],
   permissions: undefined as number | undefined,
   details: undefined as unknown,
+  destinationDefaults: {} as Record<
+    string,
+    { serviceType: string; serverId: number }
+  >,
 }));
 
 vi.mock('swr', () => ({
@@ -22,7 +26,9 @@ vi.mock('swr', () => ({
           ? state.details
           : key === '/api/v1/user?take=1000&sort=displayname'
             ? { results: [] }
-            : undefined,
+            : key === '/api/v1/user/7/settings/request-destination-defaults'
+              ? state.destinationDefaults
+              : undefined,
     error: undefined,
     isValidating: false,
   }),
@@ -189,6 +195,7 @@ let host: HTMLDivElement;
 beforeEach(() => {
   state.details = undefined;
   state.permissions = undefined;
+  state.destinationDefaults = {};
   state.servers = [
     { id: 1, name: 'Sonarr 1', isDefault: true, is4k: false },
     { id: 2, name: 'Sonarr 2', isDefault: false, is4k: false },
@@ -316,6 +323,34 @@ it('keeps a selected non-default Sonarr instance in advanced options', async () 
   await act(async () => secondServerOption?.click());
 
   expect(serverButton?.textContent).toContain('Sonarr 2');
+  expect(onChange).toHaveBeenLastCalledWith(
+    expect.objectContaining({ server: 2 })
+  );
+});
+
+it('uses the signed-in user’s saved destination default for advanced requests', async () => {
+  state.destinationDefaults = {
+    tv: { serviceType: 'sonarr', serverId: 2 },
+  };
+  const onChange = vi.fn();
+
+  await act(async () =>
+    root.render(
+      <IntlProvider locale="en">
+        <AdvancedRequester
+          type="tv"
+          tmdbId={123}
+          tvdbId={456}
+          is4k={false}
+          onChange={onChange}
+        />
+      </IntlProvider>
+    )
+  );
+
+  expect(
+    host.querySelector<HTMLButtonElement>('#server')?.textContent
+  ).toContain('Sonarr 2');
   expect(onChange).toHaveBeenLastCalledWith(
     expect.objectContaining({ server: 2 })
   );

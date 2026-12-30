@@ -8605,6 +8605,8 @@ export const messages = {
     'Pick streaming services you already subscribe to for request availability rules.',
   'lumen.settingsSearch.help.you-request-root-folders':
     'Choose your preferred destination root folder per media service.',
+  'lumen.settingsSearch.help.you-request-destinations':
+    'Choose your preferred connected request service for each media category.',
   'lumen.settingsSearch.help.you-import-lists':
     'Connect IMDb watchlists, Goodreads shelves, or Hardcover lists to auto-request titles.',
   'lumen.settingsSearch.help.you-watchlist-sync':
@@ -9438,6 +9440,8 @@ export const messages = {
     'Select streaming services you pay for in your region so request rules can warn or block duplicate requests for titles already on your services.',
   'lumen.help.detail.you-request-root-folders':
     'Overrides the destination root folder when your requests are sent to each media service. Leave on Use service default to let the server decide.',
+  'lumen.help.detail.you-request-destinations':
+    'Choose which connected service receives requests in each category. Other configured services remain available in request options. Automatic selection uses the configured service default, or the first compatible service when none is marked.',
   'lumen.help.detail.you-import-lists':
     'Links public IMDb, Goodreads, or Hardcover watchlists so newly added titles are automatically checked daily and requested using your permissions.',
   'lumen.help.detail.you-watchlist-sync':
@@ -10542,4 +10546,31 @@ export const messages = {
   'lumen.myBooks.sourceSaveError': 'Could not save the preferred book library.',
   'lumen.myBooks.unconfiguredSources':
     'Ask an administrator to configure a book or audiobook library in Settings.',
+  'lumen.account.requestDestinationLoadFailure':
+    'Could not load request destinations.',
+  'lumen.account.requestDestination.movie': 'Movies · Standard',
+  'lumen.account.requestDestination.movie4k': 'Movies · 4K',
+  'lumen.account.requestDestination.tv': 'Series · Standard',
+  'lumen.account.requestDestination.tv4k': 'Series · 4K',
+  'lumen.account.requestDestination.music': 'Music',
+  'lumen.account.requestDestination.ebook': 'Books',
+  'lumen.account.requestDestination.audiobook': 'Audiobooks',
+  'lumen.account.requestDestination.comic': 'Comics',
+  'lumen.account.requestDestination.magazine': 'Magazines',
+  'lumen.account.requestDestination.sports': 'Sports',
+  'lumen.account.requestDestination.adult': 'Adult',
+  'lumen.account.requestDestinationMismatch':
+    'Saved destinations did not match. Review the current values.',
+  'lumen.account.requestDestinationSaveFailure':
+    'Could not save request destinations.',
+  'lumen.account.requestDestinationDefaultsTitle':
+    'Default Request Destinations',
+  'lumen.account.requestDestinationDefaultsDescription':
+    'Choose which connected service receives requests in each category. Other configured services remain available in request options.',
+  'lumen.account.requestDestinationAutomatic': 'Use automatic service default',
+  'lumen.account.requestDestinationUnavailable':
+    'Saved destination (not currently configured)',
+  'lumen.account.requestDestinationNoServices':
+    'No request services are configured.',
+  'lumen.account.saveRequestDestinations': 'Save Request Destinations',
 } as const;

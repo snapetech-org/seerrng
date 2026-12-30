@@ -35,7 +35,7 @@ export const defaultBookDestination = (
   const eligible = servers.filter((service) =>
     readarrServiceSupportsFormat(service, format)
   );
-  const primary = eligible.find((service) => service.isDefault);
+  const primary = eligible.find((service) => service.isDefault) ?? eligible[0];
   return primary?.backend === 'lazylibrarian'
     ? primary
     : (eligible.find((service) => service.id === catalogId) ?? primary);

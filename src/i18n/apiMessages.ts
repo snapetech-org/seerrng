@@ -43,7 +43,6 @@ export const apiMessages: Record<
   m02ad0e74d47c538a824c: 'Google Books is unavailable. Try again shortly.',
   m02dc6b06f56f4bd320ae: '3D settings changed. Please try again.',
   m02dfb04fc6525fda5c08: 'This list is already connected.',
-  m02dfc7136440ef5e87b3: 'No default Lidarr server configured.',
   m031e117ad2dfbdc8d858: 'Unable to retrieve watch provider regions.',
   m0322b2f7d706d0730822: 'Subject can list at most {value0} genres.',
   m032537ac6e8460967060:
@@ -368,6 +367,8 @@ export const apiMessages: Record<
   m16a3b229bc2c4b345562:
     'Open Library, the service used for book searches, timed out or is unavailable. Please try again.',
   m16c5cd7aab5f257d8ed0: '[TMDB] Failed to fetch movie studio: {value0}',
+  m16dc1053a1b98322c101:
+    'requestDestinationDefaults.{value0} must include a service and server ID.',
   m16f1e0814fbc898c339f: 'Invalid album catalogue item',
   m170a3e8c6d93effdb402: 'Unable to find the source material.',
   m17525d8037adf665dfee: 'Failed to get metadata languages',
@@ -1603,6 +1604,7 @@ export const apiMessages: Record<
   m63f2ca11ece9fddaed77: 'User body must be an object.',
   m64327655ed6e40fbc12c: 'Book request is missing a Readarr lookup term',
   m643a36df5e6a6bc0db5a: 'Hardcover is unavailable.',
+  m643def609f9c291e9c99: 'requestDestinationDefaults must be an object.',
   m6444c923e480f0c990dd: 'mediaId is required for sports requests.',
   m646bca8f03676bceb284: 'Failed to load Anime-List mappings: {value0}',
   m6490b3367b5883c95e67:
@@ -2332,6 +2334,8 @@ export const apiMessages: Record<
   m9167fb4f3608e049a120: 'A signed-in browser session is required.',
   m91b14869b10126094ab0: 'Navidrome returned an error: Unknown error.',
   m91dee8c9d35d422ce23d: 'Sportarr did not confirm that the league was added.',
+  m91efcd7039c6cb7ef324:
+    'requestDestinationDefaults.{value0} is not a valid service destination.',
   m923105feddafe75863e3: 'Unable to replace the media-server playlist.',
   m92311fb678c16093d91c: 'Invalid metadata test settings.',
   m923bad444376b23da067: 'Invalid music identity.',
@@ -2929,6 +2933,8 @@ export const apiMessages: Record<
   mb82ceef1bc8fede197f1: 'Aurral playlist provider is invalid.',
   mb840ad8ccbcfdad50b10: 'Grimmory returned an invalid match count.',
   mb8449843a3ffbfc93b6c: '[{value0}] Failed to get command: {value1}',
+  mb8536ba21cc3a8e9a094:
+    'Request destination defaults require permission to choose request options.',
   mb86b80e35549b3f435c5:
     'Library ID and episode order must be provided together.',
   mb872f1432196206b8a57:
@@ -3256,7 +3262,6 @@ export const apiMessages: Record<
     'The selected Sonarr seasons are no longer fully available.',
   mccdd6d116ca2f23309e1: 'LazyLibrarian is unavailable. Try again shortly.',
   mcce912336639060e435d: 'Series not found',
-  mccf230a468b47b6fa7ae: 'No default music server configured.',
   mcd0ab584bf5635189eba:
     '{value0} {value1} must be an integer between 1 and 65535.',
   mcd17bb3560eadab307c7: 'Discogs release identity mismatch',
@@ -3809,6 +3814,8 @@ export const apiMessages: Record<
     'Every selected book destination is already available or requested.',
   mee9c9c4de33e10395e2b:
     'Default musicPlayer must be a supported music player.',
+  meea23d2154c3adccb13d:
+    'requestDestinationDefaults contains an unsupported media type.',
   meed750399e8c0e459748: 'Unable to process this movie.',
   meeeae5b4ed97ded382e3: 'Could not update your session preferences.',
   meeefecb842ffa0e11f87:
@@ -4061,7 +4068,9 @@ export const apiMessages: Record<
   mfd7d62bc84f5a86d4325: 'defaultFrontend must be native, lumen, or external.',
   mfd7e09e6086279a5d5eb: 'Sign in again before managing accounts.',
   mfd9b4d662c94414758aa: 'SEERR_EXTERNAL_CONFIG exceeds the 2 MiB limit',
+  mfda555f577222c450e76: 'Unable to read request destination settings.',
   mfdb0fd914361ec4a4f14: 'Invalid release calendar response.',
+  mfdcd4574b28d649fdfb3: 'No music server is configured.',
   mfdeb33892d1867626d6d: 'permission',
   mfdf4215e06961f8bb380: 'Stored service ID is outside the supported range.',
   mfe00b864d295e9163f6e: 'Unable to retrieve movies by studio.',

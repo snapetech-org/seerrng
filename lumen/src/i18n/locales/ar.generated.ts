@@ -8497,6 +8497,8 @@ export const messages = {
     'حدّد خدمات البث المشترك بها لقواعد توفر الطلبات.',
   'lumen.settingsSearch.help.you-request-root-folders':
     'اختر مجلد الوجهة الافتراضي لكل خدمة وسائط.',
+  'lumen.settingsSearch.help.you-request-destinations':
+    'اختر خدمة الطلب المتصلة المفضلة لكل فئة وسائط.',
   'lumen.settingsSearch.help.you-import-lists':
     'اربط قوائم IMDb وGoodreads وHardcover لطلب العناوين تلقائيًا.',
   'lumen.settingsSearch.help.you-watchlist-sync':
@@ -9302,6 +9304,8 @@ export const messages = {
     'اختر خدمات البث التي تشترك بها في منطقتك لتتمكن قواعد الطلب من التحذير أو منع الطلبات المكررة للعناوين الموجودة على خدماتك.',
   'lumen.help.detail.you-request-root-folders':
     'يتجاوز المجلد الجذر للوجهة عند إرسال طلباتك إلى كل خدمة وسائط. اتركه على «استخدام افتراضي الخدمة» ليقرر الخادم.',
+  'lumen.help.detail.you-request-destinations':
+    'اختر الخدمة المتصلة التي تستقبل الطلبات لكل فئة. تظل الخدمات الأخرى المُعدّة متاحة ضمن خيارات الطلب. يستخدم الاختيار التلقائي الخدمة الافتراضية المُعدّة، أو أول خدمة متوافقة إذا لم تُحدَّد خدمة افتراضية.',
   'lumen.help.detail.you-import-lists':
     'يربط قوائم متابعة عامة من IMDb أو Goodreads أو Hardcover ليتم فحص العناوين المضافة حديثًا يوميًا وطلبها بصلاحياتك.',
   'lumen.help.detail.you-watchlist-sync':
@@ -10390,4 +10394,28 @@ export const messages = {
   'lumen.myBooks.sourceSaveError': 'تعذر حفظ مكتبة الكتب المفضلة.',
   'lumen.myBooks.unconfiguredSources':
     'اطلب من المسؤول إعداد مكتبة للكتب أو الكتب الصوتية في الإعدادات.',
+  'lumen.account.requestDestinationLoadFailure': 'تعذّر تحميل وجهات الطلب.',
+  'lumen.account.requestDestination.movie': 'الأفلام · عادي',
+  'lumen.account.requestDestination.movie4k': 'الأفلام · 4K',
+  'lumen.account.requestDestination.tv': 'المسلسلات · عادي',
+  'lumen.account.requestDestination.tv4k': 'المسلسلات · 4K',
+  'lumen.account.requestDestination.music': 'الموسيقى',
+  'lumen.account.requestDestination.ebook': 'الكتب الإلكترونية',
+  'lumen.account.requestDestination.audiobook': 'الكتب الصوتية',
+  'lumen.account.requestDestination.comic': 'القصص المصورة',
+  'lumen.account.requestDestination.magazine': 'المجلات',
+  'lumen.account.requestDestination.sports': 'الرياضة',
+  'lumen.account.requestDestination.adult': 'للبالغين',
+  'lumen.account.requestDestinationMismatch':
+    'لا تطابق الوجهات المحفوظة القيم الحالية. راجع القيم.',
+  'lumen.account.requestDestinationSaveFailure': 'تعذّر حفظ وجهات الطلب.',
+  'lumen.account.requestDestinationDefaultsTitle': 'وجهات الطلب الافتراضية',
+  'lumen.account.requestDestinationDefaultsDescription':
+    'اختر الخدمة المتصلة التي تستقبل الطلبات في كل فئة. تظل الخدمات الأخرى المُعدّة متاحة ضمن خيارات الطلب.',
+  'lumen.account.requestDestinationAutomatic':
+    'استخدام الاختيار التلقائي للخدمة',
+  'lumen.account.requestDestinationUnavailable':
+    'الوجهة المحفوظة (غير مُعدّة حاليًا)',
+  'lumen.account.requestDestinationNoServices': 'لا توجد خدمات طلب مُعدّة.',
+  'lumen.account.saveRequestDestinations': 'حفظ وجهات الطلب',
 } as const;

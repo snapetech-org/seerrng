@@ -9235,6 +9235,8 @@ export const messages = {
     'Indiquez vos abonnements streaming pour les règles de disponibilité des demandes.',
   'lumen.settingsSearch.help.you-request-root-folders':
     'Choisissez votre dossier racine par défaut pour chaque service média.',
+  'lumen.settingsSearch.help.you-request-destinations':
+    'Choisissez le service de demande connecté à privilégier pour chaque catégorie de média.',
   'lumen.settingsSearch.help.you-import-lists':
     'Connectez des listes IMDb, Goodreads ou Hardcover pour demander automatiquement des titres.',
   'lumen.settingsSearch.help.you-watchlist-sync':
@@ -10104,6 +10106,8 @@ export const messages = {
     'Sélectionnez les services de streaming que vous payez dans votre région afin que les règles de demande puissent avertir ou bloquer les doublons pour les titres déjà sur vos services.',
   'lumen.help.detail.you-request-root-folders':
     'Remplace le dossier racine de destination lorsque vos demandes sont envoyées à chaque service multimédia. Laissez « Utiliser la valeur par défaut du service » pour que le serveur décide.',
+  'lumen.help.detail.you-request-destinations':
+    'Choisissez le service connecté qui recevra les demandes dans chaque catégorie. Les autres services configurés restent disponibles dans les options de demande. La sélection automatique utilise le service par défaut configuré, ou le premier service compatible si aucun n’est marqué.',
   'lumen.help.detail.you-import-lists':
     'Associe des listes de suivi publiques IMDb, Goodreads ou Hardcover : les nouveaux titres sont vérifiés chaque jour et demandés avec vos permissions.',
   'lumen.help.detail.you-watchlist-sync':
@@ -11223,4 +11227,33 @@ export const messages = {
     'Impossible d’enregistrer la bibliothèque de livres préférée.',
   'lumen.myBooks.unconfiguredSources':
     'Demandez à un administrateur de configurer une bibliothèque de livres ou de livres audio dans les paramètres.',
+  'lumen.account.requestDestinationLoadFailure':
+    'Impossible de charger les destinations de demande.',
+  'lumen.account.requestDestination.movie': 'Films · Standard',
+  'lumen.account.requestDestination.movie4k': 'Films · 4K',
+  'lumen.account.requestDestination.tv': 'Séries · Standard',
+  'lumen.account.requestDestination.tv4k': 'Séries · 4K',
+  'lumen.account.requestDestination.music': 'Musique',
+  'lumen.account.requestDestination.ebook': 'Livres numériques',
+  'lumen.account.requestDestination.audiobook': 'Livres audio',
+  'lumen.account.requestDestination.comic': 'Bandes dessinées',
+  'lumen.account.requestDestination.magazine': 'Magazines',
+  'lumen.account.requestDestination.sports': 'Sports',
+  'lumen.account.requestDestination.adult': 'Adulte',
+  'lumen.account.requestDestinationMismatch':
+    'Les destinations enregistrées ne correspondent pas. Vérifiez les valeurs actuelles.',
+  'lumen.account.requestDestinationSaveFailure':
+    'Impossible d’enregistrer les destinations de demande.',
+  'lumen.account.requestDestinationDefaultsTitle':
+    'Destinations de demande par défaut',
+  'lumen.account.requestDestinationDefaultsDescription':
+    'Choisissez le service connecté qui reçoit les demandes de chaque catégorie. Les autres services configurés restent accessibles dans les options de demande.',
+  'lumen.account.requestDestinationAutomatic':
+    'Utiliser le choix automatique du service',
+  'lumen.account.requestDestinationUnavailable':
+    'Destination enregistrée (non configurée actuellement)',
+  'lumen.account.requestDestinationNoServices':
+    'Aucun service de demande n’est configuré.',
+  'lumen.account.saveRequestDestinations':
+    'Enregistrer les destinations de demande',
 } as const;
