@@ -117,6 +117,12 @@ type AdvancedValues = { search: string } & Record<
   [string, string]
 >;
 
+const sameAdvancedValues = (a: AdvancedValues, b: AdvancedValues) =>
+  a.search === b.search &&
+  ADVANCED_RANGES.every(
+    ([kind]) => a[kind][0] === b[kind][0] && a[kind][1] === b[kind][1]
+  );
+
 // Title and range filters in one labelled form with a single Apply button.
 function AdvancedFilters({
   values,
@@ -131,6 +137,15 @@ function AdvancedFilters({
 }) {
   const { t } = useLumenLocale();
   const [draft, setDraft] = useState(values);
+  const [shown, setShown] = useState(values);
+  const [applied, setApplied] = useState<AdvancedValues | null>(null);
+  // Filters changed from outside refill the form. The form's own Apply does not,
+  // so a value typed while the list reloads is kept.
+  if (!sameAdvancedValues(shown, values)) {
+    setShown(values);
+    setApplied(null);
+    if (!applied || !sameAdvancedValues(applied, values)) setDraft(values);
+  }
   const message = (
     kind: AdvancedRange,
     field: 'name' | 'label' | 'low' | 'high'
@@ -159,6 +174,8 @@ function AdvancedFilters({
           const normalize = RANGE_FILTERS[kind].normalize;
           next[kind] = [normalize(draft[kind][0]), normalize(draft[kind][1])];
         }
+        setDraft(next);
+        setApplied(next);
         apply(next);
       }}
     >
@@ -1279,19 +1296,7 @@ export default function Browse({ kind }: { kind: 'movie' | 'tv' }) {
       <summary>{t('lumen.browse.moreFilters', 'More Filters')}</summary>
       <div className="filter-grid">
         <AdvancedFilters
-          key={[
-            kind,
-            filterReset,
-            search,
-            savedStart,
-            savedEnd,
-            minRating,
-            maxRating,
-            minRuntime,
-            maxRuntime,
-            minVotes,
-            maxVotes,
-          ].join(':')}
+          key={`${kind}:${filterReset}`}
           values={{
             search,
             dates: [start, end],

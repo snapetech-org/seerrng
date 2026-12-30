@@ -1159,36 +1159,38 @@ export function ManageVideoSheet({
                           ))}
                         </ul>
                       )}
-                      {library.data.targets.length > 0 && (
-                        <button
-                          className="btn btn-danger btn-sm"
-                          onClick={() => setConfirmation({ kind: 'remove' })}
-                        >
-                          {t(
-                            'lumen.manageVideo.deleteFromLibrary',
-                            'Delete from library'
-                          )}
-                        </button>
-                      )}
-                      {library.data.staleAvailabilityQualities?.map(
-                        (quality) => (
+                      <div className="toolbar">
+                        {library.data.targets.length > 0 && (
                           <button
-                            className="btn btn-tonal btn-sm"
-                            key={quality}
-                            onClick={() =>
-                              setConfirmation({ kind: 'clear', quality })
-                            }
+                            className="btn btn-danger btn-sm"
+                            onClick={() => setConfirmation({ kind: 'remove' })}
                           >
                             {t(
-                              'lumen.manageVideo.clearStale',
-                              'Clear stale {quality} availability',
-                              {
-                                quality,
-                              }
+                              'lumen.manageVideo.deleteFromLibrary',
+                              'Delete from library'
                             )}
                           </button>
-                        )
-                      )}
+                        )}
+                        {library.data.staleAvailabilityQualities?.map(
+                          (quality) => (
+                            <button
+                              className="btn btn-tonal btn-sm"
+                              key={quality}
+                              onClick={() =>
+                                setConfirmation({ kind: 'clear', quality })
+                              }
+                            >
+                              {t(
+                                'lumen.manageVideo.clearStale',
+                                'Clear stale {quality} availability',
+                                {
+                                  quality,
+                                }
+                              )}
+                            </button>
+                          )
+                        )}
+                      </div>
                     </>
                   )}
                 </section>

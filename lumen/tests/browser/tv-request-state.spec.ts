@@ -1728,10 +1728,24 @@ for (const scenario of ['eligible', 'owned season', 'owned episode']) {
     const episode = sheet.getByRole('checkbox', {
       name: /E3 Bookmarked Episode/,
     });
-    if (!(await episode.isVisible()))
-      await sheet.getByText(`Season ${expected}`, { exact: true }).click();
+    // the season may open by itself between the check and the click, which would close it again
+    await expect(async () => {
+      if (!(await episode.isVisible()))
+        await sheet.getByText(`Season ${expected}`, { exact: true }).click();
+      await expect(episode).toBeVisible({ timeout: 1000 });
+    }).toPass();
     if (scenario === 'eligible') await expect(episode).toBeChecked();
     else await expect(episode).not.toBeChecked();
+    if (scenario === 'eligible') {
+      // a season's episodes are inset like the rows of the card around them
+      const list = sheet.locator('.setlist > details > .setlist').first();
+      const inset = await list.evaluate(
+        (el) =>
+          el.getBoundingClientRect().left -
+          el.closest('details')!.getBoundingClientRect().left
+      );
+      expect(inset).toBeGreaterThanOrEqual(10);
+    }
     if (scenario === 'owned episode') {
       await expect(episode).toBeDisabled();
       await expect(

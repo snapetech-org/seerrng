@@ -409,6 +409,19 @@ export default function Shell({ children }: { children: ReactNode }) {
   const params =
     loc.pathname === '/search' ? normalizeSearchParams(query) : query;
   const path = loc.pathname;
+  // a page with a row of its own under Discover or Games highlights that row alone
+  const onOwnRow = (parent: string) =>
+    (parent === '/books' &&
+      path.startsWith('/books/recommendations') &&
+      bookRecommendations &&
+      menuVisible('bookRecommendations')) ||
+    (parent === '/music' &&
+      path.startsWith('/music/collectors') &&
+      collectorPicks &&
+      menuVisible('collectorPicks')) ||
+    (parent === '/games' &&
+      path.startsWith('/games/discovery') &&
+      menuVisible('games'));
   const discoverPaths = [
     ...SIDE.map(([route]) => route).filter((route) => route !== '/'),
     ...extras.list
@@ -864,13 +877,17 @@ export default function Shell({ children }: { children: ReactNode }) {
                   <Fragment key={h}>
                     <NavLink
                       aria-current={
-                        h === '/series' && animeActive ? false : 'page'
+                        (h === '/series' && animeActive) || onOwnRow(h)
+                          ? false
+                          : 'page'
                       }
                       to={h}
                       end={h === '/'}
                       onClick={toTop(h)}
                       className={({ isActive }) =>
-                        isActive && !(h === '/series' && animeActive)
+                        isActive &&
+                        !(h === '/series' && animeActive) &&
+                        !onOwnRow(h)
                           ? 'active'
                           : ''
                       }
@@ -915,7 +932,10 @@ export default function Shell({ children }: { children: ReactNode }) {
                   <NavLink
                     to="/music"
                     onClick={toTop('/music')}
-                    className={({ isActive }) => (isActive ? 'active' : '')}
+                    aria-current={onOwnRow('/music') ? false : 'page'}
+                    className={({ isActive }) =>
+                      isActive && !onOwnRow('/music') ? 'active' : ''
+                    }
                   >
                     <Icon name="music" />
                     {t('lumen.nav.browseMusic', 'Browse Music')}
@@ -968,7 +988,8 @@ export default function Shell({ children }: { children: ReactNode }) {
                 key={`${e.path}-${isGamePath}`}
                 open={isGamePath || undefined}
               >
-                <summary className="lbl nav-group-toggle">
+                <summary className="nav-group-toggle">
+                  <Icon name={e.icon} />
                   <span>{t(e.message, e.label)}</span>
                   <Icon name="chev" />
                 </summary>
@@ -976,7 +997,10 @@ export default function Shell({ children }: { children: ReactNode }) {
                   <NavLink
                     to={e.path}
                     onClick={toTop(e.path)}
-                    className={({ isActive }) => (isActive ? 'active' : '')}
+                    aria-current={onOwnRow(e.path) ? false : 'page'}
+                    className={({ isActive }) =>
+                      isActive && !onOwnRow(e.path) ? 'active' : ''
+                    }
                   >
                     <Icon name={e.icon} />
                     {t('lumen.nav.browseGames', 'Browse Games')}
@@ -1036,7 +1060,8 @@ export default function Shell({ children }: { children: ReactNode }) {
               key={`admin-${isAdminPath}`}
               open={isAdminPath || undefined}
             >
-              <summary className="lbl nav-group-toggle">
+              <summary className="nav-group-toggle">
+                <Icon name="lock" />
                 <span>{t('lumen.nav.administration', 'Administration')}</span>
                 <Icon name="chev" />
               </summary>
@@ -1065,7 +1090,8 @@ export default function Shell({ children }: { children: ReactNode }) {
             key={`you-${isYouPath}`}
             open={isYouPath || undefined}
           >
-            <summary className="lbl nav-group-toggle">
+            <summary className="nav-group-toggle">
+              <Icon name="user" />
               <span>{t('components.Layout.Sidebar.you', 'You')}</span>
               <Icon name="chev" />
             </summary>
@@ -1244,15 +1270,16 @@ export default function Shell({ children }: { children: ReactNode }) {
                       )
                     )
                     .map(([category, message, fallback]) => (
-                      <NavLink
+                      // the links differ only by category, so the address alone can't mark one
+                      <Link
                         key={category}
                         to={`/library-sources?category=${category}`}
-                        className={() =>
+                        aria-current={
                           loc.pathname === '/library-sources' &&
                           new URLSearchParams(loc.search).get('category') ===
                             category
-                            ? 'active'
-                            : ''
+                            ? 'page'
+                            : undefined
                         }
                       >
                         <Icon
@@ -1263,7 +1290,7 @@ export default function Shell({ children }: { children: ReactNode }) {
                           }
                         />
                         {t(message, fallback)}
-                      </NavLink>
+                      </Link>
                     ))}
                 </>
               )}

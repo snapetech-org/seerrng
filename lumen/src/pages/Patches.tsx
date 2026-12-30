@@ -634,7 +634,7 @@ export function PatchDetail() {
                 </p>
               )}
               <div className="toolbar">
-                <label>
+                <label className="sel">
                   <input
                     type="checkbox"
                     checked={keepOriginal}

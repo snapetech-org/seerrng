@@ -274,15 +274,26 @@ function FranchiseTitle({ mediaType, id }: { mediaType: string; id: string }) {
             <fieldset className="setlist" disabled={busy}>
               <label className="set cfg-row">
                 <b>{t('lumen.franchise.relatedTitle', 'Related Title')}</b>
-                <input name="title" required maxLength={255} />
+                <input
+                  className="cfg-input"
+                  name="title"
+                  required
+                  maxLength={255}
+                />
               </label>
               <label className="set cfg-row">
                 <b>{t('lumen.franchise.catalogueId', 'Catalogue ID')}</b>
-                <input name="toId" required maxLength={128} />
+                <input
+                  className="cfg-input"
+                  name="toId"
+                  required
+                  maxLength={128}
+                />
               </label>
               <label className="set cfg-row">
                 <b>{t('lumen.franchise.mediaType', 'Media Type')}</b>
                 <select
+                  className="cfg-select"
                   name="toType"
                   aria-label={t('lumen.franchise.mediaType', 'Media Type')}
                   defaultValue="tv"
@@ -300,6 +311,7 @@ function FranchiseTitle({ mediaType, id }: { mediaType: string; id: string }) {
               <label className="set cfg-row">
                 <b>{t('lumen.franchise.relationship', 'Relationship')}</b>
                 <select
+                  className="cfg-select"
                   name="relation"
                   aria-label={t('lumen.franchise.relationship', 'Relationship')}
                   defaultValue="sequel"
@@ -316,7 +328,7 @@ function FranchiseTitle({ mediaType, id }: { mediaType: string; id: string }) {
               </label>
               <label className="set cfg-row">
                 <b>{t('lumen.franchise.evidence', 'Evidence')}</b>
-                <input name="evidence" maxLength={512} />
+                <input className="cfg-input" name="evidence" maxLength={512} />
               </label>
               <div className="toolbar">
                 <button className="btn btn-tonal btn-sm" type="submit">

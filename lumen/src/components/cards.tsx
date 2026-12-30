@@ -936,7 +936,10 @@ export function BookCard({ b }: { b: BookResult }) {
               <div className="qt">{b.title}</div>
               <div className="qm">
                 {[
-                  series?.title ? `${series.title} #${series.position}` : '',
+                  series?.title &&
+                    (series.position != null
+                      ? `${series.title} #${series.position}`
+                      : series.title),
                   b.firstPublishYear,
                 ]
                   .filter(Boolean)

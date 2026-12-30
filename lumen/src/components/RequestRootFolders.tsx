@@ -340,7 +340,7 @@ export function RequestRootFolders({
       )}
       {error && (
         <p className="note" role="alert">
-          {error}
+          {error}{' '}
           {retryableLoadError && !changed && (
             <button
               className="btn btn-quiet btn-sm"

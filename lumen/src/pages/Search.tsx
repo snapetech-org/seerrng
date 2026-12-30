@@ -1348,7 +1348,7 @@ function SearchResults({
             {t('lumen.search.didYouMean', 'Did you mean')}{' '}
             <button
               type="button"
-              className="link"
+              className="linklike"
               onClick={() => {
                 setQ(didYouMean);
                 setParam('q', didYouMean);
@@ -1600,7 +1600,7 @@ function SearchResults({
           )}{' '}
           <button
             type="button"
-            className="link"
+            className="linklike"
             onClick={() => {
               retryReply.current = lastReply.current;
               setAttempt((n) => n + 1);

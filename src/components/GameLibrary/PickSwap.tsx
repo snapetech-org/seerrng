@@ -16,7 +16,9 @@ type Props<T extends Entry> = {
 export default function PickSwap<T extends Entry>(props: Props<T>) {
   const [round, reset] = useState(0);
   return (
-    <details className={props.lumen ? 'panel' : 'app-card-main card-layout'}>
+    <details
+      className={props.lumen ? 'adv game-tools' : 'app-card-main card-layout'}
+    >
       <summary>Swap secret picks</summary>
       <Swap key={round} {...props} />
       <button
@@ -35,7 +37,7 @@ function Swap<T extends Entry>({
   lumen,
   copy = defaultCopy,
 }: Props<T>) {
-  const field = lumen ? 'sel' : 'input input-lite';
+  const field = lumen ? 'cfg-input' : 'input input-lite';
   const button = lumen ? 'chip' : 'button button-primary';
   const options = games.filter(
     (g) =>

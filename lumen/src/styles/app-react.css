@@ -45,6 +45,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 0; /* the sidebar's inset does not apply here */
   font-weight: 800;
   font-size: 18px;
 }
@@ -111,7 +112,14 @@
   font: inherit;
   font-size: 16px;
 }
-.login-err {
+.login-local input[type='checkbox'] {
+  justify-self: start;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+}
+.login-err,
+.err {
   color: var(--bad);
   margin: 0;
   font-size: 14px;
@@ -188,6 +196,45 @@
   gap: 6px;
   color: var(--ink-2);
 }
+/* a fold-out card shows that it opens; the ones with an icon of their own already do */
+details.adv > summary:not(:has(.ico))::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-inline: 2px 4px;
+  border-right: 2px solid var(--ink-3);
+  border-bottom: 2px solid var(--ink-3);
+  transform: rotate(-45deg);
+}
+[dir='rtl'] details.adv:not([open]) > summary:not(:has(.ico))::before {
+  transform: rotate(135deg);
+}
+details.adv[open] > summary:not(:has(.ico))::before {
+  transform: translateY(-2px) rotate(45deg);
+}
+/* Watching a show together: the form is shared with the classic interface */
+.plan-card :is(p, label) {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.plan-card h4 {
+  margin: 0;
+  font-size: 14px;
+}
+.plan-card label {
+  display: grid;
+  flex: 1 1 100%;
+  gap: 4px;
+}
+.plan-card section > button {
+  margin-inline-end: 8px;
+}
+.plan-card input {
+  width: 100%;
+  color: var(--ink);
+}
 .adv-grid {
   display: flex;
   gap: 8px;
@@ -199,6 +246,30 @@
 }
 .empty .btn {
   display: inline-flex;
+}
+/* actions under an empty message keep clear of the text and of each other */
+.empty:not([role='alert']) .btn {
+  margin: 12px 4px 0;
+}
+.empty[role='alert'] .btn {
+  margin-inline-start: 10px;
+}
+/* My Games: the game night tools share their markup with the classic interface */
+.game-tools fieldset {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+.game-tools label:has(> textarea) {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.game-tools label > input:not([type='checkbox']),
+.game-tools label > select {
+  margin-inline-start: 8px;
 }
 .recent {
   display: flex;
@@ -268,7 +339,7 @@
 }
 .sel.gp-btn {
   cursor: pointer;
-  padding-right: 32px;
+  padding-inline-end: 32px;
   max-width: 100%;
 }
 .gp-btn .gp-text {
@@ -541,7 +612,7 @@
   text-underline-offset: 3px;
 }
 
-/* All default marks share one size. Only custom logos use the chosen frame. */
+/* Only custom logos use the chosen frame. */
 .brand-name {
   min-inline-size: 0;
   overflow-wrap: anywhere;
@@ -564,7 +635,35 @@
   max-width: 160px;
   border-radius: 0;
 }
-.login-card .brand:has(.mark-img) {
+/* SeerrNG's own icon: the round mark in the sidebar, the tile on the sign-in page, each
+   drawn for a light and a dark page (scripts/generate-app-icons.mjs) */
+:root {
+  --mark: url('../assets/brand/mark-light.webp');
+  --mark-large: url('../assets/brand/mark-large-light.webp');
+}
+:root[data-theme='dark'] {
+  --mark: url('../assets/brand/mark-dark.webp');
+  --mark-large: url('../assets/brand/mark-large-dark.webp');
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --mark: url('../assets/brand/mark-dark.webp');
+    --mark-large: url('../assets/brand/mark-large-dark.webp');
+  }
+}
+.brand .mark.mark-own {
+  display: block;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: var(--mark) center / contain no-repeat;
+}
+.login-card .brand .mark.mark-own {
+  width: 76px;
+  height: 76px;
+  background-image: var(--mark-large);
+}
+.login-card .brand:has(.mark-img, .mark-own) {
   gap: 14px;
   font-size: 28px;
 }
@@ -611,6 +710,18 @@
   font-size: 15px;
   min-width: 0;
   flex: 0 1 280px;
+}
+/* text of several lines grows downward instead of sitting in a one-line box */
+textarea.cfg-input {
+  height: auto;
+  min-height: 88px;
+  padding: 10px;
+  line-height: 1.4;
+  resize: vertical;
+}
+.field > textarea.cfg-input {
+  width: 100%;
+  flex: none;
 }
 /* logo / tab icon upload: the file input is hidden inside its button */
 .cfg-upload {
@@ -828,7 +939,7 @@
   }
 }
 .play-opens {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .play-picker .set[aria-disabled='true'] {
   opacity: 0.6;
@@ -1169,7 +1280,7 @@
 .music-lib-count {
   color: var(--ink-3);
   font-size: 13px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .music-lib-filter {
   flex: 1 1 200px;
@@ -2180,7 +2291,11 @@
   border-radius: 12px;
   animation: settings-hit-pulse 2s var(--ease, ease) 1;
   outline: 2px solid var(--accent, #2950e0);
-  outline-offset: 2px;
+  outline-offset: -2px;
+}
+/* a whole section has no padding of its own: the frame keeps clear of its text */
+section.settings-search-hit {
+  outline-offset: 8px;
 }
 [id].setting-row,
 [id].set,
@@ -2922,6 +3037,12 @@ label.setting-row-label {
 .setting-row-control > :is(.cfg-input, .cfg-select) {
   flex: 0 1 280px;
   max-width: 100%;
+}
+/* a field and its button line up with the other rows' controls on the right */
+@media (min-width: 641px) {
+  .setting-row-control {
+    justify-content: flex-end;
+  }
 }
 
 .setting-row--switch,

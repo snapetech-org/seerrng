@@ -1608,7 +1608,7 @@ export default function BookDetail() {
                           b.isbnCandidates?.length
                             ? b.isbnCandidates.slice(0, 4).map((candidate) => (
                                 <span
-                                  className="block"
+                                  style={{ display: 'block' }}
                                   key={`${candidate.editionId ?? candidate.isbn}-${candidate.isbn}`}
                                   title={[
                                     candidate.isbn,

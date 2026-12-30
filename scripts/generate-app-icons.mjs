@@ -27,7 +27,7 @@ async function save(data, ...files) {
 }
 
 // PNG-backed ICO entries have a 16-byte directory record per size.
-async function favicon() {
+async function favicon(icon) {
   const sizes = [16, 32, 48, 64, 128, 256];
   const directory = Buffer.alloc(6 + sizes.length * 16);
   directory.writeUInt16LE(1, 2);
@@ -47,17 +47,12 @@ async function favicon() {
 }
 
 await save(
-  await favicon(),
+  await favicon(icon),
   'public/favicon.ico',
-  'gen-docs/static/img/favicon.ico',
-  'lumen/public/favicon.ico'
+  'gen-docs/static/img/favicon.ico'
 );
 await save(await icon(16), 'public/favicon-16x16.png');
-await save(
-  await icon(32),
-  'public/favicon-32x32.png',
-  'lumen/public/favicon-32.png'
-);
+await save(await icon(32), 'public/favicon-32x32.png');
 await save(await icon(96), 'public/os_logo_filled.png');
 for (const size of [192, 512]) {
   await save(
@@ -71,10 +66,39 @@ for (const size of [192, 512]) {
     .removeAlpha()
     .png()
     .toBuffer();
+  await save(masked, `public/android-chrome-${size}x${size}_maskable.png`);
+}
+
+// Lumen draws the same design for each place it appears: a round mark for the
+// sidebar and a tile for the sign-in page, both light and dark, the round mark
+// for the browser tab, and tiles that fill the corners where a phone cuts the
+// shape itself.
+const lumenArt = (name) => sharp(`branding/lumen/${name}.webp`);
+for (const theme of ['light', 'dark']) {
+  for (const [source, file, size] of [
+    ['sidebar', 'mark', 144],
+    ['sign-in', 'mark-large', 288],
+  ]) {
+    await save(
+      await lumenArt(`${source}-${theme}`)
+        .resize(size, size)
+        .webp({ quality: 92 })
+        .toBuffer(),
+      `lumen/src/assets/brand/${file}-${theme}.webp`
+    );
+  }
+}
+const lumenTab = (size) =>
+  lumenArt('sidebar-light').resize(size, size).png().toBuffer();
+await save(await lumenTab(32), 'lumen/public/favicon-32.png');
+await save(await favicon(lumenTab), 'lumen/public/favicon.ico');
+for (const [source, file, size] of [
+  ['home-screen', 'apple-touch-icon', 180],
+  ['maskable', 'icon-maskable-512', 512],
+]) {
   await save(
-    masked,
-    `public/android-chrome-${size}x${size}_maskable.png`,
-    ...(size === 512 ? ['lumen/public/icon-maskable-512.png'] : [])
+    await lumenArt(source).resize(size, size).removeAlpha().png().toBuffer(),
+    `lumen/public/${file}.png`
   );
 }
 
@@ -126,12 +150,7 @@ for (const size of [180, 1024]) {
     .flatten({ background })
     .png()
     .toBuffer();
-  if (size === 180)
-    await save(
-      apple,
-      'public/apple-touch-icon.png',
-      'lumen/public/apple-touch-icon.png'
-    );
+  if (size === 180) await save(apple, 'public/apple-touch-icon.png');
   else await save(apple, `${ios}/AppIcon.appiconset/AppIcon.png`);
 }
 

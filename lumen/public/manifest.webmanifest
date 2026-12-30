@@ -19,7 +19,7 @@
       "type": "image/png"
     },
     {
-      "src": "/icon-maskable-512.png?v=squircle",
+      "src": "/icon-maskable-512.png?v=tile",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

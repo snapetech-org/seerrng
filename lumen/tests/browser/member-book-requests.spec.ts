@@ -189,6 +189,9 @@ test('bulk sheet reports every book, keeps owned and requested books out, and se
   const submit = sheet.getByRole('button', { name: 'Request Selected Books' });
   await submit.dblclick();
   const results = sheet.getByTestId('bulk-book-results');
+  // rows with room around the text, no bullets against the edge
+  await expect(results).toHaveCSS('list-style-type', 'none');
+  await expect(results.locator('li').first()).toHaveCSS('padding-top', '10px');
   await expect(results.locator('[data-outcome="created"]')).toContainText(
     'Open Book · Requested'
   );

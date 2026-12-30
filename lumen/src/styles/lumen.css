@@ -512,8 +512,19 @@ h3 {
     visibility: hidden;
   }
 }
+.poster .m {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* movie and series cards add a rating button to the line; its focus ring must not be cut off */
 .poster[data-media-type='movie'] .m,
 .poster[data-media-type='tv'] .m {
+  overflow: visible;
   display: flex;
   align-items: center;
   gap: 6px;
