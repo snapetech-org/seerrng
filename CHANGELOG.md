@@ -1,5 +1,112 @@
 # Changelog
 
+## [3.72.82](https://github.com/snapetech-org/seerrng/compare/v3.72.81..v3.72.82) - 2026-12-30
+
+### User-facing changes
+
+#### Added
+
+- **Tv Requests:** Users can set regular TV season requests to start with episode one from each selected season. The default remains the whole season. Explicit episode selections and automatic requests are unchanged, and Episode Queue can continue from the selected episodes when enabled.
+- **Requests:** Users can choose a default connected destination for each request category, including standard and 4K movies and series, music, books, audiobooks, comics, magazines, sports, and adult media. Automatic selection uses the configured service default or the first available destination, and other configured services remain available in request options.
+
+#### Changed
+
+- **Lumen:** My Books in Lumen shows its library choices as matching dropdowns in one row under the title, with Disconnect Audiobookshelf beside the title, so the books start higher on the page.
+- **Books:** My Books now reads imported ebook and audiobook inventories from configured libraries, including BookOrbit, Bindery, LazyLibrarian, and Readarr-compatible services such as ChaptarrNG and BookshelfNG. Each person can choose a preferred source; another backend handles unsupported formats. Audiobookshelf and reader-only connections stay separate.
+- **Interface:** SeerrNG now uses the squircle designed by [@ncbudd](https://github.com/ncbudd) in Lumen, the full interface, browser tabs, installed apps, launch screens, notifications and documentation. Existing custom logos and tab icons still take precedence.
+- **Lumen:** Lumen now shows a version of the SeerrNG icon made for each place: a round mark in the sidebar and a larger tile on the sign-in page, both in light and dark, a round browser tab icon, and home screen icons that fill the whole shape. A custom logo or tab icon still replaces them.
+- **Documentation:** Guides record upstream status and independent adaptation scope. [@mmenanno](https://github.com/mmenanno) ([PR #1884](https://github.com/seerr-team/seerr/pull/1884)); [@Crow-Control](https://github.com/Crow-Control) ([PR #3109](https://github.com/seerr-team/seerr/pull/3109)); [@electather](https://github.com/electather) ([PR #2700](https://github.com/seerr-team/seerr/pull/2700), closed unmerged).
+- **Documentation:** Documentation clarifies scope: the exempt-tag proposal remains unshipped; Seerr’s music settings belong to a separate branch and do not source SeerrNG’s music services; SeerrNG independently adapted and verified the OpenAPI contract corrections.
+
+#### Fixed
+
+- **Login:** The sign-in page now follows the sign-in settings when it is opened directly. With media server sign-in turned off, it shows the local sign-in form instead of a Jellyfin or Emby form that cannot work.
+- **Cache:** Provider cache snapshots are recreated when their file disappears while SeerrNG is running, so the next restart can still restore the current in-memory cache.
+- **Localization:** Missing, English and incorrect text in many interface languages has been filled in or corrected. The new translations are machine-drafted.
+- **Lumen:** Series posters now fall back to the available Sonarr quality when a title exists only in the other library.
+- **Packaging:** The Linux AppImage now builds its bundled SQLite module against the packaged Node runtime, so the native database dependency loads correctly when the AppImage starts.
+  - **Action required:** upgrade
+- **Library:** Personal Audiobookshelf library requests now reject pages beyond the supported limit instead of forwarding unbounded offsets to the configured service.
+- **Requests:** Deleted seasons can be requested again; late Sonarr failures no longer overwrite completion found by a library scan. [@fallenbagel](https://github.com/fallenbagel) contributed the original upstream fix ([Seerr PR #3805](https://github.com/seerr-team/seerr/pull/3805)); SeerrNG independently adapted it.
+- **Music:** DroppedNeedle entries without a MusicBrainz ID no longer break music request history reconciliation.
+- **Music:** Track requests now reconcile against paginated DroppedNeedle history, including outcomes beyond the first 100 entries.
+- **Settings:** Empty settings.json files stop startup for recovery instead of being replaced by defaults. [@aukesj](https://github.com/aukesj) reported [#3768](https://github.com/seerr-team/seerr/issues/3768); [@fallenbagel](https://github.com/fallenbagel) contributed the guard upstream in [#3796](https://github.com/seerr-team/seerr/pull/3796). SeerrNG independently adapted it; PR remains open and unmerged.
+- **Library:** Connected library pages now stop advertising another page at the supported limit.
+- **Music Services:** Lidarr settings no longer accept stale connection results after server details change, and the detected URL base comes from the latest successful test.
+- **Requests:** Closing a movie or series management panel no longer lets browser Back reopen it. Source: upstream [Seerr PR #2590](https://github.com/seerr-team/seerr/pull/2590), contributed to upstream Seerr by [@john-fletcher](https://github.com/john-fletcher) and co-authored by [@gauthier-th](https://github.com/gauthier-th). SeerrNG independently adapted this behavior.
+- **Api:** The media list API now accepts `sort=added` and uses that legacy order when `sort` is omitted, preserving compatibility with Overseerr API clients.
+- **Download Status:** Download tracking now keeps refreshing media while its service reports processing, including after it leaves the queue. [@fallenbagel](https://github.com/fallenbagel) contributed the original polling behavior upstream ([Seerr commit](https://github.com/seerr-team/seerr/commit/debd54d7df34283e079075c895b2fb05ea6b1466)); SeerrNG independently extended it.
+- **Metadata:** Movie details now show TMDB’s English overview when the selected language has none, while keeping available translations. [@gauthier-th](https://github.com/gauthier-th) contributed this behavior upstream ([Seerr PR #928](https://github.com/seerr-team/seerr/pull/928)); SeerrNG independently adapted it.
+- **Requests:** Movie requests now complete only when the selected Radarr destination confirms the movie as available or deleted.
+- **Notifications:** Sonarr orphan reconciliation now settles old requests without sending stale available or declined notifications.
+- **Requests:** TV requests reject empty seasons; Sonarr keeps seasons and links additions for retry. [@fallenbagel](https://github.com/fallenbagel) contributed upstream [PR #3703](https://github.com/seerr-team/seerr/pull/3703), responding to [issue #3701](https://github.com/seerr-team/seerr/issues/3701) from [@kanin-te-sova](https://github.com/kanin-te-sova). SeerrNG independently adapted and verified it.
+- **Music:** Lidarr music library browsing now loads artist lists without waiting for album details and uses a larger, still bounded batch when it needs album data. This reduces cold-load delays for large libraries.
+- **Lumen:** Lumen now uses consistent cards, fields, buttons, dropdowns, spacing, and sidebar states across its pages. Cover metadata is quieter, square covers have breathing room, and dropdowns retain arrows and RTL placement. Movie and series actions no longer collide on phones; cards and filters stay inside their panels.
+- **Requests:** TV requests preserve a Specials-only selection when season picking is hidden, and classic request controls stay open when Specials are missing. TVDB-backed season lists now use each season’s own ID and a readable name.
+
+### 🛡️ Security
+- *(security)* Replace vulnerable dependency paths (#892) - ([31a39b1](https://github.com/snapetech-org/seerrng/commit/31a39b1af68925710f7d2254c54c567eaa8a0176))
+- *(security)* Generate ephemeral session secrets - ([11f8235](https://github.com/snapetech-org/seerrng/commit/11f823551fc33a01579156cf5b943d97cd680976))
+- *(security)* Cover bounded personal library pages - ([005c36d](https://github.com/snapetech-org/seerrng/commit/005c36d386f9940bee75a7fec2a5fc6b01591696))
+
+### 🚀 Features
+- *(books)* Support per-user library preferences - ([1b88376](https://github.com/snapetech-org/seerrng/commit/1b883761264e1e6bac471bbcf1b39d85966d360f))
+- *(branding)* Use ncbudd’s SeerrNG squircle across app surfaces - ([c49dd1b](https://github.com/snapetech-org/seerrng/commit/c49dd1b2c8c63ccd332ed31436e57c065ede6bce))
+- *(lumen)* Draw the SeerrNG icon for each place it appears (#881) - ([45c594d](https://github.com/snapetech-org/seerrng/commit/45c594d29d8e95b29312918517c50cad2aa32092))
+- *(release)* Attach a FreeBSD amd64 server archive with native Node dependencies to GitHub releases - ([b5f3ba3](https://github.com/snapetech-org/seerrng/commit/b5f3ba3b972dfb7fbfbee1f57d858dcad9852243))
+- *(requests)* Add per-user destinations across supported categories (#894) - ([c0be96e](https://github.com/snapetech-org/seerrng/commit/c0be96e286fb3d62a64c8017f71e41d15fbfc762))
+
+### 🐛 Bug Fixes
+- *(audit)* Resolve confirmed contribution findings - ([64fde8a](https://github.com/snapetech-org/seerrng/commit/64fde8a7314a828e08e9bf1fdcfbfe875a6c1726))
+- *(books)* Explain automatic format fallbacks - ([98069a8](https://github.com/snapetech-org/seerrng/commit/98069a839fd7eb40fa42b13fa9d092b4af35aa89))
+- *(ci)* Declare the hosted runner policy for FreeBSD packaging - ([faa7595](https://github.com/snapetech-org/seerrng/commit/faa75953421b0b77009dfa96f2ced37a0763bde1))
+- *(ci)* Route Lumen release through available capacity (#890) - ([272890e](https://github.com/snapetech-org/seerrng/commit/272890e464a13af1adbbcf7004683a099a03f073))
+- *(deps)* Bump ua-parser-js from 2.0.10 to 2.0.11 in /lumen (#889) - ([f16360d](https://github.com/snapetech-org/seerrng/commit/f16360d3ff8a87b18d0aa0624033fb457f3aa51a))
+- *(deps)* Bump express-openapi-validator from 5.6.2 to 5.7.1 - ([47ae001](https://github.com/snapetech-org/seerrng/commit/47ae001fbad1cb26fb0fc0a72a212fc64cd09a12))
+- *(deps)* Bump humanize-duration from 3.35.0 to 3.36.1 - ([9e6ba83](https://github.com/snapetech-org/seerrng/commit/9e6ba839195bd6b9dee9fa7738614d2b7c1ac77d))
+- *(droppedneedle)* Handle missing track MBIDs - ([11fd6ad](https://github.com/snapetech-org/seerrng/commit/11fd6adb7fd3ef82e5dd8d8ab2cb2585746d7fd0))
+- *(freebsd)* Bind the patched SQLite implementation locally inside the Node addon - ([683d588](https://github.com/snapetech-org/seerrng/commit/683d588e3de7b825be3ed713406fb39ea025a126))
+- *(i18n)* Fill and correct translations from the localization audit - ([81ac3fd](https://github.com/snapetech-org/seerrng/commit/81ac3fd02299e4fdd68534e2f8987017cd038ba4))
+- *(ios)* Allow local fixture server in UI tests - ([95ac778](https://github.com/snapetech-org/seerrng/commit/95ac778fe346051987411d1fe6e87c36566028b9))
+- *(library)* Stop pagination at the supported limit - ([c9f7801](https://github.com/snapetech-org/seerrng/commit/c9f78012e01f317e89fd16d4ff80d4db650dc964))
+- *(lidarr)* Ignore stale connection test results - ([aa81af8](https://github.com/snapetech-org/seerrng/commit/aa81af846a12d64779c409f0836ff2944883fa87))
+- *(login)* Follow sign-in settings after load - ([ae4adf0](https://github.com/snapetech-org/seerrng/commit/ae4adf006648fcf90161ee5136b9951d3d947789))
+- *(lumen)* Keep the My Books choices together in one row (#891) - ([2a7b12c](https://github.com/snapetech-org/seerrng/commit/2a7b12c353634074466fa63231ca842925f9bead))
+- *(lumen)* Restore the shared look and fix overlaps on narrow screens (#880) - ([26ea2b5](https://github.com/snapetech-org/seerrng/commit/26ea2b50688b1538b6a32dedb4b673ad78603ee6))
+- *(music)* Speed up Lidarr library browsing - ([59367ce](https://github.com/snapetech-org/seerrng/commit/59367ce346e699f078bcf122d652ca3c39ca09fa))
+- *(music)* Reconcile paged DroppedNeedle history - ([32cff82](https://github.com/snapetech-org/seerrng/commit/32cff82213d9f6de9a61cd4401372862dfb8a220))
+- *(packaging)* Pin Chocolatey to the new SeerrNG icon - ([9977437](https://github.com/snapetech-org/seerrng/commit/997743709b0f9ff57a66b1fdd044364f9fd80e88))
+- *(release)* Guard RPM-only recovery assets - ([dc76ff0](https://github.com/snapetech-org/seerrng/commit/dc76ff08d54d676e2f15284da69d5b68c24c119d))
+- *(release)* Mount AppImage SQLite addon dependency - ([7b9e9e6](https://github.com/snapetech-org/seerrng/commit/7b9e9e6af1d5d9896674a833ac418e85413268b8))
+- *(release)* Recover assets after package gate failure - ([250ce60](https://github.com/snapetech-org/seerrng/commit/250ce6037f9fd0d23e3b6134de28d76f7a3eaaa0))
+- *(release)* Rebuild the AppImage SQLite module safely - ([91a0e0c](https://github.com/snapetech-org/seerrng/commit/91a0e0c1f24eb32095a02ffd1823cf8bc9f7a554))
+- *(release)* Reuse artifacts from exact dispatch run - ([7328421](https://github.com/snapetech-org/seerrng/commit/732842107897459eee68e11754365e0ceb8f4364))
+- *(requests)* Validate TV seasons with selected provider (#883) - ([88fea0d](https://github.com/snapetech-org/seerrng/commit/88fea0dadcb6dd886c26c8a58520147d701545e7))
+- *(requests)* Import repository for movie reconciliation - ([25462b5](https://github.com/snapetech-org/seerrng/commit/25462b582af4a67979255bc6f5a454c8500d03e5))
+- *(requests)* Require exact movie destination availability - ([8e8632d](https://github.com/snapetech-org/seerrng/commit/8e8632da43b26a6e444eb171b68d03e8c2fd555f))
+- *(settings)* Preserve empty settings files - ([836531a](https://github.com/snapetech-org/seerrng/commit/836531a3b071644daf2bb7ef5a751322f716b27d))
+- *(subscriber)* Guard sequential request completion - ([47fad7a](https://github.com/snapetech-org/seerrng/commit/47fad7a119190d07e28343bb5b014403b213b080))
+- *(test)* Avoid duplicate service fixture import - ([b384725](https://github.com/snapetech-org/seerrng/commit/b384725905229faab01c21da701ebd30d84a51ee))
+- *(test)* Merge latest main fixture - ([0283579](https://github.com/snapetech-org/seerrng/commit/02835795557c49b9cf059428411e3d942933e3e0))
+- *(test)* Import service status fixture - ([049f2bd](https://github.com/snapetech-org/seerrng/commit/049f2bd9602b1e62fb46ff3cfa2c9db2f050368c))
+- *(tv)* Preserve Specials-only requests and season identity - ([45aaed9](https://github.com/snapetech-org/seerrng/commit/45aaed9e2461dc6f04b93a2429c6f52cc803b695))
+- *(tv)* Merge latest completed-season fixes - ([d7ac88e](https://github.com/snapetech-org/seerrng/commit/d7ac88ece31a76879f3f742ee096e7e12fc5ab98))
+- *(tv)* Protect completed seasons from stale dispatch errors - ([1c2adc6](https://github.com/snapetech-org/seerrng/commit/1c2adc67f003f181c3209faec566457e85a6cf33))
+- *(tv)* Ignore completed seasons when retrying requests - ([d9a3a8e](https://github.com/snapetech-org/seerrng/commit/d9a3a8ead029f9317f7995895614e1857b5515e7))
+- *(ui)* Poll processing media after queue clears - ([62c9611](https://github.com/snapetech-org/seerrng/commit/62c9611bacf09e4a8621eff70c2a465b9ebde1c4))
+- Resolve December issue sweep - ([b2f7e0d](https://github.com/snapetech-org/seerrng/commit/b2f7e0d80a778e116944de367d7db055a0de7e84))
+
+### 📖 Documentation
+- *(attribution)* Clarify TV season source dispositions (#884) - ([1c295a0](https://github.com/snapetech-org/seerrng/commit/1c295a0a93b1c4b4161a1f6c41cb471aa8a79b9e))
+- Restore fork links and credit manage panel source - ([a83eeb3](https://github.com/snapetech-org/seerrng/commit/a83eeb3279ad274c5937566be75197259732ef6b))
+
+### 🧪 Testing
+- *(lumen)* Correct Arabic scheduled job labels - ([3d02e97](https://github.com/snapetech-org/seerrng/commit/3d02e97021de1770f83fcc4d5b9ed15419a387d3))
+- *(music)* Model followed Lidarr artist statistics - ([e9876ac](https://github.com/snapetech-org/seerrng/commit/e9876acf2c0dfe82f8b2c2322430c12b2b07ac99))
+
+### ⚙️ Miscellaneous Tasks
+- *(i18n)* Refresh API message callsites - ([ec684ac](https://github.com/snapetech-org/seerrng/commit/ec684acb890e901e72ca000c3881286ba1321d77))
+
 ## Unreleased
 
 ### User-facing changes
