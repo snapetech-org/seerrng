@@ -3,9 +3,24 @@
 </p>
 
 <p align="center">
-  <img src="https://github.com/snapetech-org/seerrng/actions/workflows/ci.yml/badge.svg" alt="SeerrNG CI" />
-  <a href="https://github.com/snapetech-org/seerrng/blob/main/LICENSE"><img src="https://img.shields.io/github/license/snapetech-org/seerrng" alt="License" /></a>
-  <a href="https://discord.gg/5PyXBfvS6T"><img src="https://img.shields.io/badge/support-Discord-5865F2?logo=discord&logoColor=white" alt="Support on Discord" /></a>
+  <a href="https://github.com/snapetech-org/seerrng/actions/workflows/ci.yml"><img src="https://github.com/snapetech-org/seerrng/actions/workflows/ci.yml/badge.svg" alt="SeerrNG CI status"></a>
+  <a href="https://github.com/snapetech-org/seerrng/actions/workflows/release.yml"><img src="https://github.com/snapetech-org/seerrng/actions/workflows/release.yml/badge.svg" alt="Release status"></a>
+  <a href="https://github.com/snapetech-org/seerrng/releases/latest"><img src="https://img.shields.io/github/v/release/snapetech-org/seerrng?sort=date&amp;label=version&amp;color=007ec6" alt="Latest release"></a>
+  <a href="https://github.com/orgs/snapetech-org/packages/container/package/seerrng"><img src="https://img.shields.io/badge/docker-seerrng-007ec6?logo=docker&amp;logoColor=white" alt="docker seerrng"></a>
+  <a href="packaging/aur/"><img src="https://img.shields.io/badge/AUR-seerrng--bin-007ec6?logo=archlinux&amp;logoColor=white" alt="AUR seerrng-bin"></a>
+  <br>
+  <a href="https://github.com/snapetech-org/seerrng/actions/workflows/release-copr.yml"><img src="https://img.shields.io/badge/copr-builds-007ec6?logo=fedora&amp;logoColor=white" alt="copr builds"></a>
+  <a href="https://github.com/snapetech-org/seerrng/actions/workflows/release-ppa.yml"><img src="https://img.shields.io/badge/ppa-builds-D35428?logo=ubuntu&amp;logoColor=white" alt="ppa builds"></a>
+  <a href="https://github.com/snapetech-org/seerrng/releases/latest"><img src="https://img.shields.io/badge/flatpak-bundle-286EBF?logo=flatpak&amp;logoColor=white" alt="flatpak bundle"></a>
+  <a href="packaging/snap/"><img src="https://img.shields.io/badge/snap-recipe-279783?logo=snapcraft&amp;logoColor=white" alt="snap recipe"></a>
+  <a href="packaging/chocolatey/"><img src="https://img.shields.io/badge/choco-package-3585a5?logo=chocolatey&amp;logoColor=white" alt="choco package"></a>
+  <a href="packaging/unraid/"><img src="https://img.shields.io/badge/Unraid-template-007ec6" alt="Unraid template"></a>
+  <br>
+  <a href="https://github.com/snapetech-org/seerrng/releases/latest"><img src="https://img.shields.io/badge/Android-APK-248357?logo=android&amp;logoColor=white" alt="Android APK"></a>
+  <a href="https://github.com/snapetech-org/seerrng/releases/latest"><img src="https://img.shields.io/badge/FreeBSD-amd64-ad2529?logo=freebsd&amp;logoColor=white" alt="FreeBSD amd64"></a>
+  <a href="https://github.com/seerr-team/seerr"><img src="https://img.shields.io/badge/base-Seerr-873aac" alt="base Seerr"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-de5a32" alt="license MIT"></a>
+  <a href="https://discord.gg/5PyXBfvS6T"><img src="https://img.shields.io/badge/Discord-Join%20Chat-5865F2?logo=discord&amp;logoColor=white" alt="Discord Join Chat"></a>
 </p>
 
 <p align="center">
