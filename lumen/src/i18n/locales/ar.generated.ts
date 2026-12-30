@@ -8289,6 +8289,9 @@ export const messages = {
   'lumen.request.undone': 'تم إلغاء الطلب.',
   'lumen.request.undoFailed': 'تعذّر إلغاؤه هنا. يمكنك إلغاؤه من الطلبات.',
   'lumen.request.confirmMovieTitle': 'طلب {title}؟',
+  'lumen.request.confirmSpecialsAndSeasonsTitle':
+    'طلب الحلقات الخاصة والمواسم {seasons} من {title}؟',
+  'lumen.request.confirmSpecialsTitle': 'طلب الحلقات الخاصة من {title}؟',
   'lumen.request.confirmMovieBody': 'يبدأ التنزيل فورًا.',
   'lumen.request.notNow': 'ليس الآن',
   'lumen.detail.thisMovie': 'هذا الفيلم',

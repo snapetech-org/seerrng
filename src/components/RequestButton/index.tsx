@@ -408,8 +408,12 @@ const RequestButton = ({
     !!user &&
     !!active4kRequest &&
     hasAutoApprovePermission(user.permissions, mediaType, true);
-  const standardIsAvailable = isVideoQualityAvailable(media, mediaType);
-  const fourKIsAvailable = isVideoQualityAvailable(media, mediaType, true);
+  const standardIsAvailable =
+    isVideoQualityAvailable(media, mediaType) &&
+    (mediaType !== 'tv' || isShowComplete);
+  const fourKIsAvailable =
+    isVideoQualityAvailable(media, mediaType, true) &&
+    (mediaType !== 'tv' || is4kShowComplete);
   const standardTagService = getRequesterTagService(false);
   const fourKTagService = getRequesterTagService(true);
   const standardTagRequestPending = Boolean(

@@ -48,6 +48,7 @@ async function captureRequestState(
       `tv-request-${name}-${isBaseline ? 'baseline' : 'candidate'}.png`
     ),
     fullPage: true,
+    animations: 'disabled',
   });
 }
 
@@ -65,6 +66,7 @@ async function show(
   options: {
     initialPath?: string;
     passSeasonRouteThrough?: boolean;
+    experienceTemplateId?: 'simple' | 'standard' | 'full';
   } = {}
 ) {
   let mediaServerSaved = false;
@@ -86,6 +88,19 @@ async function show(
     if (path === '/auth/me')
       return r.fulfill({
         json: { id: 1, displayName: 'alex', permissions },
+      });
+    if (path === '/lumen/experience/me' && options.experienceTemplateId)
+      return r.fulfill({
+        json: {
+          configured: true,
+          source: 'template',
+          templateId: options.experienceTemplateId,
+          profileId: options.experienceTemplateId,
+          profileName:
+            options.experienceTemplateId[0].toUpperCase() +
+            options.experienceTemplateId.slice(1),
+          features: {},
+        },
       });
     if (path === '/settings/public') return r.fulfill({ json: settings });
     if (path === '/user/1/settings/episode-queue')
@@ -1755,12 +1770,15 @@ for (const scenario of ['eligible', 'owned season', 'owned episode']) {
   });
 }
 
-// When only Specials is missing, the shortcut says so: it must not read
-// "1 missing season" next to "Every season on Plex".
+// When only Specials is missing, the shortcut and availability status both
+// reflect that Specials are separate from the numbered seasons.
 const specialsOnly = {
-  en: { button: 'Request Specials', every: 'Every season on Plex' },
-  fr: { button: 'Demander les épisodes spéciaux', every: null },
-  ar: { button: 'طلب الحلقات الخاصة', every: null },
+  en: { button: 'Request Specials', partly: 'Partly on Plex' },
+  fr: {
+    button: 'Demander les épisodes spéciaux',
+    partly: 'Partiellement sur Plex',
+  },
+  ar: { button: 'طلب الحلقات الخاصة', partly: 'متوفر جزئيًا على Plex' },
 } as const;
 for (const locale of ['en', 'fr', 'ar'] as const) {
   test(`only Specials missing: the shortcut says Request Specials in ${locale}`, async ({
@@ -1790,8 +1808,10 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
     await expect(
       page.getByRole('button', { name: /missing season/ })
     ).toHaveCount(0);
-    if (labels.every)
-      await expect(page.getByText(labels.every).first()).toBeVisible();
+    await expect(page.getByText('Every season on Plex')).toHaveCount(0);
+    await expect(
+      page.getByTestId('tv-details-card').getByText(labels.partly)
+    ).toBeVisible();
     await request.click();
     await expect
       .poll(() => posts.filter((post) => post.path === '/request').length)
@@ -1803,6 +1823,82 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
     });
   });
 }
+
+test('Simple members can confirm a Specials-only request without widening it', async ({
+  page,
+}, testInfo) => {
+  const posts: RecordedPost[] = [];
+  await show(
+    page,
+    {
+      status: 5,
+      requests: [],
+      seasons: [1, 2].map((seasonNumber) => ({ seasonNumber, status: 5 })),
+    },
+    posts,
+    524832,
+    undefined,
+    { enableSpecialEpisodes: true, partialRequestsEnabled: true },
+    seasons.slice(0, 3),
+    undefined,
+    false,
+    false,
+    { experienceTemplateId: 'simple' }
+  );
+
+  const request = page.getByRole('button', {
+    name: 'Request Specials',
+    exact: true,
+  });
+  await expect(request).toBeVisible();
+  await expect(request).toBeEnabled();
+  if (isBaseline) {
+    await expect(page.getByText('Every season on Plex').first()).toBeVisible();
+  } else {
+    await expect(page.getByText('Every season on Plex')).toHaveCount(0);
+    await expect(page.getByText('Partly on Plex').first()).toBeVisible();
+  }
+  await captureRequestState(page, testInfo, 'specials-only-status');
+
+  await request.click();
+  const confirmation = page.getByRole('alertdialog');
+  await expect(confirmation).toBeVisible();
+  await expect(confirmation).toBeInViewport({ ratio: 1 });
+  await confirmation.evaluate(async (dialog) => {
+    await Promise.all(
+      dialog
+        .getAnimations({ subtree: true })
+        .map((animation) => animation.finished)
+    );
+  });
+  if (isBaseline) {
+    await expect(confirmation).toHaveAttribute(
+      'aria-label',
+      'Request all 2 seasons of The Rings of Power?'
+    );
+  } else {
+    await expect(confirmation).toHaveAttribute(
+      'aria-label',
+      'Request Specials of The Rings of Power?'
+    );
+  }
+  await confirmation.screenshot({
+    path: testInfo.outputPath('tv-request-specials-only-dialog.png'),
+    animations: 'disabled',
+  });
+
+  if (isBaseline) return;
+  await confirmation
+    .getByRole('button', { name: 'Request', exact: true })
+    .click();
+  await expect
+    .poll(() => posts.filter((post) => post.path === '/request').length)
+    .toBe(1);
+  expect(posts.find((post) => post.path === '/request')?.body).toMatchObject({
+    mediaType: 'tv',
+    seasons: [0],
+  });
+});
 
 // Seasons are a list: pick several, or Request one season
 // from its row, and open a season to see its episodes.

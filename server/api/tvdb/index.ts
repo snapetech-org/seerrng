@@ -738,9 +738,12 @@ class Tvdb extends ExternalAPI implements TvShowProvider {
         .sort((left, right) => Date.parse(left) - Date.parse(right))[0] ?? '';
 
     return {
-      id: tvdbData.id,
+      id: season.id,
       episode_count: episodeCount,
-      name: `${season.number}`,
+      name:
+        (typeof season.name === 'string' &&
+          season.name.trim().slice(0, 1000)) ||
+        (season.number === 0 ? 'Specials' : `Season ${season.number}`),
       overview: '',
       season_number: season.number,
       poster_path: '',

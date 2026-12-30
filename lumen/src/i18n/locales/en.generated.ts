@@ -8390,6 +8390,9 @@ export const messages = {
   'lumen.request.undoFailed':
     'Couldn’t cancel it here. You can cancel it in Requests.',
   'lumen.request.confirmMovieTitle': 'Request {title}?',
+  'lumen.request.confirmSpecialsAndSeasonsTitle':
+    'Request Specials and Seasons {seasons} of {title}?',
+  'lumen.request.confirmSpecialsTitle': 'Request Specials of {title}?',
   'lumen.request.confirmMovieBody': 'It starts downloading right away.',
   'lumen.request.notNow': 'Not now',
   'lumen.detail.thisMovie': 'this movie',
