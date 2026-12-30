@@ -1,6 +1,6 @@
 # ng-runner-policy: github-hosted-primary-v1
 name: Publish AUR
-run-name: ${{ format('action:{0}:pool:{1}', inputs.action_tag, inputs.runner_pool_tag) }}
+run-name: ${{ format('action:{0}:pool:{1}:tag:{2}', inputs.action_tag, inputs.runner_pool_tag, inputs.tag) }}
 
 on:
   workflow_dispatch:
@@ -23,6 +23,11 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-aur
+  queue: max
+  cancel-in-progress: false
 
 jobs:
   publish-aur:
@@ -66,10 +71,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.version.outputs.tag }}
+        timeout-minutes: 6
         run: |
           set -euo pipefail
           asset="seerrng-${TAG}-linux-x64.tar.gz"
-          for attempt in {1..80}; do
+          for attempt in 1 2 3 4; do
             if gh release download "$TAG" \
               --repo "$GITHUB_REPOSITORY" \
               --pattern "$asset" \
@@ -80,7 +86,7 @@ jobs:
               echo "sha256=$(sha256sum /tmp/seerrng.tar.gz | awk '{print $1}')" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            sleep 30
+            if (( attempt < 4 )); then sleep $((attempt * 10)); fi
           done
           exit 1
 

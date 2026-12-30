@@ -1142,7 +1142,10 @@ jobs:
                 exit 1
               }
               run_logs="$(gh run view "$reused_run_id" --repo "$REPO" --log)"
-              grep -Fq "RELEASE_TAG: $TAG" <<<"$run_logs" || {
+              awk -v tag="$TAG" '{
+                sub(/\r$/, "")
+                if (NF >= 2 && $(NF-1) == "RELEASE_TAG:" && $NF == tag) found=1
+              } END {exit !found}' <<<"$run_logs" || {
                 echo "Refusing to reuse $workflow run $reused_run_id because its logs do not confirm tag $TAG." >&2
                 exit 1
               }
@@ -1161,7 +1164,7 @@ jobs:
               exit 1
             fi
             echo "$dispatch_output"
-            dispatched_run_ids["$workflow"]="$(grep -Eo 'actions/runs/[0-9]+' <<<"$dispatch_output" | tail -n 1 | cut -d/ -f3)"
+            dispatched_run_ids["$workflow"]="$(grep -Eo 'actions/runs/[0-9]+' <<<"$dispatch_output" | tail -n 1 | cut -d/ -f3 || true)"
             echo "Dispatched $workflow for $TAG."
             pending_names+=("$workflow")
           done
@@ -1185,24 +1188,23 @@ jobs:
           done
 
           for workflow in "${pending_names[@]}"; do
+            expected_title="action:release:pool:public:tag:$TAG"
             run_id="${dispatched_run_ids[$workflow]}"
             if [[ -n "$run_id" ]]; then
               gh api "repos/$REPO/actions/runs/$run_id" | jq -e \
-                --arg workflow_path ".github/workflows/$workflow" \
-                '.path == $workflow_path and .event == "workflow_dispatch" and .head_branch == "main"' >/dev/null || {
+                --arg workflow_path ".github/workflows/$workflow" --arg title "$expected_title" \
+                '.path == $workflow_path and .event == "workflow_dispatch" and .head_branch == "main" and .display_title == $title' >/dev/null || {
                 echo "gh workflow run returned a run ID that does not match $workflow on main." >&2
                 exit 1
               }
             else
-              for attempt in {1..60}; do
+              for attempt in {1..12}; do
                 runs_json="$(gh api "repos/$REPO/actions/workflows/$workflow/runs?event=workflow_dispatch&branch=main&per_page=20")"
-                run_id="$(jq -r --arg started "${dispatch_started[$workflow]}" '
+                run_id="$(jq -r --arg started "${dispatch_started[$workflow]}" --arg title "$expected_title" '
                   [.workflow_runs[]
-                    | select(.created_at >= $started and .head_branch == "main")
+                    | select(.created_at >= $started and .head_branch == "main" and .display_title == $title)
                   ]
-                  | sort_by(.created_at)
-                  | last
-                  | .id // empty
+                  | if length > 1 then error("Ambiguous release dispatch") else .[0].id // empty end
                 ' <<<"$runs_json")"
                 [[ -n "$run_id" ]] && break
                 sleep 5

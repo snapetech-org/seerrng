@@ -1,6 +1,6 @@
 # ng-runner-policy: github-hosted-primary-v1
 name: Build Flatpak
-run-name: ${{ format('action:{0}:pool:{1}', inputs.action_tag, inputs.runner_pool_tag) }}
+run-name: ${{ format('action:{0}:pool:{1}:tag:{2}', inputs.action_tag, inputs.runner_pool_tag, inputs.tag) }}
 
 on:
   workflow_dispatch:
@@ -23,6 +23,11 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-flatpak-${{ inputs.tag }}
+  queue: max
+  cancel-in-progress: false
 
 jobs:
   flatpak:
@@ -59,13 +64,14 @@ jobs:
       - name: Download release asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        timeout-minutes: 6
         run: |
           set -euo pipefail
-          for attempt in {1..80}; do
+          for attempt in 1 2 3 4; do
             if gh release download "${{ steps.version.outputs.tag }}" -R "$GITHUB_REPOSITORY" --pattern "seerrng-${{ steps.version.outputs.tag }}-linux-x64.tar.gz" --clobber; then
               exit 0
             fi
-            sleep 30
+            if (( attempt < 4 )); then sleep $((attempt * 10)); fi
           done
           exit 1
       - name: Prepare Flatpak sources

@@ -1,6 +1,6 @@
 # ng-runner-policy: github-hosted-primary-v1
 name: Publish Snap
-run-name: ${{ format('action:{0}:pool:{1}', inputs.action_tag, inputs.runner_pool_tag) }}
+run-name: ${{ format('action:{0}:pool:{1}:tag:{2}', inputs.action_tag, inputs.runner_pool_tag, inputs.tag) }}
 
 on:
   workflow_dispatch:
@@ -22,7 +22,12 @@ on:
         required: true
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: release-snap
+  queue: max
+  cancel-in-progress: false
 
 jobs:
   publish-snap:
@@ -60,17 +65,41 @@ jobs:
             exit 1
           }
 
+      - name: Install Snapcraft for store preflight
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          if ! command -v snapcraft >/dev/null; then
+            sudo snap install snapcraft --classic
+          fi
+
+      - name: Validate Snap Store credentials before building
+        timeout-minutes: 2
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${SNAPCRAFT_STORE_CREDENTIALS:-}" ]]; then
+            echo "::error::Missing SNAPCRAFT_STORE_CREDENTIALS."
+            exit 1
+          fi
+          if ! snapcraft whoami >/dev/null 2>&1; then
+            echo "::error::Snap Store authentication failed. Check connectivity and renew the exported credentials if expired."
+            exit 1
+          fi
+
       - name: Download Linux asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.version.outputs.tag }}
+        timeout-minutes: 6
         run: |
           set -euo pipefail
-          for attempt in {1..80}; do
+          for attempt in 1 2 3 4; do
             if gh release download "$TAG" --pattern "seerrng-${TAG}-linux-x64.tar.gz" --dir packaging/snap --clobber; then
               exit 0
             fi
-            sleep 30
+            if (( attempt < 4 )); then sleep $((attempt * 10)); fi
           done
           exit 1
 
@@ -88,11 +117,6 @@ jobs:
         id: build
         with:
           path: packaging/snap
-
-      - name: Validate Snap Store credentials
-        env:
-          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
-        run: test -n "$SNAPCRAFT_STORE_CREDENTIALS"
 
       - uses: snapcore/action-publish@214b86e5ca036ead1668c79afb81e550e6c54d40 # v1
         env:

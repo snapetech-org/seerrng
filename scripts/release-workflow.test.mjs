@@ -162,6 +162,17 @@ test('Lumen release uses available capacity without a duplicate release trigger'
     assert.match(runner, /ubuntu-24\.04/u, jobName);
   }
 
+  for (const job of Object.values(publisher.jobs)) {
+    const selector = job['runs-on'];
+    assert.match(selector, /NG_LUMEN_JIT_RESERVATION == format/u);
+    assert.match(selector, /NG_LUMEN_PAID_RESERVATION == format/u);
+    assert.ok(
+      selector.includes(
+        'github.workflow, github.run_number, github.run_attempt, github.sha, inputs.tag, vars.NG_PAID_LINUX_LABEL'
+      )
+    );
+  }
+
   const nativeImage = publisher.jobs['native-image'];
   assert.deepEqual(
     nativeImage.strategy.matrix.include.map(({ arch }) => arch),
@@ -329,7 +340,7 @@ test('release assets build while image verification runs, then package channels 
   );
   assert.match(
     dispatchScript,
-    /RELEASE_TAG: \$TAG/u,
+    /\$\(NF-1\) == "RELEASE_TAG:" && \$NF == tag/u,
     'reused package runs must prove they built the requested release tag'
   );
   assert.match(
@@ -2357,4 +2368,29 @@ test('every release candidate requires exact Lumen validation before publication
   assert.match(gate, /--commit "\$release_sha" --status success/u);
   assert.match(gate, /sleep 15/u);
   assert.match(gate, /publication remains blocked/u);
+});
+
+test('package dispatch matches the requested release and limits wait time', () => {
+  const dispatch = readWorkflow('release.yml').jobs['dispatch-package-channels'];
+  const script = dispatch.steps.find(
+    (step) => step.name === 'Dispatch package workflows'
+  ).run;
+  assert.equal(script.split('.display_title == $title').length, 3);
+  assert.match(script, /Ambiguous release dispatch/u);
+  for (const name of ['linux-packages', 'flatpak', 'aur', 'copr', 'ppa', 'snap']) {
+    const workflow = readWorkflow('release-' + name + '.yml');
+    assert.ok(workflow['run-name'].includes(':tag:{2}'));
+    assert.equal(workflow.concurrency.queue, 'max');
+    assert.equal(workflow.concurrency['cancel-in-progress'], false);
+    for (const job of Object.values(workflow.jobs)) {
+      const step = job.steps.find((item) => item.run?.includes('gh release download'));
+      assert.equal(step['timeout-minutes'], 6);
+      assert.match(step.run, /for attempt in 1 2 3 4; do/u);
+      assert.match(step.run, /attempt < 4/u);
+    }
+  }
+  const snap = readWorkflow('release-snap.yml').jobs['publish-snap'];
+  const auth = snap.steps.findIndex((step) => step.run?.includes('snapcraft whoami'));
+  const build = snap.steps.findIndex((step) => step.uses?.startsWith('snapcore/action-build@'));
+  assert.ok(auth >= 0 && auth < build);
 });
