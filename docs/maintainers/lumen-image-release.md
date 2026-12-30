@@ -6,11 +6,12 @@ version is still GitHub's latest published stable release. Version publication
 runs independently from alias refreshes so a newer pending alias cannot cancel
 an older version build. Stable releases check for a successful main push of the exact candidate
 in lumen.yml before creating a draft or building packages. After publication,
-release.yml calls lumen-release.yml directly and waits for it before announcing.
-The called workflow verifies the published stable tag, its ancestry, version and
-successful validation again before either native job can write packages.
-Direct human release publication remains supported by the existing release event.
-Use the manual entry point for bootstrap or recovery:
+release.yml calls lumen-release.yml as a reusable workflow and waits for it
+before announcing. The called workflow verifies the published stable tag, its
+ancestry, version and successful validation again before either native job can
+write packages. A separate `release: published` trigger would start a duplicate
+build for releases handled by `release.yml`; use the manual entry point on main
+for recovery:
 
 ```sh
 gh workflow run lumen-release.yml --repo snapetech-org/seerrng --ref main -f tag=vX.Y.Z
@@ -22,9 +23,11 @@ Validation starts on main and PR changes to Lumen, its tooling or package.json.
 Main also validates CHANGELOG.md so a late backend fix can qualify after the version bump. Wait for the exact main run before tagging. The publisher waits up to twenty
 bounded checks at fifteen-second intervals for that source qualification, then
 fails closed. A release must never depend on an operator manually dispatching
-validation for an otherwise untested tag. Native
-amd64 and arm64 hosted runners each install/audit dependencies and run the real
-production-nginx tests. Packaging adds release labels; its root filesystem must
+validation for an otherwise untested tag. The amd64 jobs select ready shared
+JIT, configured paid hosted capacity, or the free GitHub-hosted runner. The
+arm64 job uses the native arm64 GitHub-hosted runner. Both architectures
+install/audit dependencies and run the real production-nginx tests. Packaging
+adds release labels; its root filesystem must
 match the tested exported image exactly. The exact packaged image is scanned
 before registry authentication/publication. The job receives no provider or
 household credentials.

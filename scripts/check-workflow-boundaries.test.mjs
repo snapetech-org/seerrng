@@ -1,4 +1,3 @@
-import { assertHostedRunner } from './assert-hosted-runner.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -6,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { assertHostedRunner } from './assert-hosted-runner.mjs';
 
 import * as yaml from 'js-yaml';
 
@@ -303,11 +303,11 @@ test('workflow jobs use hosted or guarded trusted runner routes', () => {
       path.join(workflowsDirectory, fileName),
       'utf8'
     );
-    assert.match(
-      source,
-      /^# ng-runner-policy: github-hosted-primary-v1/mu,
-      fileName
-    );
+    const runnerPolicy =
+      fileName === 'lumen-release.yml'
+        ? /^# ng-runner-policy: all-compatible-capacity-v2/mu
+        : /^# ng-runner-policy: github-hosted-primary-v1/mu;
+    assert.match(source, runnerPolicy, fileName);
     const workflow = yaml.load(source);
     for (const [jobName, job] of Object.entries(workflow.jobs ?? {})) {
       const runner = job?.['runs-on'];
@@ -316,7 +316,10 @@ test('workflow jobs use hosted or guarded trusted runner routes', () => {
       if (runner.includes('ng-shared-main-jit')) {
         assertHostedRunner(runner, 'ubuntu-24.04', `${fileName}/${jobName}`);
       } else {
-        assert.doesNotMatch(runner, /self-hosted|private-apple-builds|packer-windows|gvisor-sandbox/u);
+        assert.doesNotMatch(
+          runner,
+          /self-hosted|private-apple-builds|packer-windows|gvisor-sandbox/u
+        );
       }
     }
   }
@@ -652,7 +655,10 @@ test('workflow jobs do not route to unguarded private runners', () => {
       if (runner.includes('ng-shared-main-jit')) {
         assertHostedRunner(runner, 'ubuntu-24.04', `${filename}/${jobName}`);
       } else {
-        assert.doesNotMatch(runner, /self-hosted|private-apple-builds|packer-windows|gvisor-sandbox/u);
+        assert.doesNotMatch(
+          runner,
+          /self-hosted|private-apple-builds|packer-windows|gvisor-sandbox/u
+        );
       }
     }
   }
