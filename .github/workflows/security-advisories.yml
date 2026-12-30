@@ -10,8 +10,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: dependency-advisory-audit-${{ github.run_id }}-${{ github.run_attempt }}
-  cancel-in-progress: false
+  group: check-security-advisories-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' || (github.event_name == 'push' && github.ref_type == 'branch') }}
 jobs:
   audit:
     name: Audit locked npm dependencies

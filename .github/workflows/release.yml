@@ -513,11 +513,12 @@ jobs:
   scan-release-image:
     name: Scan release image (${{ matrix.platform }})
     if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.reverify_existing_image == 'true') && inputs.announce_security_correction != true))
-    needs: publish
+    needs: [validate-main-tag, publish]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         include:
           - platform: linux/amd64
@@ -571,7 +572,7 @@ jobs:
   sign:
     name: Sign images and create SBOM attestations
     if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.reverify_existing_image == 'true') && inputs.announce_security_correction != true))
-    needs: [publish, scan-release-image]
+    needs: [validate-main-tag, publish, scan-release-image]
     timeout-minutes: 20
     runs-on: ubuntu-24.04
     permissions:
@@ -1396,7 +1397,7 @@ jobs:
           inputs.reuse_from_run_id != '' &&
           inputs.announce_security_correction != true)
       )
-    needs: [publish-release, announce-discord]
+    needs: [validate-main-tag, publish-release, announce-discord]
     timeout-minutes: 5
     runs-on: ubuntu-24.04
     permissions:

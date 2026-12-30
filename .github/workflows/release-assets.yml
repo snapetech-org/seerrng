@@ -93,6 +93,7 @@ jobs:
   resolve:
     name: Validate release tag
     if: github.ref == 'refs/heads/main' && inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     outputs:
       tag: ${{ steps.version.outputs.tag }}
@@ -136,6 +137,7 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         include: >-
           ${{ fromJSON(github.workflow == 'Build Release Assets' &&
@@ -466,6 +468,7 @@ jobs:
     if: github.workflow != 'Build Release Assets' && inputs.recover_macos_arm64 != true
     name: Build optional Jellyfin plugin
     needs: resolve
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     permissions:
       actions: read
@@ -571,6 +574,7 @@ jobs:
           needs.build-ios.result == 'success' &&
           needs.build-jellyfin-plugin.result == 'success')) }}
     needs: [resolve, build, build-android, build-ios, build-jellyfin-plugin]
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     permissions:
       actions: read

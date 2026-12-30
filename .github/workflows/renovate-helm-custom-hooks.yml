@@ -28,6 +28,7 @@ concurrency:
 jobs:
   render:
     name: Render Renovate Chart Changes
+    timeout-minutes: 60
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -262,6 +263,7 @@ jobs:
     name: Publish Renovate Chart Changes
     needs: render
     if: needs.render.outputs.has_changes == 'true'
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     permissions:
       contents: read

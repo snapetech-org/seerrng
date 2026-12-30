@@ -381,6 +381,7 @@ test('release assets build while image verification runs, then package channels 
   ]);
   const launchpadDispatch = release.jobs['dispatch-launchpad-ppa'];
   assert.deepEqual(launchpadDispatch.needs, [
+    'validate-main-tag',
     'publish-release',
     'announce-discord',
   ]);
@@ -1059,12 +1060,19 @@ test('multi-architecture publishers perform the real build once and verify the i
     /DOCKER_HUB/u,
     'the digest resolver must not fetch the Docker Hub CloudFront-backed manifests'
   );
-  assert.deepEqual(release.jobs['scan-release-image'].needs, 'publish');
+  assert.deepEqual(release.jobs['scan-release-image'].needs, [
+    'validate-main-tag',
+    'publish',
+  ]);
   assert.deepEqual(release.jobs['scan-release-image'].strategy.matrix.include, [
     { platform: 'linux/amd64', suffix: 'amd64' },
     { platform: 'linux/arm64', suffix: 'arm64' },
   ]);
-  assert.deepEqual(release.jobs.sign.needs, ['publish', 'scan-release-image']);
+  assert.deepEqual(release.jobs.sign.needs, [
+    'validate-main-tag',
+    'publish',
+    'scan-release-image',
+  ]);
   assert.match(
     release.jobs['scan-release-image'].steps.find(
       (step) => step.name === 'Run Trivy image scan'
@@ -1665,16 +1673,11 @@ test('main CI image publishing uses hosted runners without cancelling queued sca
   for (const name of ['semgrep-community.yml', 'trivy-filesystem.yml']) {
     const workflow = readWorkflow(name);
 
-    assert.equal(
-      workflow.concurrency['cancel-in-progress'],
-      false,
-      `${name} must leave existing scans running`
-    );
-    assert.match(
-      workflow.concurrency.group,
-      /github\.run_id/u,
-      `${name} must not replace a queued scan with a newer run`
-    );
+    assert.match(workflow.concurrency['cancel-in-progress'], /pull_request/u);
+    assert.match(workflow.concurrency.group, /github\.event_name/u);
+    assert.match(workflow.concurrency.group, /pull_request\.number/u);
+    assert.match(workflow.concurrency.group, /github\.ref/u);
+    assert.doesNotMatch(workflow.concurrency.group, /github\.run_id/u);
     assert.match(
       Object.values(workflow.jobs)
         .map((job) => job['runs-on'])
