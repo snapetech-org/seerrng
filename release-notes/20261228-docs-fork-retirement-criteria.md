@@ -6,4 +6,4 @@ action: none
 breaking: false
 ---
 
-The retirement guide records exempt-tag filtering proposed upstream by [@mmenanno](https://github.com/mmenanno) ([Seerr PR #1884](https://github.com/seerr-team/seerr/pull/1884)) and Lidarr settings contributed upstream by [@Crow-Control](https://github.com/Crow-Control) ([Seerr PR #3109](https://github.com/seerr-team/seerr/pull/3109)); neither proposal is shipped by SeerrNG. The API guide credits [@electather](https://github.com/electather) for upstream [Seerr PR #2700](https://github.com/seerr-team/seerr/pull/2700), which closed unmerged, and records SeerrNG’s independent adaptation and verification of the same class of API-contract corrections in [PR #429](https://github.com/snapetech-org/seerrng/pull/429).
+The guide to what Seerr would need before SeerrNG could be retired now gives a checked answer for every item, tested against Seerr 3.5.2. It also compares how completely each app is translated and confirms that movie and series requests can be moved back to Seerr.
