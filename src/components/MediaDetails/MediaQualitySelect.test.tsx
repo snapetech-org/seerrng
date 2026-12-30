@@ -143,14 +143,55 @@ it('can select either quality when both are available', async () => {
 });
 
 it.each([
-  ['movie', MediaStatus.AVAILABLE, MediaStatus.UNKNOWN, true, false],
-  ['movie', MediaStatus.UNKNOWN, MediaStatus.AVAILABLE, false, true],
-  ['movie', MediaStatus.AVAILABLE, MediaStatus.AVAILABLE, true, true],
-  ['tv', MediaStatus.PARTIALLY_AVAILABLE, MediaStatus.UNKNOWN, false, false],
-  ['tv', MediaStatus.AVAILABLE, MediaStatus.UNKNOWN, true, false],
+  [
+    'movie',
+    MediaStatus.AVAILABLE,
+    MediaStatus.UNKNOWN,
+    true,
+    false,
+    false,
+    false,
+  ],
+  [
+    'movie',
+    MediaStatus.UNKNOWN,
+    MediaStatus.AVAILABLE,
+    false,
+    true,
+    false,
+    false,
+  ],
+  [
+    'movie',
+    MediaStatus.AVAILABLE,
+    MediaStatus.AVAILABLE,
+    true,
+    true,
+    false,
+    false,
+  ],
+  [
+    'tv',
+    MediaStatus.PARTIALLY_AVAILABLE,
+    MediaStatus.UNKNOWN,
+    false,
+    false,
+    false,
+    false,
+  ],
+  ['tv', MediaStatus.AVAILABLE, MediaStatus.UNKNOWN, true, false, true, false],
+  ['tv', MediaStatus.UNKNOWN, MediaStatus.AVAILABLE, false, true, false, true],
 ] as const)(
   'request controls respect %s availability %s/%s even with advanced permissions',
-  (mediaType, status, status4k, hdDisabled, fourKDisabled) => {
+  (
+    mediaType,
+    status,
+    status4k,
+    hdDisabled,
+    fourKDisabled,
+    isShowComplete,
+    is4kShowComplete
+  ) => {
     host.innerHTML = renderToStaticMarkup(
       <IntlProvider locale="en">
         <RequestButton
@@ -158,6 +199,8 @@ it.each([
           tmdbId={1}
           onUpdate={() => undefined}
           media={{ status, status4k, requests: [] } as unknown as Media}
+          isShowComplete={isShowComplete}
+          is4kShowComplete={is4kShowComplete}
         />
       </IntlProvider>
     );

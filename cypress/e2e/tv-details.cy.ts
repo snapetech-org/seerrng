@@ -1,5 +1,7 @@
 // eslint-disable-next-line no-relative-import-paths/no-relative-import-paths -- Cypress specs use deterministic local title fixtures.
 import { openTitleDetailsFromSearch } from '../support/titleFixtures';
+// eslint-disable-next-line no-relative-import-paths/no-relative-import-paths -- Cypress specs use deterministic server status fixtures.
+import { MediaStatus } from '../../server/constants/media';
 
 describe('TV Details', () => {
   // These existing cases specify John's segmented controls and compact disclosures.
@@ -30,6 +32,99 @@ describe('TV Details', () => {
       'contain',
       'Stranger Things (2016)'
     );
+  });
+
+  it('keeps quality requests available when only Specials are missing', () => {
+    cy.loginAsAdmin();
+    const baseline = Cypress.expose('TV_SPECIALS_BASELINE') === true;
+    cy.intercept('GET', '/api/v1/service/sonarr', [
+      {
+        id: 1,
+        name: 'Test Sonarr HD',
+        is4k: false,
+        isDefault: true,
+        activeProfileId: 1,
+        activeDirectory: '/tv',
+        activeTags: [],
+      },
+      {
+        id: 2,
+        name: 'Test Sonarr 4K',
+        is4k: true,
+        isDefault: true,
+        activeProfileId: 1,
+        activeDirectory: '/tv-4k',
+        activeTags: [],
+      },
+    ]).as('sonarrDestinations');
+    cy.intercept('GET', '/api/v1/settings/public', (request) => {
+      request.continue((response) => {
+        response.body.enableSpecialEpisodes = true;
+        response.body.series4kEnabled = true;
+      });
+    });
+    openTitleDetailsFromSearch({
+      id: 66732,
+      mediaType: 'tv',
+      title: 'Stranger Things',
+      date: '2016-07-15',
+      details: {
+        seasons: [
+          {
+            id: 100,
+            name: 'Specials',
+            seasonNumber: 0,
+            episodeCount: 2,
+            airDate: '2016-07-15',
+          },
+          {
+            id: 101,
+            name: 'Season 1',
+            seasonNumber: 1,
+            episodeCount: 8,
+            airDate: '2016-07-15',
+          },
+          {
+            id: 102,
+            name: 'Season 2',
+            seasonNumber: 2,
+            episodeCount: 9,
+            airDate: '2017-10-27',
+          },
+        ],
+        mediaInfo: {
+          status: MediaStatus.AVAILABLE,
+          status4k: MediaStatus.AVAILABLE,
+          requests: [],
+          seasons: [1, 2].map((seasonNumber) => ({
+            seasonNumber,
+            status: MediaStatus.AVAILABLE,
+            status4k: MediaStatus.AVAILABLE,
+          })),
+        },
+      },
+    });
+
+    cy.wait('@sonarrDestinations');
+    const requestButton = cy.contains('button', /^Request$/).filter(':visible');
+    requestButton.should('be.visible');
+    if (Cypress.expose('VISUAL_REVIEW') === true) {
+      const viewport =
+        Cypress.config('viewportWidth') < 600 ? 'iphone' : 'desktop';
+      const phase = baseline ? 'baseline' : 'candidate';
+      requestButton.then(($button) => {
+        $button[0].scrollIntoView({ block: 'center', inline: 'nearest' });
+      });
+      requestButton.should(($button) => {
+        const bounds = $button[0].getBoundingClientRect();
+        expect(bounds.bottom).to.be.greaterThan(0);
+        expect(bounds.top).to.be.lessThan(Cypress.config('viewportHeight'));
+      });
+      cy.screenshot(`issue-887-${phase}-${viewport}`, {
+        capture: 'viewport',
+      });
+    }
+    requestButton.should(baseline ? 'be.disabled' : 'be.enabled');
   });
 
   it('opens one request screen and chooses HD or 4K inside it without submitting', () => {

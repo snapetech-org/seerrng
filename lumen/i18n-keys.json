@@ -7032,6 +7032,8 @@
   "lumen.request.undone",
   "lumen.request.undoFailed",
   "lumen.request.confirmMovieTitle",
+  "lumen.request.confirmSpecialsAndSeasonsTitle",
+  "lumen.request.confirmSpecialsTitle",
   "lumen.request.confirmMovieBody",
   "lumen.request.notNow",
   "lumen.detail.thisMovie",

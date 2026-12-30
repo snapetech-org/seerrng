@@ -677,7 +677,10 @@ export default function TvDetail() {
     const numberedSeasons = seasons
       .map((s) => s.seasonNumber)
       .filter((num) => num > 0);
-    const whole = !partialOk || picked.length === seasons.length;
+    // A hidden season picker means the shortcut requests all regular seasons,
+    // but an explicit Specials-only action must retain its season-0 scope.
+    const whole =
+      !picked.includes(0) && (!partialOk || picked.length === seasons.length);
     return seriesFlow.confirm(
       t.name || translate('lumen.detail.thisSeries', 'this series'),
       () =>
@@ -693,7 +696,7 @@ export default function TvDetail() {
       is4k,
       {
         selected: whole ? numberedSeasons : picked,
-        total: numberedSeasons.length,
+        total: whole ? numberedSeasons.length : seasons.length,
       }
     );
   };
@@ -761,16 +764,30 @@ export default function TvDetail() {
       !sharedSeasons.has(seasonNumber) &&
       stat.get(seasonNumber) === 'have'
   ).length;
+  const hasMissingSpecials =
+    specials &&
+    seasons.some(
+      ({ seasonNumber, episodeCount }) => seasonNumber === 0 && episodeCount > 0
+    ) &&
+    (stat.get(0) !== 'have' || sharedSeasons.has(0));
   const statusLine = haveNumbered
-    ? haveNumbered === numberedSeasonCount
+    ? haveNumbered === numberedSeasonCount && !hasMissingSpecials
       ? translate('lumen.tv.status.everySeasonOn', 'Every season on {server}', {
           server: serverName,
         })
-      : translate(
-          'lumen.tv.status.seasonsOn',
-          '{have} of {total} seasons on {server}',
-          { have: haveNumbered, total: numberedSeasonCount, server: serverName }
-        )
+      : hasMissingSpecials && haveNumbered === numberedSeasonCount
+        ? translate('lumen.tv.status.partlyOn', 'Partly on {server}', {
+            server: serverName,
+          })
+        : translate(
+            'lumen.tv.status.seasonsOn',
+            '{have} of {total} seasons on {server}',
+            {
+              have: haveNumbered,
+              total: numberedSeasonCount,
+              server: serverName,
+            }
+          )
     : have || part
       ? translate('lumen.tv.status.partlyOn', 'Partly on {server}', {
           server: serverName,

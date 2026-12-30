@@ -176,7 +176,7 @@ it('opens a pending request for review instead of approving it on navigation', a
           requestedBy: { id: 7 },
         },
       ],
-    } as Media,
+    } as unknown as Media,
   });
   await clickRequest();
   expect(
@@ -185,6 +185,29 @@ it('opens a pending request for review instead of approving it on navigation', a
       ?.getAttribute('data-edit')
   ).toBe('11');
   expect(axios.post).not.toHaveBeenCalled();
+});
+it('keeps TV quality request options available when Specials are missing', async () => {
+  await render({
+    singleRequestEntry: false,
+    media: {
+      status: MediaStatus.AVAILABLE,
+      status4k: MediaStatus.AVAILABLE,
+      requests: [],
+    } as unknown as Media,
+    isShowComplete: false,
+    is4kShowComplete: false,
+  });
+
+  expect(
+    host.querySelector<HTMLButtonElement>(
+      '[data-testid="format-request-option-standard"]'
+    )?.disabled
+  ).toBe(false);
+  expect(
+    host.querySelector<HTMLButtonElement>(
+      '[data-testid="format-request-option-4k"]'
+    )?.disabled
+  ).toBe(false);
 });
 it('keeps the entry disabled when no configured service is eligible', async () => {
   state.services = [];

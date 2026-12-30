@@ -9002,6 +9002,10 @@ export const messages = {
   'lumen.request.undoFailed':
     'Impossible de l’annuler ici. Vous pouvez l’annuler dans Demandes.',
   'lumen.request.confirmMovieTitle': 'Demander {title} ?',
+  'lumen.request.confirmSpecialsAndSeasonsTitle':
+    'Demander les épisodes spéciaux et les saisons {seasons} de {title} ?',
+  'lumen.request.confirmSpecialsTitle':
+    'Demander les épisodes spéciaux de {title} ?',
   'lumen.request.confirmMovieBody': 'Le téléchargement commence tout de suite.',
   'lumen.request.notNow': 'Pas maintenant',
   'lumen.detail.thisMovie': 'ce film',

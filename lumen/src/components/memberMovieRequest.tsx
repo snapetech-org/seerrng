@@ -47,9 +47,23 @@ function seriesConfirmTitle(
       title,
     });
   }
-  const nums = Array.from(new Set(selection.selected))
-    .filter((n) => n > 0)
-    .sort((a, b) => a - b);
+  const selected = Array.from(new Set(selection.selected)).sort(
+    (a, b) => a - b
+  );
+  const nums = selected.filter((n) => n > 0).sort((a, b) => a - b);
+  if (selected.includes(0)) {
+    return nums.length
+      ? t(
+          'lumen.request.confirmSpecialsAndSeasonsTitle',
+          'Request Specials and Seasons {seasons} of {title}?',
+          { seasons: nums.join(', '), title }
+        )
+      : t(
+          'lumen.request.confirmSpecialsTitle',
+          'Request Specials of {title}?',
+          { title }
+        );
+  }
   if (nums.length === 1) {
     return t(
       'lumen.request.confirmSeasonTitle',
