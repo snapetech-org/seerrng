@@ -31,6 +31,14 @@ function createValidatedApp(): Express {
   app.post('/api/v1/overrideRule/advancedRequest', ok);
   app.post('/api/v1/settings/jobs/:jobId/enabled', ok);
   app.post('/api/v1/user/:userId/settings/interface-theme', ok);
+  app.get('/api/v1/issue/reporters', ok);
+  app.get('/api/v1/author/:id/cover', ok);
+  app.get('/api/v1/settings/droppedneedle', ok);
+  app.post('/api/v1/settings/droppedneedle', ok);
+  app.post('/api/v1/settings/droppedneedle/test', ok);
+  app.put('/api/v1/settings/droppedneedle/:id', ok);
+  app.delete('/api/v1/settings/droppedneedle/:id', ok);
+  app.get('/api/v1/request/software/status/:id/bundle', ok);
   app.use(
     (
       error: { status?: number; message?: string },
@@ -123,5 +131,53 @@ describe('UI routes documented in the OpenAPI contract', () => {
       .post('/api/v1/user/1/settings/interface-theme')
       .send({ theme: 'seerr', extra: true });
     assert.strictEqual(response.status, 400, JSON.stringify(response.body));
+  });
+
+  it('GET /issue/reporters', async () => {
+    const response = await request(app)
+      .get('/api/v1/issue/reporters')
+      .query({ q: 'demo' });
+    assert.strictEqual(response.status, 200, JSON.stringify(response.body));
+  });
+
+  it('GET /request/software/status/{id}/bundle', async () => {
+    const response = await request(app).get(
+      '/api/v1/request/software/status/42/bundle'
+    );
+    assert.strictEqual(response.status, 200, JSON.stringify(response.body));
+  });
+
+  it('GET /author/{authorId}/cover', async () => {
+    const response = await request(app).get(
+      '/api/v1/author/OL23919A/cover?serviceId=0&bookshelfAuthorId=12'
+    );
+    assert.strictEqual(response.status, 200, JSON.stringify(response.body));
+  });
+
+  it('reads, tests, saves and removes /settings/droppedneedle', async () => {
+    const base = '/api/v1/settings/droppedneedle';
+    const connection = {
+      hostname: 'droppedneedle.example.test',
+      port: 3000,
+      useSsl: false,
+      apiKey: 'fixture',
+      baseUrl: '',
+    };
+    const server = {
+      ...connection,
+      name: 'DroppedNeedle',
+      externalUrl: '',
+      isDefault: false,
+      syncEnabled: true,
+    };
+    for (const response of [
+      await request(app).get(base),
+      await request(app).post(`${base}/test`).send(connection),
+      await request(app).post(base).send(server),
+      await request(app).put(`${base}/0`).send(server),
+      await request(app).delete(`${base}/0`),
+    ]) {
+      assert.strictEqual(response.status, 200, JSON.stringify(response.body));
+    }
   });
 });

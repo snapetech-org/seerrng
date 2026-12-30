@@ -8,8 +8,10 @@ import { User } from '@server/entity/User';
 import { getSettings } from '@server/lib/settings';
 import { setupTestDb } from '@server/test/db';
 import express from 'express';
+import * as OpenApiValidator from 'express-openapi-validator';
 import type { SessionData } from 'express-session';
 import assert from 'node:assert/strict';
+import path from 'node:path';
 import { after, before, mock, test } from 'node:test';
 import request from 'supertest';
 import myBooks from './myBooks';
@@ -21,6 +23,14 @@ const originalReadarr = settings.readarr;
 const sessions = new Map<string, Partial<SessionData>>();
 const app = express();
 app.use(express.json());
+// The server refuses routes and parameters missing from the API description.
+app.use(
+  OpenApiValidator.middleware({
+    apiSpec: path.join(process.cwd(), 'seerr-api.yml'),
+    validateRequests: true,
+    validateSecurity: false,
+  })
+);
 app.use(async (req, _res, next) => {
   req.user = await getRepository(User).findOneOrFail({
     where: { id: 1 },
@@ -31,16 +41,16 @@ app.use(async (req, _res, next) => {
   req.session = sessions.get(key) as typeof req.session;
   next();
 });
-app.use('/my-books', myBooks);
+app.use('/api/v1/my-books', myBooks);
 app.use(
   (
-    error: unknown,
+    error: { status?: number },
     _req: express.Request,
     res: express.Response,
     next: express.NextFunction
   ) => {
     if (res.headersSent) return next(error);
-    res.sendStatus(502);
+    res.sendStatus(error.status ?? 502);
   }
 );
 
@@ -124,10 +134,10 @@ test('personal library access is scoped to the connected browser and Audiobooksh
     })
   );
 
-  await request(app).get('/my-books/libraries').expect(401);
+  await request(app).get('/api/v1/my-books/libraries').expect(401);
   assert.equal(libraries.mock.callCount(), 0);
   await request(app)
-    .post('/my-books/connection')
+    .post('/api/v1/my-books/connection')
     .send({ username: 'household-member', password: 'fixture-password' })
     .expect(204);
   assert.equal(
@@ -135,31 +145,33 @@ test('personal library access is scoped to the connected browser and Audiobooksh
     'member-only-token'
   );
   await request(app)
-    .get('/my-books/libraries')
+    .get('/api/v1/my-books/libraries')
     .expect(200, [{ id: 'account-books', name: 'Account Books' }]);
   const page = await request(app)
-    .get('/my-books/libraries/account-books/items?format=audiobook')
+    .get('/api/v1/my-books/libraries/account-books/items?format=audiobook')
     .expect(200);
   assert.equal(page.body.items[0].title, 'Personal Import');
   assert.equal(page.body.items[0].catalogId, undefined);
   const lastSupportedPage = await request(app)
-    .get('/my-books/libraries/account-books/items?page=1000')
+    .get('/api/v1/my-books/libraries/account-books/items?page=1000')
     .expect(200);
   assert.equal(lastSupportedPage.body.hasMore, false);
   await request(app)
-    .get('/my-books/libraries/account-books/items?page=1001')
+    .get('/api/v1/my-books/libraries/account-books/items?page=1001')
     .expect(400);
   assert.equal(items.mock.callCount(), 2);
-  await request(app).get('/my-books/items/not-shared/cover').expect(404);
+  await request(app).get('/api/v1/my-books/items/not-shared/cover').expect(404);
   assert.equal(cover.mock.callCount(), 0);
   await request(app)
-    .get('/my-books/items/private-import/cover')
+    .get('/api/v1/my-books/items/private-import/cover')
     .set('X-Test-Browser', 'member-b')
     .expect(401);
-  await request(app).get('/my-books/items/private-import/cover').expect(200);
+  await request(app)
+    .get('/api/v1/my-books/items/private-import/cover')
+    .expect(200);
   assert.equal(cover.mock.callCount(), 1);
-  await request(app).delete('/my-books/connection').expect(204);
-  await request(app).get('/my-books/libraries').expect(401);
+  await request(app).delete('/api/v1/my-books/connection').expect(204);
+  await request(app).get('/api/v1/my-books/libraries').expect(401);
 });
 
 test('members can choose a preferred source and use format-capable fallbacks', async () => {
@@ -246,7 +258,9 @@ test('members can choose a preferred source and use format-capable fallbacks', a
     }
   );
 
-  const sources = await request(app).get('/my-books/sources').expect(200);
+  const sources = await request(app)
+    .get('/api/v1/my-books/sources')
+    .expect(200);
   assert.deepEqual(
     sources.body.sources.map(
       ({ id, formats }: { id: string; formats: string[] }) => ({
@@ -262,12 +276,12 @@ test('members can choose a preferred source and use format-capable fallbacks', a
   );
   assert.equal(sources.body.defaultSourceId, 'service:31');
   await request(app)
-    .put('/my-books/source')
+    .put('/api/v1/my-books/source')
     .send({ sourceId: 'service:31' })
     .expect(204);
 
   const page = await request(app)
-    .get('/my-books/sources/auto/items?format=all')
+    .get('/api/v1/my-books/sources/auto/items?format=all')
     .expect(200);
   assert.deepEqual(
     page.body.resolvedSources.map(
@@ -287,7 +301,7 @@ test('members can choose a preferred source and use format-capable fallbacks', a
   );
 
   await request(app)
-    .put('/my-books/source')
+    .put('/api/v1/my-books/source')
     .send({ sourceId: 'auto' })
     .expect(204);
 });
@@ -357,7 +371,7 @@ test('Readarr-compatible and LazyLibrarian sources cover their configured format
   ]);
 
   const page = await request(app)
-    .get('/my-books/sources/auto/items?format=all')
+    .get('/api/v1/my-books/sources/auto/items?format=all')
     .expect(200);
   assert.deepEqual(
     page.body.resolvedSources.map(
