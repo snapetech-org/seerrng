@@ -279,9 +279,10 @@ export default function PatchRequestPicker({
                       {text('changes')}: {item.differences.join(' · ')}
                     </p>
                   )}
-                  <label>
-                    {text('version')}
+                  <label className="set cfg-row">
+                    <b>{text('version')}</b>
                     <select
+                      className="cfg-select"
                       value={version?.id ?? ''}
                       disabled={disabled}
                       onChange={(event) => {

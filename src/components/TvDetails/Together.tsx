@@ -94,7 +94,7 @@ export default function Together({
   if (!enabled) return null;
   const field = lumen ? 'sel' : 'input input-lite';
   return (
-    <details className={lumen ? 'panel' : 'app-card-sub card-layout'}>
+    <details className={lumen ? 'adv plan-card' : 'app-card-sub card-layout'}>
       <summary>
         {plan.pair.label
           ? copy(planning.saved) + plan.pair.label

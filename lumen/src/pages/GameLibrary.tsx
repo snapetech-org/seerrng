@@ -150,7 +150,7 @@ function CatalogMatch({
   );
 
   return (
-    <section className="setlist">
+    <section>
       <h3>{tr('Link a Catalogue Game')}</h3>
       <form
         className="toolbar"
@@ -297,7 +297,6 @@ function EntryEditor({
   return (
     <>
       <form
-        className="setlist"
         ref={editForm}
         onSubmit={(event) => {
           event.preventDefault();
@@ -316,11 +315,20 @@ function EntryEditor({
             <>
               <label className="set cfg-row">
                 <b>{tr('Game Title')}</b>
-                <input name="title" required maxLength={512} />
+                <input
+                  className="cfg-input"
+                  name="title"
+                  required
+                  maxLength={512}
+                />
               </label>
               <label className="set cfg-row">
                 <b>{tr('Game Type')}</b>
-                <select name="category" defaultValue="game">
+                <select
+                  className="cfg-select"
+                  name="category"
+                  defaultValue="game"
+                >
                   <Options values={GAME_LABEL} translate={tr} />
                 </select>
               </label>
@@ -328,13 +336,18 @@ function EntryEditor({
           )}
           <label className="set cfg-row">
             <b>{tr('Progress')}</b>
-            <select name="status" defaultValue={entry?.status ?? 'backlog'}>
+            <select
+              className="cfg-select"
+              name="status"
+              defaultValue={entry?.status ?? 'backlog'}
+            >
               <Options values={PROGRESS} translate={tr} />
             </select>
           </label>
           <label className="set cfg-row">
             <b>{tr('Store or Copy')}</b>
             <input
+              className="cfg-input"
               name="storeName"
               maxLength={120}
               defaultValue={entry?.storeName}
@@ -343,6 +356,7 @@ function EntryEditor({
           <label className="set cfg-row">
             <b>{tr('Platform')}</b>
             <input
+              className="cfg-input"
               name="platformName"
               maxLength={120}
               defaultValue={entry?.platformName}
@@ -709,6 +723,7 @@ export default function GameLibrary() {
             name="q"
             type="search"
             aria-label={tr('Search Games')}
+            placeholder={tr('Search Games')}
             defaultValue={search}
             maxLength={120}
           />

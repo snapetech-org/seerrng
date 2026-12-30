@@ -407,8 +407,8 @@ export default function BookRecommendations() {
                 }}
               >
                 {filters.map(([key, translationKey, fallback]) => (
-                  <label className="set" key={key}>
-                    {t(translationKey, fallback)}
+                  <label className="set cfg-row" key={key}>
+                    <b>{t(translationKey, fallback)}</b>
                     <input
                       type="checkbox"
                       checked={flags[key]}
@@ -418,12 +418,15 @@ export default function BookRecommendations() {
                     />
                   </label>
                 ))}
-                <label className="set">
-                  {t(
-                    'lumen.bookRecommendations.onlyAuthors',
-                    'Only these authors'
-                  )}
+                <label className="set cfg-row">
+                  <b>
+                    {t(
+                      'lumen.bookRecommendations.onlyAuthors',
+                      'Only these authors'
+                    )}
+                  </b>
                   <input
+                    className="cfg-input"
                     value={include}
                     onChange={(event) => setInclude(event.target.value)}
                     placeholder={t(
@@ -432,12 +435,15 @@ export default function BookRecommendations() {
                     )}
                   />
                 </label>
-                <label className="set">
-                  {t(
-                    'lumen.bookRecommendations.excludeAuthors',
-                    'Leave out these authors'
-                  )}
+                <label className="set cfg-row">
+                  <b>
+                    {t(
+                      'lumen.bookRecommendations.excludeAuthors',
+                      'Leave out these authors'
+                    )}
+                  </b>
                   <input
+                    className="cfg-input"
                     value={exclude}
                     onChange={(event) => setExclude(event.target.value)}
                     placeholder={t(
@@ -446,9 +452,10 @@ export default function BookRecommendations() {
                     )}
                   />
                 </label>
-                <label className="set">
-                  {t('lumen.bookRecommendations.format', 'Format')}
+                <label className="set cfg-row">
+                  <b>{t('lumen.bookRecommendations.format', 'Format')}</b>
                   <select
+                    className="cfg-select"
                     value={format}
                     onChange={(event) => {
                       const next = new URLSearchParams(params);
@@ -583,38 +590,48 @@ export default function BookRecommendations() {
                   void create();
                 }}
               >
-                <label className="set">
-                  {t('lumen.bookRecommendations.titleField', 'Title')}
+                <label className="set cfg-row">
+                  <b>{t('lumen.bookRecommendations.titleField', 'Title')}</b>
                   <input
+                    className="cfg-input"
                     required
                     value={title}
                     onChange={(event) => setTitle(event.target.value)}
                   />
                 </label>
-                <label className="set">
-                  {t('lumen.bookRecommendations.mood', 'Mood (optional)')}
+                <label className="set cfg-row">
+                  <b>
+                    {t('lumen.bookRecommendations.mood', 'Mood (optional)')}
+                  </b>
                   <input
+                    className="cfg-input"
                     value={mood}
                     onChange={(event) => setMood(event.target.value)}
                   />
                 </label>
-                <label className="set">
-                  {t(
-                    'lumen.bookRecommendations.description',
-                    'Description (optional)'
-                  )}
+                <label className="set cfg-row">
+                  <b>
+                    {t(
+                      'lumen.bookRecommendations.description',
+                      'Description (optional)'
+                    )}
+                  </b>
                   <textarea
+                    className="cfg-input"
                     value={description}
                     maxLength={500}
                     onChange={(event) => setDescription(event.target.value)}
                   />
                 </label>
-                <label className="set">
-                  {t(
-                    'lumen.bookRecommendations.genresInclude',
-                    'Genres to Include'
-                  )}
+                <label className="set cfg-row">
+                  <b>
+                    {t(
+                      'lumen.bookRecommendations.genresInclude',
+                      'Genres to Include'
+                    )}
+                  </b>
                   <input
+                    className="cfg-input"
                     value={genres}
                     onChange={(event) => setGenres(event.target.value)}
                     placeholder={t(
@@ -623,12 +640,15 @@ export default function BookRecommendations() {
                     )}
                   />
                 </label>
-                <label className="set">
-                  {t(
-                    'lumen.bookRecommendations.genresAvoid',
-                    'Genres to Avoid'
-                  )}
+                <label className="set cfg-row">
+                  <b>
+                    {t(
+                      'lumen.bookRecommendations.genresAvoid',
+                      'Genres to Avoid'
+                    )}
+                  </b>
                   <input
+                    className="cfg-input"
                     value={avoidGenres}
                     onChange={(event) => setAvoidGenres(event.target.value)}
                     placeholder={t(
@@ -637,12 +657,15 @@ export default function BookRecommendations() {
                     )}
                   />
                 </label>
-                <label className="set">
-                  {t(
-                    'lumen.bookRecommendations.seriesPosition',
-                    'Series Position'
-                  )}
+                <label className="set cfg-row">
+                  <b>
+                    {t(
+                      'lumen.bookRecommendations.seriesPosition',
+                      'Series Position'
+                    )}
+                  </b>
                   <select
+                    className="cfg-select"
                     value={seriesPosition}
                     onChange={(event) => setSeriesPosition(event.target.value)}
                   >

@@ -31,12 +31,21 @@
 .side .nav-group-toggle {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
   list-style: none;
   border-radius: 10px;
   user-select: none;
+}
+.side .nav-group-toggle > span:not(.sr) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 /* the Discover row is a normal link; its chevron sits at the end of the same row */
 .side .nav-discover {
@@ -54,8 +63,8 @@
   inset-inline-end: 0;
   width: 40px;
   height: 40px;
+  padding: 0;
   justify-content: center;
-  color: var(--ink-2);
 }
 .side .nav-group-toggle:hover {
   background: var(--sidebar-hover, var(--surface-2));
@@ -85,6 +94,10 @@
   display: flex;
   flex-direction: column;
 }
+/* the links follow their group's row directly, without the gap other open sections get */
+.side .nav-group[open] > .nav-group-content {
+  margin-top: 0;
+}
 @media (prefers-reduced-motion: reduce) {
   .side .nav-group-toggle > .ico:last-child {
     transition: none;
@@ -92,6 +105,12 @@
 }
 
 @media (max-width: 1039px) {
+  .side .nav-group-toggle {
+    min-height: 44px;
+  }
+  .side .nav-group-discover {
+    height: 44px;
+  }
   html {
     scroll-padding-block-end: calc(120px + env(safe-area-inset-bottom));
   }
@@ -112,7 +131,7 @@
   cursor: pointer;
 }
 .side a .n {
-  margin-left: auto;
+  margin-inline-start: auto;
   min-width: 20px;
   height: 20px;
   border-radius: 10px;
@@ -128,6 +147,7 @@
 .side[data-mobile-open='true'] a.version-status {
   height: auto;
   min-height: 48px;
+  margin-top: 8px;
   padding: 8px 12px;
   border: 1px solid var(--line);
   background: var(--surface-2);
@@ -363,6 +383,10 @@ body.is-detail .tabbar {
   line-height: 1.05;
   margin-top: 2px;
 }
+/* the way back sits above the title, not on it */
+.ph .btn + h1 {
+  margin-top: 10px;
+}
 .ph .sub {
   color: var(--ink-2);
   margin: 0;
@@ -408,7 +432,7 @@ body.is-detail .tabbar {
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 2px 6px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .navchips .chip .ico {
   width: 16px;
@@ -480,6 +504,12 @@ body.is-detail .tabbar {
   align-items: center;
   flex-wrap: wrap;
 }
+.card-list + .toolbar {
+  margin-top: 12px;
+}
+.toolbar:empty {
+  display: none;
+}
 .toolbar[role='search'] + .adv {
   margin-top: 10px;
 }
@@ -508,7 +538,7 @@ body.is-detail .tabbar {
   font: inherit;
   color: inherit;
   min-width: 0;
-  padding-right: 16px;
+  padding-inline-end: 16px;
   cursor: pointer;
   outline: none;
 }
@@ -537,10 +567,10 @@ body.is-detail .tabbar {
   color: inherit;
   font: inherit;
 }
-.sel:has(select)::after {
+.sel:is(:has(select), .gp-btn)::after {
   content: '';
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   top: 50%;
   width: 6px;
   height: 6px;
@@ -557,7 +587,7 @@ body.is-detail .tabbar {
   color: var(--ink-3);
   font-size: 13px;
   font-weight: 600;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* ---------- Grids ---------- */
@@ -577,6 +607,9 @@ body.is-detail .tabbar {
 .poster.sq {
   width: var(--sq);
 }
+.grid .poster.sq {
+  width: auto;
+}
 .poster.sq .art {
   aspect-ratio: 1;
   border-radius: var(--r-md);
@@ -584,6 +617,17 @@ body.is-detail .tabbar {
 .poster .m b {
   color: var(--ink-2);
   font-weight: 600;
+}
+/* a text link under a card's title and author */
+.poster > .go {
+  display: inline-block;
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.poster > .go:hover {
+  text-decoration: underline;
 }
 .poster .m2 {
   margin-top: 1px;
@@ -1412,6 +1456,22 @@ a.person:hover {
   .dacts.ph {
     display: none;
   }
+  /* wide windows: the main button keeps a button's width instead of filling the column.
+     The narrow poster column and the series hero size their own buttons. */
+  .dacts.pc:where(:not(.drail-acts, .dhero-acts)) .btn {
+    flex: 0 1 auto;
+    min-width: 220px;
+  }
+  /* one button per music format, side by side instead of spread over the page */
+  .dacts.pc .music-format-actions {
+    flex-wrap: wrap;
+  }
+  .dacts.pc .music-format-choice {
+    flex: 0 1 auto;
+  }
+  .dacts.pc .music-format-choice .cfg-select {
+    flex: 0 1 240px;
+  }
 }
 /* sticky action bar (phones) */
 .actionbar {
@@ -1477,6 +1537,24 @@ a.person:hover {
   box-shadow: 0 0 0 1px var(--line);
   overflow: hidden;
 }
+/* a written list (what was requested, what was skipped): rows with room, no bullets */
+ul.slist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+ul.slist > li:not([class]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+ul.slist > li:not([class]) + li {
+  border-top: 1px solid var(--line);
+}
 .srow {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) auto;
@@ -1498,7 +1576,7 @@ a.person:hover {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding-right: 10px;
+  padding-inline-end: 10px;
 }
 .sexpand .ico {
   transform: rotate(90deg);
@@ -1564,6 +1642,19 @@ a.person:hover {
   }
   .sepisodes {
     padding-left: 14px;
+  }
+}
+@media (min-width: 1040px) and (max-width: 1279px) {
+  /* narrow windows with the side column: the status pill goes under the name here too */
+  .srow {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .srow > .pill {
+    grid-column: 2;
+    justify-self: start;
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
   }
 }
 .srow.locked {
@@ -1988,6 +2079,11 @@ a.person:hover {
   gap: 20px;
   align-items: start;
 }
+.person-overview .sub {
+  margin: 6px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+}
 .person-overview .portrait {
   position: relative;
   aspect-ratio: 2 / 3;
@@ -2222,6 +2318,51 @@ a.person:hover {
   box-shadow: 0 0 0 1px var(--line);
   overflow: hidden;
 }
+/* A card pads its .set rows. Anything else put straight into one (a note, a heading, a button
+   or a row of buttons) gets the same inset, so nothing touches the edge of the card. */
+.setlist
+  > :is(p, h2, h3, legend, .toolbar, .dacts, .btn, .empty, label:not([class])) {
+  margin: 12px 14px;
+}
+.setlist
+  > :is(
+    p,
+    h2,
+    h3,
+    legend,
+    .toolbar,
+    .dacts,
+    .btn,
+    .empty,
+    label:not([class])
+  ):has(+ *) {
+  margin-bottom: 0;
+}
+.setlist > .btn {
+  justify-self: start;
+}
+fieldset.setlist {
+  min-width: 0;
+  border: 0;
+}
+/* a floated legend is laid out inside the card instead of on its top edge */
+fieldset.setlist > legend {
+  float: left;
+  padding: 0;
+  font-weight: 650;
+}
+/* a form in a card, such as a comment box, gets the card's inset too */
+.setlist > form:not([class]) {
+  padding: 12px 14px;
+}
+.setlist > form:not([class]) > .cfg-json {
+  width: 100%;
+}
+/* a short sign-in form: the fields stay next to their labels on a wide window */
+.setlist.signin-card {
+  width: 100%;
+  max-width: 560px;
+}
 .setlist.recommendation-feed-form {
   display: flex;
   flex-direction: column;
@@ -2344,6 +2485,37 @@ a.person:hover {
 }
 .issue-card-discussion {
   justify-self: start;
+  align-self: start;
+}
+/* a list inside a card is inset like the card's other rows */
+.setlist > .setlist,
+.setlist > details > summary.set ~ .setlist {
+  margin: 0 14px 12px;
+}
+.setlist > .note + .setlist {
+  margin-top: 8px;
+}
+/* a message in place of a season's episodes keeps their inset */
+.setlist > details > summary.set ~ p.note {
+  margin: 0;
+  padding: 0 14px 12px;
+}
+/* a dropdown inside a list row gives way before it leaves the card */
+.set > .toolbar,
+.set > .toolbar > .sel {
+  min-width: 0;
+}
+.adv-inline > .note + .setlist,
+details:not(.adv) + .dacts {
+  margin-top: 10px;
+}
+/* a list with nothing in it draws no stray line */
+.setlist:empty {
+  display: none;
+}
+/* the open discussion uses the whole card, below the facts */
+.issue-card-content > section.setlist {
+  grid-column: 1 / -1;
 }
 .issue-card-content > section[hidden] {
   display: none;
@@ -2359,6 +2531,13 @@ a.person:hover {
     border-inline-start: 0;
     padding: 12px 0 0;
   }
+  .issue-card-type-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+@media (min-width: 1040px) and (max-width: 1239px) {
+  /* narrow windows with the sidebar: each fact goes under its label, so the button fits */
   .issue-card-type-facts {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
@@ -2382,8 +2561,27 @@ a.person:hover {
 /* Keep the form action tappable above the final setting row on narrow screens. */
 .recommendation-feed-form > .btn {
   position: relative;
+  align-self: start;
   z-index: 1;
   margin: 10px 14px 14px;
+}
+/* a title with tools that open a panel: the title takes the free space, an open panel
+   gets a line of its own */
+.media-row > div {
+  min-width: 0;
+}
+.media-row > div:first-child {
+  flex: 1 1 220px;
+}
+.media-row
+  > div:has(
+    > button[aria-expanded='true'],
+    > .toolbar > button[aria-expanded='true']
+  ) {
+  flex: 1 1 100%;
+}
+.media-row > div:not(:first-child) > * + * {
+  margin-top: 10px;
 }
 .set b,
 .set small {
@@ -2483,6 +2681,10 @@ body.is-detail .toast {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 14px;
+}
+/* a small button on a line of its own keeps its size instead of looking like a text field */
+.sheet .pk > .chip {
+  justify-self: start;
 }
 .sheet .pk > .toolbar {
   min-width: 0;
@@ -2610,7 +2812,7 @@ body.is-detail .toast {
   }
   .app {
     display: grid;
-    grid-template-columns: 248px minmax(0, 1fr);
+    grid-template-columns: 260px minmax(0, 1fr);
   }
   .tabbar,
   .actionbar,
@@ -2627,7 +2829,9 @@ body.is-detail .toast {
     top: 0;
     height: 100vh;
     height: 100dvh;
-    padding: 24px 14px;
+    padding: 24px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
     border-right: 1px solid var(--sidebar-border, var(--line));
     background: var(--navigation-surface);
   }
@@ -2645,8 +2849,9 @@ body.is-detail .toast {
     display: flex;
     align-items: center;
     gap: 12px;
-    height: 40px;
-    padding: 0 12px;
+    min-height: 40px;
+    padding: 4px 12px;
+    line-height: 1.25;
     border-radius: 10px;
     font-weight: 600;
     font-size: 15px;
@@ -3119,12 +3324,19 @@ select.cfg-input,
 }
 
 /* Pages that put a bare h1 at the top get the standard page title */
-.view > h1 {
+.view > h1,
+.admin-main > h1 {
   font-size: 34px;
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.05;
   margin-top: 2px;
+}
+@media (min-width: 700px) {
+  .view > h1,
+  .admin-main > h1 {
+    font-size: 40px;
+  }
 }
 
 /* Save buttons and notes after a settings list keep a gap; nested sections breathe */
@@ -3149,7 +3361,7 @@ section section,
   height: 40px;
 }
 .ph-row > .chip {
-  margin-left: auto;
+  margin-inline-start: auto;
   align-self: center;
 }
 @media (max-width: 640px) {
@@ -3244,10 +3456,12 @@ main .admin-groups.admin-groups > section:is(section, details.adv) {
 }
 /* Discovery: everyday filters in one row, the rest in a "More Filters" panel */
 .filters-clear {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .more-filters > .filter-grid {
   display: grid;
+  /* a long label never pushes the fields past the panel */
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding-top: 12px;
 }
@@ -3346,14 +3560,14 @@ section > h3:first-child {
 }
 /* section titles keep their links and actions together on the right */
 .sec-head > h2 {
-  margin-right: auto;
+  margin-inline-end: auto;
 }
 /* a list row with a cover: small cover on the left, text takes the rest */
 .set > .poster {
   flex: 0 0 64px;
   width: 64px;
 }
-.set > .poster + div {
+.set > .poster + :is(div, span) {
   flex: 1 1 200px;
   min-width: 0;
 }
@@ -3366,7 +3580,17 @@ section > h3:first-child {
     flex-wrap: wrap;
   }
 }
-.ph > :is(a, button).chip {
+/* a profile's picture keeps clear of the name below it */
+.ph-row .avatar:not(.ph-only-avatar) {
+  margin-bottom: 10px;
+}
+@media (min-width: 700px) {
+  .view > .btn {
+    justify-self: start;
+  }
+}
+.ph > :is(a, button):is(.chip, .btn),
+.dbody > :is(a, button):is(.chip, .btn) {
   justify-self: start;
 }
 .sel:has(> input[type='checkbox']) {
@@ -3384,6 +3608,10 @@ section > h3:first-child {
   background: var(--accent-soft);
   color: var(--accent-soft-ink);
 }
+/* one row of buttons, also after an open panel (which would push the next one down) */
+.user-manage.user-manage > .btn {
+  margin-top: 0;
+}
 .user-manage > :not(.btn) {
   order: 1;
   margin-top: 8px;
@@ -3392,8 +3620,11 @@ section > h3:first-child {
 /* ---------- Vertical rhythm ----------
    Blocks inside a section, a plain form or an open panel never touch: 12px between
    blocks, 20px before a sub-heading, 28px before a nested section. Pages that are
-   embedded in another page (Setup Guide steps) get the same spacing as the page grid. */
-section:not([class]) > * + *,
+   embedded in another page (Setup Guide steps) get the same spacing as the page grid.
+   Jumping to a setting from the search adds a class to its section and leaves an empty
+   one behind, so both still count as plain. */
+section:is(:not([class]), [class=''], .settings-search-hit) > * + *,
+.phone-section-body > * + *,
 form:not([class]) > * + *,
 details.adv[open] > :not(summary) + * {
   margin-top: 12px;
@@ -3401,14 +3632,21 @@ details.adv[open] > :not(summary) + * {
 details.adv[open] > summary + * {
   margin-top: 12px;
 }
-section:not([class]) > .sec-head + * {
+div:not([class]) > .note + :is(.setlist, .toolbar, form, nav),
+div:not([class]) > :is(.setlist, .toolbar, form) + .note {
+  margin-top: 10px;
+}
+section:is(:not([class]), [class=''], .settings-search-hit) > .sec-head + *,
+.phone-section-body > .sec-head + * {
   margin-top: 0;
 }
-section:not([class]) > * + h3,
+section:is(:not([class]), [class=''], .settings-search-hit) > * + h3,
+.phone-section-body > * + h3,
 form:not([class]) > * + h3 {
   margin-top: 20px;
 }
-section:not([class]) > * + section,
+section:is(:not([class]), [class=''], .settings-search-hit) > * + section,
+.phone-section-body > * + section,
 form:not([class]) > * + section {
   margin-top: 28px;
 }
@@ -3544,9 +3782,16 @@ form:not([class]) > * + section {
   .ph-row:has(> .chip) {
     flex-wrap: wrap;
   }
+  /* the link starts its own line, so the picture stays at the end of the title's */
+  .ph-row:has(> .ph-only-avatar):has(> .chip)::before {
+    content: '';
+    order: 2;
+    flex: 0 0 100%;
+    margin-top: -12px;
+  }
   .ph-row > .chip {
     order: 3;
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 }
 .cfg-row > :is(.cfg-input, .cfg-select, select) {
@@ -3569,6 +3814,8 @@ form:not([class]) > * + section {
     gap: 6px;
   }
   .range-inputs:has(input[type='date']) > input {
+    /* stacked: as tall as the other fields, not squeezed to the text */
+    flex: none;
     width: 100%;
     min-width: 0;
   }
@@ -3592,7 +3839,8 @@ form:not([class]) > * + section {
     .sel,
     .set,
     .pk-foot,
-    .sec-head
+    .sec-head,
+    .dstatus
   )
   > :is(div, ul, ol, section, fieldset, form, table, details, p, dl)
   + :is(.toolbar, .btn, form.toolbar) {
@@ -3607,7 +3855,8 @@ form:not([class]) > * + section {
     .sel,
     .set,
     .pk-foot,
-    .sec-head
+    .sec-head,
+    .dstatus
   )
   > :is(.toolbar, .btn)
   + :is(
@@ -3759,7 +4008,7 @@ form.issue-filters > :not(details) {
   }
   .browse-toolbar > .browse-filters-btn {
     flex: 0 0 auto;
-    margin-left: auto;
+    margin-inline-start: auto;
     gap: 6px;
   }
 }
@@ -3864,6 +4113,12 @@ form.issue-filters > :not(details) {
 @media (max-width: 699px) {
   .browse-toolbar > .seg button {
     min-width: 44px;
+  }
+}
+@media (max-width: 380px) {
+  /* "Not on Jellyfin" fits next to Filters on a 360px phone */
+  .browse-toolbar > .seg button {
+    padding-inline: 6px;
   }
 }
 
@@ -4254,6 +4509,13 @@ section.phone-fold {
 .rq > .rqa {
   grid-column: 1 / -1;
   margin-top: 0;
+}
+/* the same buttons in the request's history dialog */
+.pk .rqa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 .rq > .rqa:empty {
   display: none;
@@ -4798,6 +5060,10 @@ a.cast-card:hover b {
   width: 44px;
   padding: 0;
 }
+/* the three dots stay a square button beside the wide ones */
+.dacts.pc .doverflow-btn {
+  min-width: 44px;
+}
 .doverflow-menu {
   position: absolute;
   z-index: 20;
@@ -4829,6 +5095,14 @@ a.cast-card:hover b {
     display: grid;
     gap: 12px;
     align-content: start;
+  }
+}
+@media (max-width: 1039px) {
+  /* phones: the cards under a movie or series keep the gap they have beside it */
+  .dcols > aside:has(> .dside-card) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 }
 .dside-card {
@@ -4997,7 +5271,7 @@ a.cast-card:hover b {
   min-height: 42px;
 }
 .dopts > details > summary > .dopts-chev {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: inline-flex;
   transition: transform 0.15s ease;
 }

@@ -405,6 +405,20 @@ for (const kind of ['movie', 'tv'] as const) {
     const deleteAction = dialog.getByRole('button', {
       name: 'Delete from library',
     });
+    // the buttons keep their distance from each other
+    const [remove, clear] = await Promise.all([
+      deleteAction.boundingBox(),
+      dialog
+        .getByRole('button', { name: 'Clear stale HD availability' })
+        .boundingBox(),
+    ]);
+    if (!remove || !clear) throw new Error('library buttons not laid out');
+    expect(
+      Math.max(
+        clear.x - remove.x - remove.width,
+        clear.y - remove.y - remove.height
+      )
+    ).toBeGreaterThanOrEqual(6);
     await expect(deleteAction).toHaveCSS(
       'color',
       await page.evaluate(() => {

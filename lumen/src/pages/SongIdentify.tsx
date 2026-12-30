@@ -223,8 +223,8 @@ export default function SongIdentify() {
             void start();
           }}
         >
-          <label className="cfg-row">
-            <span>
+          <label className="field">
+            <span className="lbl">
               {t('lumen.songIdentify.sourceLabel', 'Link or Description')}
             </span>
             <textarea

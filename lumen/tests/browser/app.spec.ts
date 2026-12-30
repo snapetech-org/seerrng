@@ -401,7 +401,12 @@ test('movie and TV details show valid available ratings and safe links', async (
   const allRatings = page.getByRole('button', {
     name: /^Show all \d+ ratings$/,
   });
-  if (await allRatings.count()) await allRatings.click();
+  if (await page.evaluate(() => window.innerWidth < 700)) {
+    await expect(allRatings).toBeVisible();
+    await allRatings.click();
+  } else if (await allRatings.count()) {
+    await allRatings.click();
+  }
   await expect(
     page.getByTitle('Rotten Tomatoes critics: 0%', { exact: true })
   ).toBeVisible();
@@ -1064,7 +1069,9 @@ test('recent searches discard shared history and stay with their account', async
   await page.route('**/api/v1/search/suggest?*', (route) => {
     const query = new URL(route.request().url()).searchParams.get('q');
     if (query !== 'Friend new query') return route.fallback();
-    return route.fulfill({ json: { query, queries: [], titles: [], people: [] } });
+    return route.fulfill({
+      json: { query, queries: [], titles: [], people: [] },
+    });
   });
   const search = page
     .locator('input[type="search"]')
@@ -6269,6 +6276,14 @@ test('Music album and artist details localize their controls and metadata', asyn
   await expect(
     page.getByTestId('music-ratings').getByRole('link')
   ).toHaveAttribute('href', 'https://musicbrainz.org/release-group/fixture');
+  // the buttons after the ratings share their line, none is pushed down
+  expect(
+    await page
+      .locator('.dstatus:has(.music-ratings) > .btn')
+      .evaluateAll((buttons) =>
+        buttons.map((button) => getComputedStyle(button).marginTop)
+      )
+  ).not.toContain('12px');
   await expect.poll(() => albumSimilarRequests).toBe(1);
   await expect(
     page.getByRole('heading', { name: copy.similarArtists, exact: true })

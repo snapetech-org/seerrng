@@ -539,6 +539,7 @@ function RequestSettings({
                   {(controlId) => (
                     <div className="toolbar">
                       <select
+                        className="cfg-select"
                         id={controlId}
                         aria-label={t(
                           'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel',

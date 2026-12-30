@@ -850,7 +850,7 @@ function Deck({
           applyFilters({ ...filters, query: queryDraft.trim() });
         }}
       >
-        <label className="sr-only" htmlFor={`swipe-catalog-search-${category}`}>
+        <label className="sr" htmlFor={`swipe-catalog-search-${category}`}>
           {t('lumen.swipe.searchTitles', 'Search Titles')}
         </label>
         <input
@@ -1145,10 +1145,11 @@ export default function Swipe() {
       {category && !showHistory && (
         <>
           <div className="toolbar">
-            <label className="set cfg-row">
-              <span>{t('lumen.swipe.categoryLabel', 'Category')}</span>
+            <label className="sel">
+              <span className="lbl">
+                {t('lumen.swipe.categoryLabel', 'Category')}
+              </span>
               <select
-                className="cfg-select"
                 value={category}
                 onChange={(event) =>
                   setSelected(event.target.value as DeckCategory)

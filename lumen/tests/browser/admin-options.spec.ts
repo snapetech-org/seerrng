@@ -1444,6 +1444,7 @@ test('My Books connects a personal account and displays unmatched imports', asyn
   await page
     .getByRole('button', { name: 'Connect Audiobookshelf', exact: true })
     .click();
+  await expect(page.getByLabel('Book Library')).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'Personal Import', exact: true })
   ).toHaveAttribute('href', 'https://abs.example.test/item/import-1');

@@ -2292,10 +2292,12 @@ test('a Home genre shelf opens Music on that genre', async ({ page }) => {
     })
   );
   await page.goto(testAppPath('/music?genre=indie&sort=ranked'));
-  await expect(page.getByRole('button', { name: 'Indie' })).toHaveAttribute(
-    'aria-pressed',
-    'true'
-  );
+  await expect(
+    page.getByRole('button', { name: 'Indie', exact: true })
+  ).toHaveAttribute('aria-pressed', 'true');
+  await expect(
+    page.getByRole('button', { name: 'Clear Genre: indie' })
+  ).toBeVisible();
   await expect(page.getByText('Genre Artist')).toBeVisible();
 });
 

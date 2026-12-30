@@ -2274,6 +2274,7 @@ test('post-publication delivery survives skipped recovery ancestors but requires
 
 test('every release candidate requires exact Lumen validation before publication', () => {
   const validation = readWorkflow('lumen.yml');
+  assert.equal(validation.jobs.lumen['timeout-minutes'], 120);
   assert.deepEqual(validation.on.push.branches, ['main']);
   assert.ok(validation.on.push.paths.includes('package.json'));
   assert.ok(validation.on.push.paths.includes('CHANGELOG.md'));

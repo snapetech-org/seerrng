@@ -418,12 +418,12 @@ export default function Share() {
             void attachImage(file);
           }}
         >
-          <label className="sel">
+          <label className="field">
             <span className="lbl">
               {t('lumen.share.input', 'Titles, links, or ISBNs')}
             </span>
             <textarea
-              className="cfg-json"
+              className="cfg-input"
               rows={4}
               maxLength={16000}
               value={text}
@@ -433,10 +433,11 @@ export default function Share() {
           </label>
           {acceptsImage && (
             <div className="toolbar">
-              <label>
+              <label className="btn btn-tonal btn-sm cfg-upload">
                 {t('lumen.share.image', 'Image')}
                 <input
                   type="file"
+                  className="sr"
                   accept="image/*"
                   disabled={busy}
                   onChange={(event) => {

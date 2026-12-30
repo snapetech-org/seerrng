@@ -1080,7 +1080,7 @@ export default function AdminUsers() {
                   profile ? (
                     <div className="user-exp-controls">
                       {sourceNote && (
-                        <span className="badge">{sourceNote}</span>
+                        <span className="badge-soon">{sourceNote}</span>
                       )}
                       <select
                         className="cfg-select"
