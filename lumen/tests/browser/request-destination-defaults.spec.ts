@@ -253,3 +253,46 @@ test('account request destination defaults persist and remain readable', async (
     },
   ]);
 });
+
+test('malformed destination responses do not crash account settings', async ({
+  page,
+}, testInfo) => {
+  await page.route('https://**/*', (route) => route.abort());
+  await page.route('**/api/v1/**', (route) => {
+    const { pathname } = new URL(route.request().url());
+    if (pathname === '/api/v1/auth/me')
+      return route.fulfill({
+        json: {
+          id: 2,
+          displayName: 'Viewer',
+          permissions: 8192,
+          userType: 2,
+        },
+      });
+    if (pathname === '/api/v1/settings/public')
+      return route.fulfill({ json: { applicationTitle: 'SeerrNG' } });
+    if (pathname === '/api/v1/service/request-destinations')
+      return route.fulfill({ json: { message: 'Unexpected response shape.' } });
+    if (pathname === '/api/v1/user/2/settings/main')
+      return route.fulfill({ json: { username: 'Viewer' } });
+    return route.fulfill({ json: {} });
+  });
+
+  await page.goto(appPath('/me/account'));
+  await openSections(page);
+
+  const section = page.locator('#request-destination-defaults');
+  await expect(
+    section.getByRole('heading', { name: 'Default Request Destinations' })
+  ).toBeVisible();
+  await expect(section.getByRole('alert')).toContainText(
+    'Could not load request destinations.'
+  );
+  await expect(page.getByText('Something went wrong on this page')).toHaveCount(
+    0
+  );
+  if (process.env.LUMEN_VISUAL_CAPTURE_DIR)
+    await page.screenshot({
+      path: `${process.env.LUMEN_VISUAL_CAPTURE_DIR}/malformed-destinations-${testInfo.project.name}.png`,
+    });
+});

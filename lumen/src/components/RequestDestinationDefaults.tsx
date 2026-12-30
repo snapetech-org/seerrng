@@ -88,6 +88,8 @@ export function RequestDestinationDefaults({
         api<Option[]>('/service/request-destinations'),
         api<GeneralSettings>(`${base}/main`),
       ]);
+      if (!Array.isArray(configured))
+        throw new TypeError('Invalid request destination response.');
       const preferences = settings.requestDestinationDefaults ?? {};
       setOptions(configured);
       setSaved(preferences);

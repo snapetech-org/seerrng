@@ -11,6 +11,19 @@ This evidence compares the account settings before and after adding per-user des
 
 The candidate fixtures include standard and 4K movie and TV groups, music, ebooks, audiobooks, comics, magazines, sports, and adult media. They include multiple Radarr destinations plus multiple music, book, and comic backends. The screenshots show the initial automatic choice; the tests also open the selectors, choose alternatives, and verify saved values.
 
+## Malformed-response recovery
+
+The first exact-head PR #894 CI run exposed an error-boundary regression when older account settings fixtures returned an object instead of an array for `/api/v1/service/request-destinations`. The Lumen component now validates the response, reports the load problem inside its own section, and leaves the rest of Account Settings usable. The before/after viewport captures below use `/me/account`, the same local administrator fixture, and a malformed destination response; before screenshots are from CI run `52692655129`, after screenshots are from the rebuilt candidate after the guard.
+
+| Viewport | Before | After |
+| --- | --- | --- |
+| Desktop 1440 × 900 CSS px | `lumen-response-recovery/before-desktop.png` | `lumen-response-recovery/after-desktop.png` |
+| iPhone 390 × 844 CSS px | `lumen-response-recovery/before-iphone.png` | `lumen-response-recovery/after-iphone.png` |
+| Pixel 7 412 × 915 CSS px | `lumen-response-recovery/before-android.png` | `lumen-response-recovery/after-android.png` |
+| iPad Pro 11 834 × 1194 CSS px | `lumen-response-recovery/before-tablet.png` | `lumen-response-recovery/after-tablet.png` |
+
+The error boundary is gone in each after capture. The destination section shows its own retry message and the other settings remain available. The four malformed-response cases and the 32 settings cases that failed before the guard pass across all four projects (36 tests total).
+
 ## Review
 
 - The new panel follows the existing settings card and form control patterns. Desktop rows align their labels and selectors; on mobile the selectors fill the available row width without horizontal clipping.

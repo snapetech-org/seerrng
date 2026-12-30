@@ -485,6 +485,8 @@ test('request folders preserve service choices and confirm persisted values', as
           userType: 2,
         },
       });
+    if (path === '/service/request-destinations')
+      return route.fulfill({ json: [] });
     if (path === '/user/2/settings/main') {
       if (request.method() === 'POST') {
         const body = request.postDataJSON();
