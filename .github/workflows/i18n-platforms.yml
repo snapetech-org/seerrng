@@ -15,8 +15,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: i18n-platforms-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: i18n-platforms-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   preflight:
     name: Localization and source contracts (${{ matrix.os }})

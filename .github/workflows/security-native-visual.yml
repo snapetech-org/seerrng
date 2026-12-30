@@ -11,8 +11,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: security-native-visual-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: security-native-visual-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_type == 'branch') }}
 jobs:
   changes:
     runs-on: ubuntu-24.04
