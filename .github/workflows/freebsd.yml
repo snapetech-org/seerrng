@@ -79,6 +79,8 @@ jobs:
             mkdir -p /tmp/bundle
             export CI=true CYPRESS_INSTALL_BINARY=0 NEXT_TELEMETRY_DISABLED=1
             export npm_config_nodedir=/usr/local MAKE=gmake
+            # FreeBSD Node links system SQLite. Keep the patched addon bound to its own SQLite.
+            export LDFLAGS="-Wl,-Bsymbolic"
             npm install --global pnpm@10.24.0
             cp -R .next dist public package.json pnpm-lock.yaml pnpm-workspace.yaml next.config.mjs seerr-api.yml LICENSE NOTICE.md UPSTREAM_ATTRIBUTION.md patches /tmp/bundle/
             mkdir -p /tmp/bundle/bin /tmp/bundle/config
