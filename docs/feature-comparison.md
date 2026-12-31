@@ -122,7 +122,7 @@ imply a corresponding Lumen or native screen.
 | Capability | Seerr | SeerrNG source behavior and requirements | In-repo guide |
 | --- | --- | --- | --- |
 | Granular permissions, quotas and approvals | Shared | Cross-media permission and request lifecycle extensions | [Guide](./using-seerr/users/editing-users.md) |
-| Local and Plex watchlists | Shared video baseline | Cross-media local lists, filters and stable sorting; preserve combined Plex order | [Guide](./using-seerr/plex/watchlist-auto-request.md) |
+| Local and Plex watchlists | Shared video baseline | Continuous scrolling in Lumen, cross-media local lists with filters and stable sorting, and combined lists in Plex order | [Guide](./using-seerr/plex/watchlist-auto-request.md) |
 | Requester identity and request-on-behalf | Baseline administration | Resolve preferences and authorization for the actual request owner | [Guide](./using-seerr/request-defaults.md) |
 | Per-user request destinations | Baseline multiple services | Labeled Radarr/Sonarr destinations with per-user access and availability | [Guide](./using-seerr/settings/services.md) |
 | Saved folder, language and quality defaults | Baseline advanced options | Per-user defaults; distinguish displayed defaults from deliberate overrides | [Guide](./using-seerr/request-defaults.md) |
