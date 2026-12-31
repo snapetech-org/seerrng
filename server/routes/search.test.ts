@@ -652,6 +652,142 @@ describe('GET /search', () => {
     assert.strictEqual(bookSearch.mock.callCount(), 0);
   });
 
+  describe('BookOrbit audiobook search', () => {
+    const bookOrbit = {
+      id: 1,
+      name: 'BookOrbit',
+      backend: 'bookorbit',
+      hostname: 'bookorbit.test',
+      port: 8080,
+      apiKey: 'test',
+      useSsl: false,
+      serviceType: 'both',
+      isDefault: true,
+      syncEnabled: false,
+    } as ReadarrSettings;
+    const query = {
+      query: 'Treasure Island',
+      type: 'book',
+      format: 'audiobook',
+    };
+
+    const mockBookSearch = () =>
+      mock.method(OpenLibraryAPI.prototype, 'searchBooks', async () => ({
+        numFound: 1,
+        start: 0,
+        docs: [{ key: '/works/OL123W', title: 'Treasure Island' }],
+      }));
+
+    beforeEach(() => {
+      getSettings().readarr = [{ ...bookOrbit }];
+    });
+
+    it('returns Open Library works in the requested format without claiming availability', async () => {
+      const search = mockBookSearch();
+      const agent = await loginAs('friend@seerr.dev', 'test1234');
+      for (const format of ['audiobook', 'ebook']) {
+        const res = await agent
+          .get('/search')
+          .query({ ...query, format })
+          .expect(200);
+        assert.strictEqual(res.body.results.length, 1);
+        const [book] = res.body.results;
+        assert.strictEqual(book.id, 'OL123W');
+        assert.strictEqual(book.bookFormat, format);
+        assert.strictEqual(book.provider, 'openlibrary');
+        assert.strictEqual(book.mediaInfo, undefined);
+      }
+      assert.ok(search.mock.callCount() > 0);
+    });
+
+    it('supports an audiobook-only destination without enabling ebook search', async () => {
+      getSettings().readarr = [{ ...bookOrbit, serviceType: 'audiobook' }];
+      const search = mockBookSearch();
+      const agent = await loginAs('friend@seerr.dev', 'test1234');
+      const ebook = await agent
+        .get('/search')
+        .query({ ...query, format: 'ebook' })
+        .expect(200);
+      assert.deepStrictEqual(ebook.body.results, []);
+      assert.strictEqual(search.mock.callCount(), 0);
+      const audio = await agent.get('/search').query(query).expect(200);
+      assert.strictEqual(audio.body.results[0]?.bookFormat, 'audiobook');
+    });
+
+    it('does not let an edition hide the matching work with the same title', async () => {
+      mock.method(OpenLibraryAPI.prototype, 'searchBooks', async () => ({
+        numFound: 2,
+        start: 0,
+        docs: [
+          { key: '/books/OL456M', title: 'Treasure Island' },
+          { key: '/works/OL123W', title: 'Treasure Island' },
+        ],
+      }));
+      const agent = await loginAs('friend@seerr.dev', 'test1234');
+      const res = await agent.get('/search').query(query).expect(200);
+      assert.strictEqual(res.body.results.length, 1);
+      assert.strictEqual(res.body.results[0].id, 'OL123W');
+    });
+
+    it('respects disabled audiobooks and the selected metadata provider', async () => {
+      const settings = getSettings();
+      const categories = settings.main.enabledMediaCategories;
+      const provider = settings.metadataSettings.bookCatalogProvider;
+      const search = mock.method(OpenLibraryAPI.prototype, 'searchBooks');
+      const agent = await loginAs('friend@seerr.dev', 'test1234');
+      try {
+        settings.main.enabledMediaCategories = {
+          ...categories,
+          audiobook: false,
+        };
+        const res = await agent.get('/search').query(query).expect(200);
+        assert.deepStrictEqual(res.body.results, []);
+        settings.main.enabledMediaCategories = categories;
+        settings.metadataSettings.bookCatalogProvider = 'hardcover';
+        await agent.get('/search').query(query).expect(503);
+        assert.strictEqual(search.mock.callCount(), 0);
+      } finally {
+        settings.main.enabledMediaCategories = categories;
+        settings.metadataSettings.bookCatalogProvider = provider;
+      }
+    });
+
+    it('keeps an existing audiobook catalog authoritative even during an outage', async () => {
+      getSettings().readarr.push({
+        ...bookOrbit,
+        id: 2,
+        backend: 'readarr',
+        serviceType: 'audiobook',
+        isDefault: false,
+      });
+      const search = mockBookSearch();
+      const catalog = mock.method(
+        ReadarrAPI.prototype,
+        'lookupBook',
+        async () => {
+          throw new Error('Catalog unavailable');
+        }
+      );
+      const agent = await loginAs('friend@seerr.dev', 'test1234');
+      await agent.get('/search').query(query).expect(503);
+      assert.strictEqual(catalog.mock.callCount(), 1);
+      assert.strictEqual(search.mock.callCount(), 0);
+    });
+
+    it('reports an unavailable Open Library instead of an empty successful result', async () => {
+      const search = mock.method(
+        OpenLibraryAPI.prototype,
+        'searchBooks',
+        async () => {
+          throw new Error('Catalog unavailable');
+        }
+      );
+      const agent = await loginAs('friend@seerr.dev', 'test1234');
+      await agent.get('/search').query(query).expect(503);
+      assert.strictEqual(search.mock.callCount(), 1);
+    });
+  });
+
   it('queries only audiobook Bookshelf services for audiobook searches', async () => {
     getSettings().readarr = [
       {
