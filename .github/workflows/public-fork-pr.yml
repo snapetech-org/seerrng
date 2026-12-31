@@ -1,35 +1,25 @@
-# ng-runner-policy: github-hosted-primary-v1
+# ng-runner-policy: private-jit-only-v1
 name: SeerrNG public-fork validation
-run-name: action:ci:pool:public:fork
-
 on:
   pull_request:
     branches: [main]
     types: [labeled]
-
 permissions:
   contents: read
-  pull-requests: read
-
 concurrency:
-  group: check-public-fork-pr-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
+  group: public-fork-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
 jobs:
   validate:
     name: Run disposable fork validation
     if: >-
       github.event.action == 'labeled' &&
       github.actor == 'snapetech' &&
-      github.event.label.name == 'action:ci' &&
+      (startsWith(github.event.label.name, 'action:') || startsWith(github.event.label.name, 'pool:')) &&
       contains(github.event.pull_request.labels.*.name, 'action:ci') &&
-      (contains(github.event.pull_request.labels.*.name, 'pool:public') ||
-       contains(github.event.pull_request.labels.*.name, 'pool:hybrid')) &&
+      (contains(github.event.pull_request.labels.*.name, 'pool:public') || contains(github.event.pull_request.labels.*.name, 'pool:hybrid')) &&
       github.event.pull_request.head.repo.fork == true &&
       github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name &&
       github.event.pull_request.base.repo.full_name == 'snapetech-org/seerrng' &&
       github.event.pull_request.base.ref == 'main'
-    permissions:
-      contents: read
-      pull-requests: read
-    uses: snapetech-org/seerrng/.github/workflows/fork-safe-validation.yml@bf22a557af8ebc84fb21d6200b85b33065a0b209
+    uses: snapetech-org/seerrng/.github/workflows/fork-safe-validation.yml@a181f5655a429eae2d6eb4e4ca6d0c50c406e81a
