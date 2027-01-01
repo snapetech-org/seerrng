@@ -22,4 +22,4 @@ jobs:
       github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name &&
       github.event.pull_request.base.repo.full_name == 'snapetech-org/seerrng' &&
       github.event.pull_request.base.ref == 'main'
-    uses: snapetech-org/seerrng/.github/workflows/fork-safe-validation.yml@a181f5655a429eae2d6eb4e4ca6d0c50c406e81a
+    uses: snapetech-org/seerrng/.github/workflows/fork-safe-validation.yml@e4e323fc90fd3af8bddea3deaef9761eac77d4d7
