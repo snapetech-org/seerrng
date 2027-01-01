@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { openMainNavigation } from './mainNavigation';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -281,7 +281,6 @@ test('directory Watchlist and Requests links scope reads to the selected user', 
   ).toHaveCount(0);
   await page.getByRole('searchbox', { name: 'Search Titles' }).fill('Example');
   await page.getByRole('button', { name: 'Apply Filters' }).click();
-  await page.getByRole('button', { name: 'Next Page' }).click();
   await expect
     .poll(() => queries.at(-1)?.toString())
     .toBe('search=Example&page=2');
@@ -442,16 +441,24 @@ for (const combined of [false, true]) {
       await page.getByLabel('Sort By').selectOption('title-asc');
       await page.getByRole('button', { name: 'Apply Filters' }).click();
       await expect
-        .poll(() => Object.fromEntries(queries.at(-1) ?? []))
-        .toMatchObject({
+        .poll(() => queries.map((query) => Object.fromEntries(query)))
+        .toContainEqual({
           search: 'Example',
           mediaType: 'movie',
           sortBy: 'title-asc',
           page: '1',
         });
     }
-    await page.getByRole('button', { name: 'Next Page' }).click();
-    await expect.poll(() => queries.at(-1)?.get('page')).toBe('2');
+    await expect
+      .poll(() => queries.at(-1)?.toString())
+      .toBe(
+        combined
+          ? 'page=2'
+          : 'search=Example&mediaType=movie&sortBy=title-asc&page=2'
+      );
+    await expect(
+      page.getByRole('listitem').filter({ hasText: 'Example Movie' })
+    ).toHaveCount(1);
     if (!combined) {
       await page
         .getByRole('button', { name: 'Remove Example Movie from Watchlist' })
@@ -464,6 +471,203 @@ for (const combined of [false, true]) {
     ).toBeLessThanOrEqual(page.viewportSize()!.width);
   });
 }
+
+function film(id: number) {
+  return {
+    id,
+    tmdbId: id,
+    title: `Film ${id}`,
+    mediaType: 'movie',
+    source: 'local',
+    ratingKey: `local${id}`,
+  };
+}
+
+async function watchlistFixture(page: Page) {
+  await page.route('https://**/*', (route) => route.abort());
+  await page.route('**/api/v1/**', (route) => {
+    const path = testApiPath(route.request().url());
+    if (path === '/auth/me')
+      return route.fulfill({
+        json: { id: 1, displayName: 'Viewer', permissions: 32 },
+      });
+    if (/^\/movie\/\d+$/.test(path))
+      return route.fulfill({
+        json: {
+          ...film(Number(path.split('/').at(-1))),
+          genres: [],
+          credits: { cast: [], crew: [] },
+          mediaInfo: {},
+        },
+      });
+    return route.fulfill({ json: {} });
+  });
+}
+
+test('Watchlist scrolls through 64 titles in order and restores the last film on Back', async ({
+  page,
+}) => {
+  await watchlistFixture(page);
+  const pages: number[] = [];
+  const films = Array.from({ length: 64 }, (_, index) => film(index + 1));
+  await page.route('**/user/1/watchlist?*', (route) => {
+    const n = Number(new URL(route.request().url()).searchParams.get('page'));
+    pages.push(n);
+    return route.fulfill({
+      json: {
+        page: n,
+        totalPages: 4,
+        filtersSupported: true,
+        results: films.slice((n - 1) * 20, n * 20),
+      },
+    });
+  });
+  await page.goto(testAppPath('/watchlist'));
+  const titles = page.locator('.grid .poster .t');
+  await expect(titles.first()).toHaveText('Film 1');
+  for (const n of [2, 3, 4]) {
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(titles.nth((n - 1) * 20)).toHaveText(
+      `Film ${(n - 1) * 20 + 1}`
+    );
+  }
+  await expect(titles).toHaveText(films.map((item) => item.title));
+  await expect(page.getByRole('button', { name: 'Next Page' })).toHaveCount(0);
+  expect(pages).toEqual([1, 2, 3, 4]);
+  const last = page.getByRole('link', { name: 'Film 64', exact: true });
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport();
+  await last.click();
+  await expect(page).toHaveURL(/\/movie\/64\?discoverContext=/);
+  await page.goBack();
+  await expect(last).toBeInViewport();
+  await expect(titles).toHaveCount(64);
+});
+
+test('Watchlist retries a failed next page and fills the gap after removing an earlier film', async ({
+  page,
+}) => {
+  await watchlistFixture(page);
+  const pages: number[] = [];
+  const films = Array.from({ length: 43 }, (_, i) => film(i + 1));
+  let fail = true;
+  await page.route('**/user/1/watchlist?*', (route) => {
+    const n = Number(new URL(route.request().url()).searchParams.get('page'));
+    pages.push(n);
+    if (n === 2 && fail) {
+      fail = false;
+      return route.fulfill({ status: 503, json: {} });
+    }
+    return route.fulfill({
+      json: {
+        page: n,
+        totalPages: 3,
+        filtersSupported: true,
+        results: films.slice((n - 1) * 20, n * 20),
+      },
+    });
+  });
+  await page.route('**/watchlist/2?mediaType=movie', (route) => {
+    expect(route.request().method()).toBe('DELETE');
+    films.splice(1, 1);
+    return route.fulfill({ status: 204 });
+  });
+  await page.goto(testAppPath('/watchlist'));
+  const titles = page.locator('.grid .poster .t');
+  await expect(titles.first()).toHaveText('Film 1');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.getByRole('alert')).toContainText('Couldn’t load more.');
+  await expect(titles).toHaveCount(20);
+  expect(pages).toEqual([1, 2]);
+  await page.getByRole('button', { name: 'Retry' }).click();
+  await expect(titles).toHaveCount(40);
+  await page
+    .getByRole('button', { name: 'Remove Film 2 from Watchlist' })
+    .click();
+  await expect(titles).toHaveText(films.slice(0, 40).map((item) => item.title));
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(titles).toHaveText(films.map((item) => item.title));
+  expect(pages).toEqual([1, 2, 2, 2, 3]);
+});
+
+test('Watchlist discards a late page when the user applies new filters', async ({
+  page,
+}) => {
+  await watchlistFixture(page);
+  let release!: () => void;
+  const wait = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let started = false;
+  await page.route('**/user/1/watchlist?*', async (route) => {
+    const params = new URL(route.request().url()).searchParams;
+    if (params.get('search') === 'Film 9')
+      return route.fulfill({
+        json: {
+          page: 1,
+          totalPages: 1,
+          filtersSupported: true,
+          results: [film(9)],
+        },
+      });
+    const n = Number(params.get('page'));
+    if (n === 2) {
+      started = true;
+      await wait;
+    }
+    return route.fulfill({
+      json: {
+        page: n,
+        totalPages: 2,
+        filtersSupported: true,
+        results: [film(n)],
+      },
+    });
+  });
+  await page.goto(testAppPath('/watchlist'));
+  await expect.poll(() => started).toBe(true);
+  await page.getByLabel('Search Titles').fill('Film 9');
+  const cancelled = page.waitForEvent('requestfailed', (request) =>
+    request.url().endsWith('/user/1/watchlist?page=2')
+  );
+  await page.getByRole('button', { name: 'Apply Filters' }).click();
+  const titles = page.locator('.grid .poster .t');
+  await expect(titles).toHaveText(['Film 9']);
+  release();
+  await cancelled;
+  await expect(page).toHaveURL(/watchlist\?search=Film\+9$/);
+  await expect(titles).toHaveText(['Film 9']);
+});
+
+test('Watchlist supports keyboard paging without observers and clears rows on denial', async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Reflect.deleteProperty(window, 'IntersectionObserver')
+  );
+  await watchlistFixture(page);
+  await page.route('**/user/1/watchlist?*', (route) => {
+    const n = Number(new URL(route.request().url()).searchParams.get('page'));
+    if (n === 3) return route.fulfill({ status: 403, json: {} });
+    return route.fulfill({
+      json: {
+        page: n,
+        totalPages: 3,
+        filtersSupported: true,
+        results: [film(n)],
+      },
+    });
+  });
+  await page.goto(testAppPath('/watchlist'));
+  const titles = page.locator('.grid .poster .t');
+  const next = page.getByRole('button', { name: 'Next Page' });
+  await expect(titles).toHaveText(['Film 1']);
+  await next.press('Enter');
+  await expect(titles).toHaveText(['Film 1', 'Film 2']);
+  await next.press('Enter');
+  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(titles).toHaveCount(0);
+});
 
 test('Watchlist returns to the last page after removing its final entry', async ({
   page,
@@ -507,6 +711,9 @@ test('Watchlist returns to the last page after removing its final entry', async 
     });
   });
   await page.goto(testAppPath('/watchlist?search=Movie&page=2'));
+  await expect(
+    page.getByRole('button', { name: 'Previous Page' })
+  ).toBeEnabled();
   await page
     .getByRole('button', { name: 'Remove Last Movie from Watchlist' })
     .click();
@@ -767,7 +974,6 @@ test('Discover Watchlist uses the discovery endpoint and configured media catego
 
   await page.getByLabel('Search Titles').fill('Movie');
   await page.getByRole('button', { name: 'Apply Filters' }).click();
-  await page.getByRole('button', { name: 'Next Page' }).click();
   await expect
     .poll(() => paths.at(-1))
     .toBe('/discover/watchlist?search=Movie&page=2');

@@ -26,9 +26,8 @@ const copy = {
     remove: 'Remove Fixture Movie from Watchlist',
     removeFailure: 'Couldn’t remove this title',
     serverProblem: 'The server had a problem. Try again in a moment.',
-    previous: 'Previous Page',
-    page: 'Page 1',
-    next: 'Next Page',
+    moreFailure: 'Couldn’t load more.',
+    retry: 'Retry',
   },
   fr: {
     title: 'Liste de suivi',
@@ -48,9 +47,8 @@ const copy = {
     removeFailure: 'Impossible de retirer ce titre',
     serverProblem:
       'Le serveur a rencontré un problème. Réessayez dans un instant.',
-    previous: 'Page précédente',
-    page: 'Page 1',
-    next: 'Page suivante',
+    moreFailure: 'Impossible de charger la suite.',
+    retry: 'Réessayer',
   },
   ar: {
     title: 'قائمة المتابعة',
@@ -69,9 +67,8 @@ const copy = {
     remove: 'إزالة Fixture Movie من قائمة المتابعة',
     removeFailure: 'تعذرت إزالة هذا العنوان',
     serverProblem: 'حدثت مشكلة في الخادم. حاول مجددًا بعد قليل.',
-    previous: 'الصفحة السابقة',
-    page: 'الصفحة 1',
-    next: 'الصفحة التالية',
+    moreFailure: 'تعذّر تحميل المزيد.',
+    retry: 'إعادة المحاولة',
   },
 } as const;
 
@@ -107,6 +104,11 @@ test('watchlist controls follow the saved account locale', async ({
         },
       });
     if (path === '/watchlist/51' && route.request().method() === 'DELETE')
+      return route.fulfill({ status: 503, json: {} });
+    if (
+      path === '/user/1/watchlist' &&
+      new URL(route.request().url()).searchParams.get('page') === '2'
+    )
       return route.fulfill({ status: 503, json: {} });
     if (path === '/user/1/watchlist')
       return route.fulfill({
@@ -175,11 +177,10 @@ test('watchlist controls follow the saved account locale', async ({
   await expect(
     page.getByRole('button', { name: expected.remove })
   ).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText(expected.moreFailure);
   await expect(
-    page.getByRole('button', { name: expected.previous })
-  ).toBeDisabled();
-  await expect(page.getByText(expected.page, { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: expected.next })).toBeEnabled();
+    page.getByRole('button', { name: expected.retry })
+  ).toBeEnabled();
   await expect(page.locator('html')).toHaveAttribute(
     'dir',
     locale === 'ar' ? 'rtl' : 'ltr'

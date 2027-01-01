@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { api, artUrl, bookArt, tmdbImg } from '../api';
+import { api, ApiError, artUrl, bookArt, tmdbImg } from '../api';
 import { useAuth } from '../auth';
-import { Cover } from '../components/cards';
+import { Cover, MoreOnScroll } from '../components/cards';
 import { CategorySettingsNote, ServiceNote } from '../components/extra';
 import { useToast } from '../components/toast';
 import {
@@ -14,6 +14,7 @@ import { friendlyError } from '../errors';
 import { musicAccess, useExtras } from '../extras';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
+import { sessionGeneration } from '../sessionState';
 
 const MEDIA_LABELS = {
   movie: ['lumen.watchlist.movies', 'Movies'],
@@ -115,6 +116,10 @@ function WatchlistPoster({
   useEffect(() => {
     const node = ref.current;
     if (!node || near) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setNear(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -231,6 +236,112 @@ function WatchlistPoster({
   );
 }
 
+function watchlistKey(item: WatchlistItem) {
+  return `${item.mediaType}:${itemId(item) ?? item.ratingKey}`;
+}
+
+// A page boundary can shift after a removal. Keep each source once, so a
+// Plex match can become visible when the local entry is removed.
+function mergeItems(previous: WatchlistItem[], incoming: WatchlistItem[]) {
+  const items = new Map<string, WatchlistItem>();
+  for (const item of [...previous, ...incoming]) {
+    items.set(`${item.source}:${watchlistKey(item)}`, item);
+  }
+  return [...items.values()];
+}
+
+// Watchlists must be re-authorized on every visit. Keep the loaded rows in
+// this keyed view only, outside the history snapshots used by usePaged.
+function useWatchlistPages(
+  path: string | null,
+  first: number,
+  paused: boolean
+) {
+  const [data, setData] = useState<WatchlistData & { page: number }>();
+  const [requestedPage, setRequestedPage] = useState<number | null>(first);
+  const { t } = useLumenLocale();
+  const [failure, setFailure] = useState<{ page: number; cause: unknown }>();
+
+  useEffect(() => {
+    if (!path || requestedPage === null || paused) return;
+    const controller = new AbortController();
+    const generation = sessionGeneration();
+    const current = () =>
+      !controller.signal.aborted && generation === sessionGeneration();
+    const page = requestedPage;
+    api<WatchlistData & { page?: number }>(
+      `${path}${path.includes('?') ? '&' : '?'}page=${page}`,
+      {
+        cache: 'no-store',
+        signal: controller.signal,
+      }
+    )
+      .then((result) => {
+        if (!current()) return;
+        if (
+          !Array.isArray(result.results) ||
+          !Number.isSafeInteger(result.totalPages) ||
+          (result.page !== undefined && result.page !== page)
+        )
+          throw new Error('Unexpected watchlist page');
+        setData((previous) => ({
+          ...result,
+          page,
+          results:
+            page === first || !previous
+              ? result.results
+              : mergeItems(previous.results, result.results),
+        }));
+        setRequestedPage(null);
+      })
+      .catch((error) => {
+        if (!current()) return;
+        if (error instanceof ApiError && [401, 403].includes(error.status))
+          setData(undefined);
+        setFailure({ page, cause: error });
+        setRequestedPage(null);
+      });
+    return () => controller.abort();
+  }, [path, first, requestedPage, paused]);
+
+  function load(page: number) {
+    setFailure(undefined);
+    setRequestedPage(page);
+  }
+
+  const done = !data || data.page >= Math.min(data.totalPages, 500);
+  return {
+    data,
+    error: failure
+      ? friendlyError(
+          failure.cause,
+          t('lumen.error.loadFailed', 'Couldn’t load this content.'),
+          t
+        )
+      : null,
+    loading: requestedPage !== null,
+    done,
+    more: () => {
+      if (data && requestedPage === null && !paused && !failure && !done)
+        load(data.page + 1);
+    },
+    retry: () => load(data && failure ? failure.page : first),
+    removed: (item: WatchlistItem) => {
+      if (!data) return;
+      // Deletion shifts every later offset. Refill the loaded tail before
+      // advancing, keeping any Plex copy of the deleted local entry.
+      setData({
+        ...data,
+        results: data.results.filter(
+          (row) =>
+            row.source === 'plex' || watchlistKey(row) !== watchlistKey(item)
+        ),
+      });
+      load(Math.min(data.page, Math.max(first, data.totalPages)));
+    },
+  };
+}
+
 function WatchlistPage({
   path,
   label,
@@ -249,9 +360,10 @@ function WatchlistPage({
   canRemove: boolean;
 }) {
   const [discoverContextId] = useState(createDiscoverNavigationContextId);
-  const { data, error, reload, refresh } = useApi<WatchlistData>(path);
-  const [removed, setRemoved] = useState<string[]>([]);
   const [removing, setRemoving] = useState<string>();
+  const canObserve = typeof IntersectionObserver !== 'undefined';
+  const list = useWatchlistPages(path, page, Boolean(removing));
+  const { data } = list;
   const pending = useRef(false);
   const toast = useToast();
   const { t } = useLumenLocale();
@@ -283,8 +395,7 @@ function WatchlistPage({
       await api(`/watchlist/${encodeURIComponent(id)}?mediaType=${mediaType}`, {
         method: 'DELETE',
       });
-      if (data?.filtersSupported) setRemoved((previous) => [...previous, key]);
-      refresh();
+      list.removed(item);
     } catch (error) {
       toast(
         friendlyError(
@@ -299,11 +410,13 @@ function WatchlistPage({
     }
   }
 
-  const rows = data?.results.filter(
-    (item) =>
-      mediaTypes.includes(item.mediaType) &&
-      !removed.includes(`${item.mediaType}:${itemId(item)}`)
-  );
+  const seen = new Set<string>();
+  const rows = data?.results.filter((item) => {
+    const key = watchlistKey(item);
+    if (!mediaTypes.includes(item.mediaType) || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   const discoverItems: DiscoverNavigationItem[] =
     rows?.flatMap((item) => {
       const id = itemId(item);
@@ -314,8 +427,31 @@ function WatchlistPage({
 
   return (
     <>
-      <ServiceNote error={error} what={label.toLowerCase()} retry={reload} />
-      {!data && !error && (
+      {page > 1 && (
+        <nav
+          className="toolbar"
+          aria-label={t('lumen.watchlist.pages', 'Watchlist pages')}
+        >
+          <button
+            className="btn btn-quiet btn-sm"
+            disabled={Boolean(removing)}
+            onClick={() => movePage(page - 1)}
+          >
+            {t('lumen.watchlist.previous', 'Previous Page')}
+          </button>
+          <span className="note">
+            {t('lumen.watchlist.page', 'Page {page}', { page })}
+          </span>
+        </nav>
+      )}
+      {!data && list.error && (
+        <ServiceNote
+          error={list.error}
+          what={label.toLowerCase()}
+          retry={list.retry}
+        />
+      )}
+      {!data && !list.error && (
         <p className="note" role="status">
           {t('lumen.watchlist.loading', 'Loading {label}…', { label })}
         </p>
@@ -333,7 +469,7 @@ function WatchlistPage({
             const id = itemId(item);
             return (
               <WatchlistPoster
-                key={`${item.mediaType}:${item.ratingKey}`}
+                key={watchlistKey(item)}
                 item={item}
                 id={id}
                 discoverContextId={discoverContextId}
@@ -346,31 +482,28 @@ function WatchlistPage({
           })}
         </div>
       )}
-      {(page > 1 || (data?.totalPages ?? 0) > 1) && (
-        <nav
-          className="toolbar"
-          aria-label={t('lumen.watchlist.pages', 'Watchlist pages')}
+      {data && (
+        // Back can keep the marker in view through successive renders. Observe
+        // each new page even when the previous marker never left the viewport.
+        <MoreOnScroll
+          key={data.page}
+          done={
+            list.done || Boolean(removing) || Boolean(list.error) || !canObserve
+          }
+          loading={list.loading}
+          more={list.more}
+          error={list.error}
+          retry={list.retry}
+        />
+      )}
+      {!canObserve && !list.done && !list.error && (
+        <button
+          className="btn btn-quiet btn-sm"
+          disabled={Boolean(removing) || list.loading}
+          onClick={list.more}
         >
-          <button
-            className="btn btn-quiet btn-sm"
-            disabled={page <= 1 || Boolean(removing)}
-            onClick={() => movePage(page - 1)}
-          >
-            {t('lumen.watchlist.previous', 'Previous Page')}
-          </button>
-          <span className="note">
-            {t('lumen.watchlist.page', 'Page {page}', { page })}
-          </span>
-          <button
-            className="btn btn-quiet btn-sm"
-            disabled={
-              page >= Math.min(data?.totalPages ?? 0, 500) || Boolean(removing)
-            }
-            onClick={() => movePage(page + 1)}
-          >
-            {t('lumen.watchlist.next', 'Next Page')}
-          </button>
-        </nav>
+          {t('lumen.watchlist.next', 'Next Page')}
+        </button>
       )}
     </>
   );
@@ -462,12 +595,11 @@ export default function Watchlist({
     if (Object.hasOwn(SORT_LABELS, sort)) query.set('sortBy', sort);
   }
   const filterKey = query.toString();
-  query.set('page', String(page));
   const base = discover ? '/discover' : `/user/${targetUserId ?? user.id}`;
   const path =
     targetUserId !== undefined ||
     (discover ? extras.ready : extras.accountReady)
-      ? `${base}/watchlist?${query}`
+      ? `${base}/watchlist${filterKey ? `?${filterKey}` : ''}`
       : null;
 
   return (
@@ -574,7 +706,7 @@ export default function Watchlist({
         </form>
       )}
       <WatchlistPage
-        key={path}
+        key={`${user.id}:${path}:${page}`}
         path={path}
         label={label}
         mediaTypes={mediaTypes}

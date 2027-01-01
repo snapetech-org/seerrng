@@ -17,9 +17,20 @@ availability, and blocklist state.
 
 ## Find Items in Your Watchlist
 
+In Lumen, open **Watchlist** and scroll down. The next group of titles loads
+automatically as you approach the end of the grid. This also works in
+**Discover Watchlist** and when you have permission to view another user's
+watchlist. Shared views of another user's list remain read-only.
+
+If a group fails to load, choose **Retry** below the posters. Browsers without
+automatic scrolling support show **Next Page** instead. Existing links with
+`?page=2` still start at that page. Use **Previous Page** above the grid to
+see earlier titles.
+
 When your SeerrNG watchlist is local-only, you can search titles, filter by
 media type, and sort by saved order, recently added, or title. The saved order
-keeps the list in the order items were added.
+keeps the list in the order items were added. Applying or clearing filters
+starts a new list from the first page.
 
 When a Plex Watchlist is combined with SeerrNG entries, filtering and sorting
 are unavailable. SeerrNG keeps local entries in their saved order and preserves
