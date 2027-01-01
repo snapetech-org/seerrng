@@ -1421,6 +1421,25 @@ const runGlobalSearch = async (
         groupOn('comics') && (!typeFilter || typeFilter === 'comic');
       const shouldSearchMagazines =
         groupOn('magazines') && (!typeFilter || typeFilter === 'magazine');
+      const hasBookshelfBookCatalog = settings.readarr.some(
+        (server) =>
+          isReadarrBackend(server) &&
+          Number.isSafeInteger(server.id) &&
+          server.id >= 0 &&
+          (!bookFormat || readarrServiceSupportsFormat(server, bookFormat))
+      );
+      // BookOrbit accepts requests, but does not expose a Bookshelf catalog.
+      // Resolve works through Open Library only for explicit audiobook searches.
+      const useOpenLibraryForAudiobooks =
+        bookFormat === 'audiobook' &&
+        audiobookEnabled &&
+        !hardcoverCatalogSelected &&
+        !hasBookshelfBookCatalog &&
+        settings.readarr.some(
+          (server) =>
+            server.backend === 'bookorbit' &&
+            readarrServiceSupportsFormat(server, 'audiobook')
+        );
       // In the "All" search the intent narrows what the slower catalogs are
       // asked: "metallica live" asks MusicBrainz for Metallica's live
       // albums, "sanderson audiobook" asks the audiobook catalog for
@@ -1576,9 +1595,9 @@ const runGlobalSearch = async (
             })
           : Promise.resolve({ results: [], totalResults: 0 }),
         shouldSearchBooks &&
-        ebookEnabled &&
-        bookFormat !== 'audiobook' &&
-        !hardcoverCatalogSelected &&
+        (bookFormat === 'audiobook'
+          ? useOpenLibraryForAudiobooks
+          : ebookEnabled && !hardcoverCatalogSelected) &&
         options.bookSource !== 'bookshelf'
           ? (() => {
               const openLibraryQuery = [
@@ -1851,19 +1870,12 @@ const runGlobalSearch = async (
       }
       const openLibraryBookSearchFailed =
         !bookProviderResponse || bookProviderResponse.status === 'rejected';
-      const hasBookshelfBookCatalog = settings.readarr.some(
-        (server) =>
-          isReadarrBackend(server) &&
-          Number.isSafeInteger(server.id) &&
-          server.id >= 0 &&
-          (!bookFormat || readarrServiceSupportsFormat(server, bookFormat))
-      );
       const bookshelfBookSearchFailed =
         !bookshelfProviderResponse ||
         bookshelfProviderResponse.status === 'rejected' ||
         !hasBookshelfBookCatalog;
       const bookSearchFailed =
-        bookFormat === 'audiobook'
+        bookFormat === 'audiobook' && !useOpenLibraryForAudiobooks
           ? bookshelfBookSearchFailed
           : openLibraryBookSearchFailed && bookshelfBookSearchFailed;
       if (
@@ -2091,7 +2103,13 @@ const runGlobalSearch = async (
         .map((p) => p.id.toString());
 
       const dedupedAlbumResults = dedupeAlbumSearchResults(albumResults);
-      const dedupedBookDocs = dedupeBookSearchDocs(bookResults.docs).flatMap(
+      // Only work IDs can open a book page and carry an audiobook request.
+      const openLibraryBookDocs = useOpenLibraryForAudiobooks
+        ? bookResults.docs.filter((doc) =>
+            /^OL[1-9]\d*W$/.test(normalizeOpenLibraryWorkId(doc.key))
+          )
+        : bookResults.docs;
+      const dedupedBookDocs = dedupeBookSearchDocs(openLibraryBookDocs).flatMap(
         (doc) => {
           const candidate = {
             title: doc.title,
@@ -2341,12 +2359,14 @@ const runGlobalSearch = async (
         dedupedBookDocs,
         req.user
       );
-      const mappedBookResults = dedupedBookDocs.map((doc) =>
-        mapOpenLibrarySearchDoc(
+      const mappedBookResults = dedupedBookDocs.map((doc) => {
+        const book = mapOpenLibrarySearchDoc(
           doc,
           bookMediaMap.get(normalizeOpenLibraryWorkId(doc.key))
-        )
-      );
+        );
+        if (useOpenLibraryForAudiobooks) book.bookFormat = 'audiobook';
+        return book;
+      });
 
       const comicMediaMap = await findComicMediaByComicVineIds(
         comicVolumes.map((volume) => volume.id),

@@ -58,7 +58,7 @@ The [SeerrNG app icons](./branding) and the Lumen interface are by [@ncbudd](htt
   - [Configure magazines](./docs/using-seerr/magazines-backend.md)
   - [Movie and series Discover filters](./docs/using-seerr/movie-series-discovery-filters.md)
   - [Per-user movie and TV availability](./docs/using-seerr/media-server-access.md)
-  - [Global Search](./docs/using-seerr/search.md)
+  - [Global Search](./docs/using-seerr/search.md), including [BookOrbit audiobook search](./docs/using-seerr/search.md#bookorbit-audiobook-search)
   - [Private movie watch sessions](./docs/using-seerr/watch-sessions.md)
   - [Choose request destinations](./docs/using-seerr/settings/services.md#request-destination-label-optional)
   - [Add your requester tag to available media](./docs/using-seerr/requester-tags.md)

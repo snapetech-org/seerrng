@@ -27,7 +27,8 @@ format. Both connections can use the same address and API key.
 
 The **Audiobooks** page browses titles from configured Bookshelf-compatible
 audiobook catalogs. Its narrator filter uses narrator metadata from those
-catalogs, and audiobook searches do not mix in ebook-only Open Library results.
+catalogs. For the global search API with BookOrbit and no such catalog, see
+[BookOrbit audiobook search](./search.md#bookorbit-audiobook-search).
 
 An author page shows the biography and secure links supplied by your catalog.
 For a Hardcover bibliography, an administrator can add a Hardcover API token

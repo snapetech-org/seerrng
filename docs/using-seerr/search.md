@@ -30,6 +30,22 @@ administrator.
 The collection search path adapts [Seerr PR #3430](https://github.com/seerr-team/seerr/pull/3430)
 to SeerrNG's existing cross-media search and collection workflows.
 
+## BookOrbit audiobook search
+
+For audiobook requests, configure [BookOrbit as an acquisition service](./reader-delivery.md)
+under **Settings > Services > Book Acquisition Services**. Enable audiobooks
+for the server and the account, then select Open Library as the book catalog.
+
+When no Bookshelf-compatible audiobook catalog is configured, the global
+search API (`GET /api/v1/search?query=Treasure%20Island&type=book&format=audiobook`)
+uses Open Library works for BookOrbit. The results carry the requested audio
+format. A match alone does not confirm that an audio edition exists or is
+available in your library.
+
+This applies only to explicit audiobook searches through the API. If a
+Bookshelf-compatible audiobook catalog is configured, SeerrNG keeps using it.
+If you see HTTP 503, check that the selected catalog is reachable and retry.
+
 ## Sources and attribution
 
 This guide is maintained for SeerrNG by snapetech and SeerrNG contributors.
