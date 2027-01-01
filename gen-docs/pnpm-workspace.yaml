@@ -17,9 +17,11 @@ minimumReleaseAgeExclude:
   - css-what@8.1.0
   # Security fix published today; remove this exception after one week.
   - html-minifier@5.7.0
+  # Security fixes published today; remove this exception after one week.
+  - ws@8.23.4
   # Security fix published today; remove this exception after one week.
   - minimatch@11.0.25
-  - glob@14.0.6
+  - glob@15.0.14
 
 overrides:
   domutils: 4.1.0
@@ -53,14 +55,14 @@ overrides:
   fast-uri: 3.1.9
   fast-uri@>=3.0.0 <3.1.9: '>=3.1.9'
   follow-redirects: 1.16.2
-  glob: 14.0.6
+  glob: 15.0.14
   http-proxy-middleware: 2.0.12
   image-size: file:./vendor/image-size
   immutable: 5.1.8
   joi: 17.13.9
   joi@>=17.2.0 <17.13.7: '>=17.13.9'
   joi@>=18.0.0 <18.3.1: '>=18.3.1'
-  js-yaml: 4.3.2
+  js-yaml: 4.3.3
   launch-editor: 2.14.2
   lodash: 4.18.1
   mdast-util-to-hast: 13.2.1
@@ -91,7 +93,7 @@ overrides:
   webpack-dev-server: 5.2.6
   webpack-dev-server>chokidar: 4.0.3
   websocket-driver: 0.8.3
-  ws: 8.23.0
+  ws: 8.23.4
   yaml: 2.8.3
 
 patchedDependencies:

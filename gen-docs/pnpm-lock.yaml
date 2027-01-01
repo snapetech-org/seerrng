@@ -36,14 +36,14 @@ overrides:
   fast-uri: 3.1.9
   fast-uri@>=3.0.0 <3.1.9: '>=3.1.9'
   follow-redirects: 1.16.2
-  glob: 14.0.6
+  glob: 15.0.14
   http-proxy-middleware: 2.0.12
   image-size: file:./vendor/image-size
   immutable: 5.1.8
   joi: 17.13.9
   joi@>=17.2.0 <17.13.7: '>=17.13.9'
   joi@>=18.0.0 <18.3.1: '>=18.3.1'
-  js-yaml: 4.3.2
+  js-yaml: 4.3.3
   launch-editor: 2.14.2
   lodash: 4.18.1
   mdast-util-to-hast: 13.2.1
@@ -73,7 +73,7 @@ overrides:
   webpack-dev-server: 5.2.6
   webpack-dev-server>chokidar: 4.0.3
   websocket-driver: 0.8.3
-  ws: 8.23.0
+  ws: 8.23.4
   yaml: 2.8.3
 
 pnpmfileChecksum: sha256-dpu9GeUbqV18i73mro6NJibMV1yh9KWdFmstWFFHHKc=
@@ -3682,9 +3682,9 @@ packages:
     peerDependencies:
       tslib: '2'
 
-  glob@14.0.6:
-    resolution: {integrity: sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==}
-    engines: {node: 18 || 20 || >=22}
+  glob@15.0.14:
+    resolution: {integrity: sha512-JkjkvDiWnQ5FkEJrS8ttopgKak3MZMshiBVQBEEiisSdiw1bcE8rGmAz/WkfLXNU9XljJwpWyqvZQIlyg5YTgw==}
+    engines: {node: 20 || >=22}
 
   gopd@1.2.0:
     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}
@@ -4041,8 +4041,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@4.3.2:
-    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   jsesc@3.1.0:
@@ -4291,10 +4291,6 @@ packages:
 
   lower-case@2.0.2:
     resolution: {integrity: sha512-7fm3l3NAF9WfN6W3JOmf5drwpVqX78JtoGJ3A6W0a6ZnldM41w2fV5D490psKFTpMds8TJse/eHLFFsNHHjHgg==}
-
-  lru-cache@11.5.4:
-    resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
-    engines: {node: 20 || >=22}
 
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
@@ -4633,10 +4629,6 @@ packages:
       uglify-js:
         optional: true
 
-  minipass@7.1.3:
-    resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
-    engines: {node: '>=16 || 14 >=14.17'}
-
   mrmime@2.0.1:
     resolution: {integrity: sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ==}
     engines: {node: '>=10'}
@@ -4882,9 +4874,9 @@ packages:
   path-parse@1.0.7:
     resolution: {integrity: sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==}
 
-  path-scurry@3.0.3:
-    resolution: {integrity: sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==}
-    engines: {node: 18 || 20 || >=22}
+  path-scurry@4.1.5:
+    resolution: {integrity: sha512-yVN2n74Tx+DidAeKDI3u4qjpzNdlbCKQOYZD9pXJ1AD2FiT/ND3t6Mgvh+bMob/wmJMvY3W2dxHHA39EYmx0NA==}
+    engines: {node: 20 || >=22}
 
   path-to-regexp@0.1.13:
     resolution: {integrity: sha512-A/AGNMFN3c8bOlvV9RreMdrv7jsmF9XIfDeCd87+I8RNg6s78BhJxMu69NEMHBSJFxKidViTEdruRwEk/WIKqA==}
@@ -6366,8 +6358,8 @@ packages:
     resolution: {integrity: sha512-si7QWI6zUMq56bESFvagtmzMdGOtoxfR+Sez11Mobfc7tm+VkUckk9bW2UeffTGVUbOksxmSw0AA2gs8g71NCQ==}
     engines: {node: '>=12'}
 
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -6428,7 +6420,7 @@ snapshots:
 
   '@11ty/gray-matter@1.0.0':
     dependencies:
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       kind-of: 6.0.3
       section-matter: 1.0.0
       strip-bom-string: 1.0.0
@@ -6546,7 +6538,7 @@ snapshots:
   '@apidevtools/json-schema-ref-parser@15.3.5(@types/json-schema@7.0.15)':
     dependencies:
       '@types/json-schema': 7.0.15
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
 
   '@babel/code-frame@7.29.7':
     dependencies:
@@ -8287,7 +8279,7 @@ snapshots:
       '@types/react-router-config': 5.0.11
       combine-promises: 1.2.0
       fs-extra: 11.3.2
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       lodash: 4.18.1
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
@@ -8337,7 +8329,7 @@ snapshots:
       '@types/react-router-config': 5.0.11
       combine-promises: 1.2.0
       fs-extra: 11.3.2
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       lodash: 4.18.1
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
@@ -9174,7 +9166,7 @@ snapshots:
       '@docusaurus/utils-common': 3.10.1(@seerrng/html-minifier-terser-compat@file:vendor/html-minifier-terser-compat(@swc/core@1.16.2))(@swc/core@1.16.2)(postcss@8.5.23)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       fs-extra: 11.3.2
       joi: 17.13.9
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       lodash: 4.18.1
       tslib: 2.8.1
     transitivePeerDependencies:
@@ -9206,7 +9198,7 @@ snapshots:
       '@docusaurus/utils-common': 3.10.2(@seerrng/html-minifier-terser-compat@file:vendor/html-minifier-terser-compat(@swc/core@1.16.2))(@swc/core@1.16.2)(postcss@8.5.23)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       fs-extra: 11.3.2
       joi: 17.13.9
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       lodash: 4.18.1
       tslib: 2.8.1
     transitivePeerDependencies:
@@ -9243,7 +9235,7 @@ snapshots:
       github-slugger: 1.5.0
       gray-matter: 4.0.3(patch_hash=e3caad2c9a25b13a7877b00b141338e30fbddaa60ad8b8b7f1ebf58346db55d7)
       jiti: 1.21.7
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       lodash: 4.18.1
       p-queue: 6.6.2
       picomatch: 4.0.4(patch_hash=8215e1a13dc356188edbe1e20a613126aa2c0c776880a699d66a66785d3f1fbc)
@@ -9288,7 +9280,7 @@ snapshots:
       github-slugger: 1.5.0
       gray-matter: 4.0.3(patch_hash=e3caad2c9a25b13a7877b00b141338e30fbddaa60ad8b8b7f1ebf58346db55d7)
       jiti: 1.21.7
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       lodash: 4.18.1
       p-queue: 6.6.2
       picomatch: 4.0.4(patch_hash=8215e1a13dc356188edbe1e20a613126aa2c0c776880a699d66a66785d3f1fbc)
@@ -9333,7 +9325,7 @@ snapshots:
       fs-extra: 11.3.2
       github-slugger: 1.5.0
       jiti: 1.21.7
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       lodash: 4.18.1
       p-queue: 6.6.2
       picomatch: 4.0.4(patch_hash=8215e1a13dc356188edbe1e20a613126aa2c0c776880a699d66a66785d3f1fbc)
@@ -9378,7 +9370,7 @@ snapshots:
       fs-extra: 11.3.2
       github-slugger: 1.5.0
       jiti: 1.21.7
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       lodash: 4.18.1
       p-queue: 6.6.2
       picomatch: 4.0.4(patch_hash=8215e1a13dc356188edbe1e20a613126aa2c0c776880a699d66a66785d3f1fbc)
@@ -9903,7 +9895,7 @@ snapshots:
       ajv-formats: 3.0.1(ajv@8.18.0)
       colorette: 1.4.0
       js-levenshtein: 1.1.6
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       picomatch: 4.0.4(patch_hash=8215e1a13dc356188edbe1e20a613126aa2c0c776880a699d66a66785d3f1fbc)
       pluralize: 8.0.0
       yaml-ast-parser: 0.0.43
@@ -11062,7 +11054,7 @@ snapshots:
   cosmiconfig@8.3.6(typescript@7.0.2):
     dependencies:
       import-fresh: 3.3.1
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       parse-json: 5.2.0
       path-type: 4.0.0
     optionalDependencies:
@@ -11725,11 +11717,10 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  glob@14.0.6:
+  glob@15.0.14:
     dependencies:
       minimatch: 11.0.25
-      minipass: 7.1.3
-      path-scurry: 3.0.3
+      path-scurry: 4.1.5
 
   gopd@1.2.0: {}
 
@@ -11741,7 +11732,7 @@ snapshots:
 
   gray-matter@4.0.3(patch_hash=e3caad2c9a25b13a7877b00b141338e30fbddaa60ad8b8b7f1ebf58346db55d7):
     dependencies:
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       kind-of: 6.0.3
       section-matter: 1.0.0
       strip-bom-string: 1.0.0
@@ -12146,7 +12137,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@4.3.2:
+  js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
 
@@ -12334,8 +12325,6 @@ snapshots:
   lower-case@2.0.2:
     dependencies:
       tslib: 2.8.1
-
-  lru-cache@11.5.4: {}
 
   lru-cache@5.1.1:
     dependencies:
@@ -12930,8 +12919,6 @@ snapshots:
       html-minifier-terser: '@seerrng/html-minifier-terser-compat@file:vendor/html-minifier-terser-compat(@swc/core@1.16.2)'
       postcss: 8.5.23
 
-  minipass@7.1.3: {}
-
   mrmime@2.0.1: {}
 
   ms@2.0.0: {}
@@ -13098,7 +13085,7 @@ snapshots:
       async: 3.2.6
       commander: 2.20.3
       graphlib: 2.1.8
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       json-pointer: 0.6.2
       json-schema-merge-allof: 0.8.1
       lodash: 4.18.1
@@ -13201,10 +13188,7 @@ snapshots:
 
   path-parse@1.0.7: {}
 
-  path-scurry@3.0.3:
-    dependencies:
-      lru-cache: 11.5.4
-      minipass: 7.1.3
+  path-scurry@4.1.5: {}
 
   path-to-regexp@0.1.13: {}
 
@@ -14205,7 +14189,7 @@ snapshots:
 
   shelljs@0.8.5:
     dependencies:
-      glob: 14.0.6
+      glob: 15.0.14
       interpret: 1.4.0
       rechoir: 0.6.2
 
@@ -14730,7 +14714,7 @@ snapshots:
       opener: 1.5.2
       picocolors: 1.1.1
       sirv: 2.0.4
-      ws: 8.23.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -14775,7 +14759,7 @@ snapshots:
       sockjs: 0.3.24
       spdy: 4.0.2
       webpack-dev-middleware: 7.4.6(webpack@5.110.3(@seerrng/html-minifier-terser-compat@file:vendor/html-minifier-terser-compat(@swc/core@1.16.2))(@swc/core@1.16.2)(postcss@8.5.23))
-      ws: 8.23.0
+      ws: 8.23.4
     optionalDependencies:
       webpack: 5.110.3(@seerrng/html-minifier-terser-compat@file:vendor/html-minifier-terser-compat(@swc/core@1.16.2))(@swc/core@1.16.2)(@swc/html@1.16.2)(lightningcss@1.32.0)(postcss@8.5.23)
     transitivePeerDependencies:
@@ -14927,7 +14911,7 @@ snapshots:
       string-width: 5.1.2
       strip-ansi: 7.1.2
 
-  ws@8.23.0: {}
+  ws@8.23.4: {}
 
   wsl-utils@0.1.0:
     dependencies:

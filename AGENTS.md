@@ -1,29 +1,20 @@
-## Runner policy — owner directive, 2026-12-04
+## Runner policy — owner directive, 2026-12-30
 
-This directive supersedes all earlier hosted-first, hosted-only, private-only,
-and explicit-overflow-only instructions across Snapetech repositories.
+Use private ephemeral JIT runners for every GitHub Actions build, test, scan,
+package, validation, and delivery job. Preserve native OS and architecture.
+Never dispatch to GitHub-hosted runners or fall back to them. If private
+capacity is unavailable, diagnose and restore it, preserve queued work, and
+continue independent private lanes. Keep the $60 Actions limit unchanged.
 
-Use all available compatible capacity: ephemeral JIT, free GitHub-hosted,
-and paid GitHub-hosted runners. Select based on live readiness, workload trust,
-native OS/architecture, queue delay, and remaining billing allowance. Prefer
-cost-effective available capacity; paid runners remain eligible when needed
-and within configured budget. Automatically recover queued jobs when their
-selected pool is unavailable; preserve completed work and avoid duplicate
-execution. Do not equate a configured label with live capacity.
+Keep public PR jobs secret-free with minimal permissions and approved
+disposable isolation. Never route untrusted code to trusted workers. Before
+cleanup, retry, or dispatch, inspect branches, PRs, workflow revisions, and
+side effects. Preserve active jobs and other agents' work. Never restart the
+broker while it owns guests. Fail fast on a known-bad run, preserve evidence,
+and validate one fresh run from the corrected immutable revision.
 
-Avoid redundant builds: cancel superseded validation, scope expensive jobs
-to relevant changes, reuse immutable verified release artifacts, serialize
-publication per tag, and retry only unfinished work. Preserve full test and
-platform coverage. Apply these controls organization-wide through the shared
-broker and policy inventory in snapetech-org/packer.
-
-Keep untrusted PR code isolated on disposable hosted runners with read-only
-permissions and no secrets; never widen trusted JIT access. Preserve active
-builds and other agents' work; do not restart the broker while it owns guests.
-Validate new workflow revisions and runner failover; rerunning an old run uses
-its original workflow revision. Report unverified operational dependencies
-rather than claiming completion. Current implementation gaps must be fixed,
-not used as justification to reinstate superseded policy.
+Apply this policy through the shared broker and policy inventory in
+snapetech-org/packer. A configured label is not proof of live capacity.
 
 # Agent Instructions
 

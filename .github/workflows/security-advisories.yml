@@ -1,7 +1,7 @@
-# ng-runner-policy: github-hosted-primary-v1
+# ng-runner-policy: private-jit-only-v1
 name: Dependency advisory audit
+run-name: action:advisories:pool:private
 on:
-  pull_request:
   push:
     branches: [main]
   schedule:
@@ -15,7 +15,9 @@ concurrency:
 jobs:
   audit:
     name: Audit locked npm dependencies
-    runs-on: ubuntu-24.04
+    runs-on:
+      group: ng-shared-main-jit
+      labels: [self-hosted, linux, x64, ng-shared-main-seerrng, "ng-main-run-${{ github.run_id }}", "gha-${{ github.run_id }}-audit"]
     timeout-minutes: 15
     steps:
       - name: Checkout
