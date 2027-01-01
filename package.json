@@ -125,7 +125,7 @@
     "node-schedule": "2.1.2",
     "nodemailer": "10.3.1",
     "openid-client": "^6.8.9",
-    "openpgp": "6.3.2",
+    "openpgp": "6.3.3",
     "pg": "8.23.1",
     "postcss": "8.5.28",
     "react": "19.3.1",
