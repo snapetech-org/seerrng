@@ -89,7 +89,7 @@
     "@headlessui/react": "2.2.10",
     "@heroicons/react": "2.2.0",
     "@prometheus-io/client": "^0.16.1",
-    "@tanem/react-nprogress": "7.1.9",
+    "@tanem/react-nprogress": "7.1.17",
     "@xyflow/react": "^13.1.0",
     "ace-builds": "1.44.0",
     "axios": "1.22.0",
