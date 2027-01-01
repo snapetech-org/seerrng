@@ -162,7 +162,7 @@
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
-    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/config-conventional": "21.3.0",
     "@eslint-community/eslint-utils": "4.10.1",
     "@eslint/js": "10.0.1",
     "@formatjs/icu-messageformat-parser": "3.5.22",
