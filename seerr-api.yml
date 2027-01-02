@@ -2814,7 +2814,21 @@ components:
       properties:
         serviceType:
           type: string
-          enum: [radarr, sonarr, sportarr, lidarr, aurral, droppedneedle, readarr, mylar, kapowarr, backissue, lazylibrarian, whisparr]
+          enum:
+            [
+              radarr,
+              sonarr,
+              sportarr,
+              lidarr,
+              aurral,
+              droppedneedle,
+              readarr,
+              mylar,
+              kapowarr,
+              backissue,
+              lazylibrarian,
+              whisparr,
+            ]
         serverId:
           type: integer
           minimum: 0
@@ -5927,10 +5941,37 @@ components:
       properties:
         key:
           type: string
-          enum: [movie, movie4k, tv, tv4k, music, ebook, audiobook, comic, magazine, sports, adult]
+          enum:
+            [
+              movie,
+              movie4k,
+              tv,
+              tv4k,
+              music,
+              ebook,
+              audiobook,
+              comic,
+              magazine,
+              sports,
+              adult,
+            ]
         serviceType:
           type: string
-          enum: [radarr, sonarr, sportarr, lidarr, aurral, droppedneedle, readarr, mylar, kapowarr, backissue, lazylibrarian, whisparr]
+          enum:
+            [
+              radarr,
+              sonarr,
+              sportarr,
+              lidarr,
+              aurral,
+              droppedneedle,
+              readarr,
+              mylar,
+              kapowarr,
+              backissue,
+              lazylibrarian,
+              whisparr,
+            ]
         serverId:
           type: integer
           minimum: 0
@@ -7717,6 +7758,32 @@ components:
         label:
           type: string
           example: requested
+    DroppedNeedleSettings:
+      type: object
+      properties:
+        id:
+          type: number
+        name:
+          type: string
+          example: DroppedNeedle
+        hostname:
+          type: string
+          example: 127.0.0.1
+        port:
+          type: number
+          example: 3000
+        useSsl:
+          type: boolean
+        baseUrl:
+          type: string
+        externalUrl:
+          type: string
+        apiKey:
+          type: string
+        isDefault:
+          type: boolean
+        syncEnabled:
+          type: boolean
     LidarrSettings:
       allOf:
         - $ref: '#/components/schemas/RadarrSettings'
@@ -11982,6 +12049,98 @@ paths:
       responses:
         '204':
           description: Personal connection removed
+  /my-books/sources:
+    get:
+      summary: List the book libraries available to the current user
+      responses:
+        '200':
+          description: Book libraries with the preferred and default source
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sources, preferredSourceId]
+                properties:
+                  sources:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name, formats, isDefault, connected]
+                      properties:
+                        id: { type: string }
+                        name: { type: string }
+                        formats:
+                          type: array
+                          items: { type: string, enum: [ebook, audiobook] }
+                        isDefault: { type: boolean }
+                        connected: { type: boolean }
+                  preferredSourceId: { type: string }
+                  defaultSourceId: { type: string }
+  /my-books/source:
+    put:
+      summary: Save the current user's preferred book library
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sourceId]
+              additionalProperties: false
+              properties:
+                sourceId:
+                  type: string
+                  pattern: '^(auto|audiobookshelf|service:(0|[1-9][0-9]{0,9}))$'
+      responses:
+        '204':
+          description: Preferred book library saved
+  /my-books/sources/{sourceId}/items:
+    get:
+      summary: Browse imported books from a configured library
+      parameters:
+        - in: path
+          name: sourceId
+          required: true
+          schema:
+            type: string
+            pattern: '^(auto|audiobookshelf|service:(0|[1-9][0-9]{0,9}))$'
+        - in: query
+          name: library
+          description: Audiobookshelf library to read when that source supplies the books
+          schema: { type: string, pattern: '^[A-Za-z0-9_-]{1,128}$' }
+        - in: query
+          name: page
+          schema: { type: integer, minimum: 0, maximum: 1000 }
+        - in: query
+          name: query
+          schema: { type: string, maxLength: 160 }
+        - in: query
+          name: format
+          schema: { type: string, enum: [all, ebook, audiobook] }
+      responses:
+        '200':
+          description: Book items, pagination, and the libraries that supplied them
+        '401':
+          description: The Audiobookshelf connection is missing
+        '502':
+          description: The selected book library could not complete the request
+  /my-books/sources/{sourceId}/items/{bookId}/cover:
+    get:
+      summary: Read the cover of a book from a configured Readarr-compatible library
+      parameters:
+        - in: path
+          name: sourceId
+          required: true
+          schema: { type: string, pattern: '^service:(0|[1-9][0-9]{0,9})$' }
+        - in: path
+          name: bookId
+          required: true
+          schema: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Cover image
+        '404':
+          description: The library has no cover for this book
   /my-books/libraries:
     get:
       summary: List book libraries accessible to the connected Audiobookshelf account
@@ -26969,6 +27128,40 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AuthorResult'
+  /author/{authorId}/cover:
+    get:
+      summary: Get an author photo from a connected book service
+      tags:
+        - search
+      parameters:
+        - in: path
+          name: authorId
+          required: true
+          schema:
+            type: string
+            example: OL23919A
+        - in: query
+          name: serviceId
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: bookshelfAuthorId
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Author photo
+          content:
+            image/*:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Author photo not found
   /author/{authorId}/works:
     get:
       summary: Get author works
@@ -27211,6 +27404,110 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ServarrServiceDetails'
+  /settings/droppedneedle:
+    get:
+      summary: Get DroppedNeedle settings
+      description: Returns all configured DroppedNeedle servers. API keys are redacted.
+      tags:
+        - settings
+      responses:
+        '200':
+          description: DroppedNeedle servers returned
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DroppedNeedleSettings'
+    post:
+      summary: Add a DroppedNeedle server
+      tags:
+        - settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DroppedNeedleSettings'
+      responses:
+        '201':
+          description: DroppedNeedle server added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DroppedNeedleSettings'
+  /settings/droppedneedle/test:
+    post:
+      summary: Test a DroppedNeedle connection
+      tags:
+        - settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DroppedNeedleSettings'
+      responses:
+        '200':
+          description: Connection succeeded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version:
+                    type: string
+                  channel:
+                    type: string
+                  totalAlbums:
+                    type: number
+                  totalArtists:
+                    type: number
+                  totalTracks:
+                    type: number
+  /settings/droppedneedle/{droppedneedleId}:
+    put:
+      summary: Update a DroppedNeedle server
+      tags:
+        - settings
+      parameters:
+        - in: path
+          name: droppedneedleId
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DroppedNeedleSettings'
+      responses:
+        '200':
+          description: DroppedNeedle server updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DroppedNeedleSettings'
+    delete:
+      summary: Remove a DroppedNeedle server
+      tags:
+        - settings
+      parameters:
+        - in: path
+          name: droppedneedleId
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+      responses:
+        '200':
+          description: DroppedNeedle server removed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DroppedNeedleSettings'
   /settings/lidarr:
     get:
       summary: Get Lidarr settings
@@ -30130,6 +30427,29 @@ paths:
           description: Requested byte range streamed when supported by the provider
         '404':
           description: Request or asset not found or no longer available
+  /request/software/status/{id}/bundle:
+    get:
+      summary: Download all files of a software request as one archive
+      description: Streams the provider's bundle after checking request access and current availability.
+      tags:
+        - request
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Archive streamed to the caller
+          content:
+            application/gzip:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Request or bundle not found or no longer available
   /request/status:
     get:
       summary: Get request lifecycle status
@@ -33168,6 +33488,38 @@ paths:
                     type: number
                   closed:
                     type: number
+  /issue/reporters:
+    get:
+      summary: Search users an issue can be reported for
+      description: |
+        Returns up to 20 users whose display name matches the search. Requires the `MANAGE_ISSUES` permission.
+      tags:
+        - issue
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema:
+            type: string
+            minLength: 2
+            maxLength: 128
+      responses:
+        '200':
+          description: Matching users returned
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: number
+                        displayName:
+                          type: string
   /issue/{issueId}:
     get:
       summary: Get issue

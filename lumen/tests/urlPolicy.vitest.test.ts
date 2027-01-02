@@ -29,6 +29,10 @@ describe('Lumen URL policy', () => {
     expect(artUrl('/api/v1/music/song-art?id=1')).toBe(
       '/api/v1/music/song-art?id=1'
     );
+    const bookCover = '/api/v1/my-books/sources/service:3/items/12/cover';
+    expect(artUrl(bookCover)).toBe(bookCover);
+    expect(artUrl(bookCover.replace('12', '..'))).toBeUndefined();
+    expect(artUrl(bookCover.replace('service:3', 'auto'))).toBeUndefined();
     expect(artUrl('https://images.example/album.jpg')).toBe(
       'https://images.example/album.jpg'
     );

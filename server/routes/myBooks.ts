@@ -4,7 +4,7 @@ import AudiobookshelfAPI, {
 import BinderyAPI from '@server/api/bindery';
 import BookOrbitAPI from '@server/api/bookorbit';
 import LazyLibrarianAPI, { hasLazyBookFile } from '@server/api/lazylibrarian';
-import ReadarrAPI from '@server/api/servarr/readarr';
+import ReadarrAPI, { type ReadarrBook } from '@server/api/servarr/readarr';
 import { MediaType } from '@server/constants/media';
 import { getRepository } from '@server/datasource';
 import Media from '@server/entity/Media';
@@ -17,8 +17,13 @@ import {
   type ReadarrSettings,
 } from '@server/lib/settings';
 import { isUserMediaCategoryEnabled } from '@server/lib/userMediaCategories';
+import logger from '@server/logger';
 import { isAuthenticated } from '@server/middleware/auth';
-import { getReadarrServiceFormats } from '@server/utils/readarrService';
+import { parseAuthorName } from '@server/utils/bookshelfLookup';
+import {
+  getReadarrServiceFormats,
+  isReadarrBackend,
+} from '@server/utils/readarrService';
 import axios from 'axios';
 import { Router, type Request } from 'express';
 import rateLimit from 'express-rate-limit';
@@ -119,6 +124,29 @@ const chooseSource = (
 const defaultSourceId = (sources: MyBooksSource[]): string | undefined =>
   sources.find((source) => source.isDefault)?.id ?? sources[0]?.id;
 
+const readarrApi = (service: ReadarrSettings) =>
+  new ReadarrAPI({
+    apiKey: service.apiKey,
+    url: ReadarrAPI.buildUrl(service, '/api/v1'),
+    mediaType: service.serviceType === 'audiobook' ? 'audiobook' : 'ebook',
+  });
+
+const readarrItem = (
+  book: ReadarrBook,
+  sourceId: string,
+  format: BookFormat
+): PersonalBook => ({
+  id: String(book.id),
+  sourceId,
+  title: book.title,
+  // authorTitle is a sort key: the author as "last, first", then the title.
+  author: book.author?.authorName?.trim() || parseAuthorName(book) || '',
+  audio: format === 'audiobook',
+  ebook: format === 'ebook',
+  catalogId: book.editions?.find((edition) => edition.isbn13)?.isbn13,
+  cover: `/api/v1/my-books/sources/${sourceId}/items/${book.id}/cover`,
+});
+
 const serviceItems = async (
   source: MyBooksSource,
   format: BookFormat
@@ -164,11 +192,9 @@ const serviceItems = async (
       }));
   }
 
-  const books = await new ReadarrAPI({
-    apiKey: service.apiKey,
-    url: ReadarrAPI.buildUrl(service, '/api/v1'),
-    mediaType: service.serviceType === 'audiobook' ? 'audiobook' : 'ebook',
-  }).getBooks({ includeUnmonitored: false });
+  const books = await readarrApi(service).getBooks({
+    includeUnmonitored: false,
+  });
   return books
     .filter((book) => {
       const fileCount =
@@ -178,15 +204,7 @@ const serviceItems = async (
         book.statistics?.bookFileCount;
       return !!book.foreignBookId && (fileCount == null || fileCount > 0);
     })
-    .map((book) => ({
-      id: String(book.id),
-      sourceId: source.id,
-      title: book.title,
-      author: book.authorTitle ?? book.author?.authorName ?? '',
-      audio: format === 'audiobook',
-      ebook: format === 'ebook',
-      catalogId: book.editions?.find((edition) => edition.isbn13)?.isbn13,
-    }));
+    .map((book) => readarrItem(book, source.id, format));
 };
 
 const serviceItemsPage = async (
@@ -236,11 +254,7 @@ const serviceItemsPage = async (
     };
   }
   if (service.backend !== 'lazylibrarian') {
-    const response = await new ReadarrAPI({
-      apiKey: service.apiKey,
-      url: ReadarrAPI.buildUrl(service, '/api/v1'),
-      mediaType: service.serviceType === 'audiobook' ? 'audiobook' : 'ebook',
-    }).getBooksPage(offset, pageSize);
+    const response = await readarrApi(service).getBooksPage(offset, pageSize);
     const items = response.books
       .filter((book) => {
         const fileCount =
@@ -250,15 +264,7 @@ const serviceItemsPage = async (
           book.statistics?.bookFileCount;
         return !!book.foreignBookId && (fileCount == null || fileCount > 0);
       })
-      .map((book) => ({
-        id: String(book.id),
-        sourceId: source.id,
-        title: book.title,
-        author: book.authorTitle ?? book.author?.authorName ?? '',
-        audio: format === 'audiobook',
-        ebook: format === 'ebook',
-        catalogId: book.editions?.find((edition) => edition.isbn13)?.isbn13,
-      }));
+      .map((book) => readarrItem(book, source.id, format));
     return {
       items,
       hasMore: offset + response.books.length < response.totalCount,
@@ -541,6 +547,43 @@ myBooks.get('/sources/:sourceId/items', async (req, res) => {
     return res.status(502).json({
       message: 'The selected book library could not complete this request.',
     });
+  }
+});
+
+myBooks.get('/sources/:sourceId/items/:bookId/cover', async (req, res) => {
+  const bookId = Number(req.params.bookId);
+  if (
+    !validSourceId(req.params.sourceId) ||
+    !Number.isSafeInteger(bookId) ||
+    bookId < 1
+  )
+    return res.sendStatus(400);
+  const source = configuredSources(req).find(
+    ({ id }) => id === req.params.sourceId
+  );
+  if (
+    !source?.service ||
+    !isReadarrBackend(source.service) ||
+    !source.formats.some((format) =>
+      isUserMediaCategoryEnabled(req.user, format)
+    )
+  )
+    return res.sendStatus(404);
+  try {
+    const cover = await readarrApi(source.service).getBookCover(bookId);
+    return res
+      .set('Cache-Control', 'private, max-age=3600')
+      .set('X-Content-Type-Options', 'nosniff')
+      .type(cover.contentType)
+      .send(cover.imageBuffer);
+  } catch (error) {
+    logger.debug('No cover for a book in My Books', {
+      label: 'My Books',
+      sourceId: source.id,
+      bookId,
+      errorMessage: error instanceof Error ? error.message : 'Unknown error',
+    });
+    return res.sendStatus(404);
   }
 });
 

@@ -248,6 +248,46 @@ test('covers in a grid never touch their neighbours', async ({ page }) => {
   ).toBeGreaterThanOrEqual(10);
 });
 
+test('books from a connected service show their cover or their whole title', async ({
+  page,
+}) => {
+  await mocks(page);
+  const cover = '/api/v1/my-books/sources/service:7/items/1/cover';
+  await page.route('**/api/v1/my-books/sources/**', (route) =>
+    route.request().url().endsWith('/cover')
+      ? route.fulfill({
+          contentType: 'image/svg+xml',
+          body: '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"/>',
+        })
+      : route.fulfill({
+          json: {
+            items: [
+              { ...items[0], id: '1', cover },
+              {
+                ...items[0],
+                id: '2',
+                title: 'A Story of Silver Flames (10th Anniversary Recording)',
+              },
+            ],
+            hasMore: false,
+          },
+        })
+  );
+  await page.goto(testAppPath('/my-books'));
+  const art = page.locator('.poster.sq .art');
+  await expect(art).toHaveCount(2);
+  await expect(art.first().locator('img')).toHaveJSProperty('naturalWidth', 9);
+  const title = await art
+    .nth(1)
+    .locator('.nocover')
+    .evaluate((node) => {
+      const style = getComputedStyle(node, '::before');
+      return parseFloat(style.height) / parseFloat(style.lineHeight);
+    });
+  expect(title).toBeGreaterThan(1.9);
+  expect(Math.abs(title - Math.round(title))).toBeLessThan(0.05);
+});
+
 test('the arrow of a dropdown follows the reading direction', async ({
   page,
 }) => {
