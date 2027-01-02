@@ -271,6 +271,160 @@ describe('owned songs by artist and title', () => {
     assert.equal(await getOwnedSongKeys(aurral, 'delta', options), null);
   });
 
+  describe('songs the library counts but does not list', () => {
+    // 150 songs on two pages, the second one short by `missing`
+    const library = (missing: () => number, newest = 100) =>
+      fakeAurral(async (number, _size, sort) => {
+        const count =
+          sort === 'newest' ? newest : number === 1 ? 100 : 50 - missing();
+        return page(
+          Array.from({ length: count }, (_, i) =>
+            song('Track ' + number + ' ' + i, 'Band')
+          ),
+          150,
+          number
+        );
+      });
+    const strict = (aurral: MusicProvider, key: string) =>
+      getOwnedSongKeys(aurral, key, { requireComplete: true });
+
+    it('plans once a second read of the short page misses the same songs', async () => {
+      let now = 1000000;
+      mock.method(Date, 'now', () => now);
+      const warn = mock.method(logger, 'warn', () => logger);
+      const { aurral, calls } = library(() => 2, 98);
+      assert.ok(
+        (await strict(aurral, 'unlisted'))?.has(
+          ownedSongKey('Band', 'Track 2 47')
+        )
+      );
+      assert.deepEqual(
+        calls.map((call) => call.page),
+        [1, 2, 2]
+      );
+      assert.equal(warn.mock.callCount(), 0);
+      // the newest page may miss them too, and nothing is read again
+      now += OWNED_SONGS_DELTA_REFRESH_MS + 1;
+      assert.ok(await strict(aurral, 'unlisted'));
+      assert.equal(calls.length, 4);
+    });
+
+    it('fills in a page that was cut short once', async () => {
+      let reads = 0;
+      const { aurral } = library(() => (reads++ ? 0 : 2));
+      assert.ok(
+        (await strict(aurral, 'once'))?.has(ownedSongKey('Band', 'Track 2 49'))
+      );
+    });
+
+    it('defers planning when every read differs or too much is missing', async () => {
+      let reads = 0;
+      const changing = library(() => (reads++ % 2) + 1);
+      assert.equal(await strict(changing.aurral, 'changing'), null);
+      assert.equal(changing.calls.length, 6);
+      const many = library(() => 8);
+      assert.equal(await strict(many.aurral, 'many'), null);
+      assert.equal(many.calls.length, 2);
+    });
+
+    describe('while the library changes', () => {
+      // a library of songs in title order that `change` edits before a read
+      const live = (
+        size: number,
+        change: (songs: string[], page: number, read: number) => void
+      ) => {
+        const songs = Array.from(
+          { length: size },
+          (_, i) => 'Song ' + String(i).padStart(4, '0')
+        );
+        const added: string[] = [];
+        let read = 0;
+        const { aurral, calls } = fakeAurral(async (number, size, sort) => {
+          if (sort === 'name') {
+            const before = new Set(songs);
+            change(songs, number, (read += 1));
+            added.unshift(...songs.filter((title) => !before.has(title)));
+            songs.sort();
+          }
+          const titles =
+            sort === 'newest'
+              ? [...added, ...songs.filter((title) => !added.includes(title))]
+              : songs;
+          return {
+            page: number,
+            total: songs.length,
+            hasMore: number * size < songs.length,
+            items: titles
+              .slice((number - 1) * size, number * size)
+              .map((title) => song(title, 'Band')),
+          };
+        });
+        return { aurral, calls, songs };
+      };
+      const missingFrom = (keys: ReadonlySet<string> | null, songs: string[]) =>
+        songs.filter((title) => !keys?.has(ownedSongKey('Band', title)));
+
+      it('keeps a song that moved to a page already read', async () => {
+        const { aurral, calls, songs } = live(1000, (list, _page, read) => {
+          if (read === 6) list.splice(10, 3);
+        });
+        const keys = await strict(aurral, 'removed');
+        assert.ok(keys);
+        assert.deepEqual(missingFrom(keys, songs), []);
+        assert.ok(calls.length < 20);
+      });
+
+      it('finds songs added in front of the read, and a new last page', async () => {
+        const { aurral, songs } = live(1000, (list, _page, read) => {
+          if (read === 6) list.push('Song 0001 b', 'Song 0002 b');
+        });
+        const keys = await strict(aurral, 'added');
+        assert.ok(keys);
+        assert.equal(songs.length, 1002);
+        assert.deepEqual(missingFrom(keys, songs), []);
+      });
+
+      it('settles after changes during the second read too', async () => {
+        const { aurral, songs } = live(1000, (list, _page, read) => {
+          if (read === 6 || read === 11) list.splice(20, 1);
+        });
+        const keys = await strict(aurral, 'twice');
+        assert.ok(keys);
+        assert.deepEqual(missingFrom(keys, songs), []);
+      });
+
+      it('keeps the last songs when it grows a page and shrinks again', async () => {
+        const { aurral, songs } = live(1000, (list, _page, read) => {
+          if (read === 3) list.push('Song 0001 b', 'Song 0002 b');
+          if (read === 11) list.splice(20, 4);
+        });
+        const keys = await strict(aurral, 'grown');
+        assert.ok(keys);
+        assert.equal(songs.length, 998);
+        assert.deepEqual(missingFrom(keys, songs), []);
+      });
+
+      it('defers planning when it changes on every read or by more than a page', async () => {
+        const busy = live(1000, (list) => list.splice(20, 1));
+        assert.equal(await strict(busy.aurral, 'busy'), null);
+        const large = live(1000, (list, _page, read) => {
+          if (read === 6) list.splice(0, 101);
+        });
+        assert.equal(await strict(large.aurral, 'large'), null);
+        assert.equal(large.calls.length, 10);
+      });
+    });
+
+    it('defers planning when the newest page misses more than that', async () => {
+      let now = 1000000;
+      mock.method(Date, 'now', () => now);
+      const { aurral } = library(() => 2, 97);
+      assert.ok(await strict(aurral, 'newest'));
+      now += OWNED_SONGS_DELTA_REFRESH_MS + 1;
+      assert.equal(await strict(aurral, 'newest'), null);
+    });
+  });
+
   it('requires a new scan when the newest page cannot cover a gap', async () => {
     let now = 1000000;
     mock.method(Date, 'now', () => now);
