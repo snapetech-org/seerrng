@@ -59,12 +59,10 @@ function BookShelf({
   const [format, setFormat] = useState('all');
   const [query, setQuery] = useState('');
   const [search, setSearch] = useState('');
-  const params = new URLSearchParams({
-    page: String(page),
-    format,
-    query: search,
-  });
-  if (library) params.set('library', library);
+  // The server refuses empty and unknown parameters.
+  const params = new URLSearchParams({ page: String(page), format });
+  if (search) params.set('query', search);
+  if (library && source !== 'audiobookshelf') params.set('library', library);
   const shelf = useApi<LibraryPage>(
     source === 'audiobookshelf'
       ? `/my-books/libraries/${encodeURIComponent(library ?? '')}/items?${params}`

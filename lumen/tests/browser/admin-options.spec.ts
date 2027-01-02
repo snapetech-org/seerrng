@@ -1468,6 +1468,56 @@ test('My Books connects a personal account and displays unmatched imports', asyn
   );
 });
 
+test('My Books sends each book list only the parameters it accepts', async ({
+  page,
+}) => {
+  await fixtures(page, { permissions: 32 });
+  const lists: string[] = [];
+  await page.route('**/api/v1/my-books/**', async (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname.endsWith('/items')) {
+      lists.push(url.pathname.split('/my-books/')[1] + url.search);
+      return route.fulfill({ json: { items: [], hasMore: false } });
+    }
+    if (url.pathname.endsWith('/connection'))
+      return route.fulfill({ json: { configured: true, connected: true } });
+    if (url.pathname.endsWith('/libraries'))
+      return route.fulfill({
+        json: [{ id: 'member-books', name: 'Member Books' }],
+      });
+    if (url.pathname.endsWith('/source')) return route.fulfill({ status: 204 });
+    return route.fulfill({
+      json: {
+        sources: ['audiobookshelf', 'service:7'].map((id) => ({
+          id,
+          name: id,
+          formats: ['ebook'],
+          isDefault: false,
+          connected: true,
+        })),
+        preferredSourceId: 'audiobookshelf',
+        defaultSourceId: 'audiobookshelf',
+      },
+    });
+  });
+
+  await page.goto(testAppPath('/my-books'));
+  await expect
+    .poll(() => lists.at(-1))
+    .toBe('libraries/member-books/items?page=0&format=all');
+  await page.getByLabel('Preferred Book Library').selectOption('auto');
+  await expect
+    .poll(() => lists.at(-1))
+    .toBe('sources/auto/items?page=0&format=all&library=member-books');
+  await page.getByPlaceholder('Search My Books').fill('dune');
+  await page.locator('.main').getByRole('button', { name: 'Search' }).click();
+  await expect
+    .poll(() => lists.at(-1))
+    .toBe(
+      'sources/auto/items?page=0&format=all&query=dune&library=member-books'
+    );
+});
+
 test('My Books saves a per-user source and falls back for unsupported formats', async ({
   page,
 }, info) => {
